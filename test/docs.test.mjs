@@ -8,7 +8,7 @@ import { SELECTION } from '../src/collect.mjs'
 import { runBenchmark, renderBenchmark, BLOCK_START, BLOCK_END, DETECTORS } from '../tools/benchmark.mjs'
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
-const read = (f) => fs.readFileSync(path.join(root, f), 'utf8')
+const read = (f) => fs.readFileSync(path.join(root, f), 'utf8').replaceAll('\r\n', '\n') // a Windows checkout may have CRLF; the content is what counts
 const docs = ['README.md', 'METHOD.md', 'ARCHITECTURE.md', 'CONTRIBUTING.md', 'CHANGELOG.md']
 const listFiles = (dir, ext) => fs.readdirSync(path.join(root, dir)).filter((f) => f.endsWith(ext))
 

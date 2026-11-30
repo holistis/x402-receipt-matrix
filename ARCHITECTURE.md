@@ -95,6 +95,7 @@ Ceilings: the issue list reads at most 100 pages of 100 (10,000 issues) and stop
 | test/build.test.mjs | determinism, escaping, ordering, corrections |
 | test/fsutil.test.mjs | atomic writes, cut-off files, the clock rule for offline runs |
 | test/render.test.mjs | links, the truncation hint, corrections on forks, page and table agree |
+| test/line-endings.test.mjs | no carriage returns in text files, .gitattributes forces LF |
 | test/github.test.mjs | snapshots, ETag, rate limit, path safety, the token never stored |
 | test/guardrails.test.mjs | the guardrails catch what they claim to catch |
 | test/schema.test.mjs | the contract for outputs and inputs |
