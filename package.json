@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Which x402 receipt, delivery, dispute and identity formats can a stranger check? A measured matrix with sources.",
+  "description": "Which x402 receipt, delivery, dispute and escrow proposals can a stranger check? A measured matrix with sources.",
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "run": "node bin/run.mjs"
