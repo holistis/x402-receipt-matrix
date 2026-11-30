@@ -4,13 +4,13 @@ Read this before changing anything. It says what the parts are, what must stay t
 
 ## What it does in one paragraph
 
-It reads a list of x402 issues, picks the proposals about receipts, delivery, disputes, identity and escrow, finds the GitHub repository that belongs to each,
+It reads a list of x402 issues, picks the proposals about receipts, delivery, disputes, attestations and escrow, finds the GitHub repository that belongs to each,
 reads the repository's file list, and applies a few file-name rules. The result is a matrix (JSON), a Markdown table and a static page. It never runs anyone's code.
 
 ## Data flow
 
 ```
-data/issues.json ──► select (collect.mjs) ──► find repo (collect.mjs) ──► attribute (ownership.mjs) ──► measure (measure.mjs + detect.mjs)
+data/issues.json ──► select (collect.mjs, minus exclusions.json) ──► find repo (collect.mjs, or attributions.json) ──► attribute (ownership.mjs) ──► measure (measure.mjs + detect.mjs)
                                                                                                          │  + corrections.json (must point at a real path)
 data/extra-formats.json ─────────────────────────────────────────────────────────────────────────────────┤
 data/readings.json ──────────────────────────────────────────────────────────────────────────────────────┤
@@ -25,7 +25,8 @@ All network access goes through one object (`makeClient` in `src/github.mjs`), w
 
 | Module | Responsibility | Pure? |
 |---|---|---|
-| src/extract.mjs | find repository links in text | yes |
+| src/extract.mjs | find repository links in text (a gist is not a repository) | yes |
+| src/text.mjs | remove invisible and bidi characters from outside text | yes |
 | src/detect.mjs | the file-name rules (one function per column) | yes |
 | src/collect.mjs | the selection rule; find the repository of a proposal | yes (talks to the client it is given) |
 | src/ownership.mjs | may a linked repository be attributed to the author | yes (same) |
@@ -47,21 +48,23 @@ All network access goes through one object (`makeClient` in `src/github.mjs`), w
 
 1. Determinism. The same input gives byte-for-byte the same output. The date comes in as a parameter; nothing reads the clock inside the chain. `node bin/run.mjs --offline` rebuilds `out/` from the snapshots with the moment of the last online run (snapshots/last-run.json) or the one given with --now, and gives the same bytes.
 2. Third-party code is never executed. Detectors look at paths only. A new feature that needs to run someone's code belongs in a throwaway sandbox, not here.
-3. A repository is attributed to an author only on evidence (same account, or an organisation where the author is a public member). Otherwise the row is unknown with a reason.
-4. A correction must point at a path that exists in the real file tree, and must land on a row that has a readable repository that is not a fork. Otherwise the run stops.
+3. A repository is attributed to an author only on evidence (same account, an organisation where the author is a public member, or a public link in data/attributions.json). Otherwise the row is unknown with a reason.
+4. A correction that says "found" must point at a path that exists in the real file tree, and every correction, attribution and exclusion must land on a row. Otherwise the run stops. Inputs that cannot be told apart (duplicate ids, an orphan reading, a reader that is not a plain account name, an empty selection, an extra path that matches no file) stop the run too.
 5. Everything that came from outside is escaped when rendered, and only https links become links.
 6. No dependencies. package.json has none, and no install-time scripts.
-7. A found must be right. Precision is the promise; recall is not (see METHOD.md and the benchmark).
+7. A found must be right. Precision is the aim; recall is not promised (see METHOD.md and the benchmark).
+8. Nothing ranks. Rows are in issue order; no star count, comment count or push date is in the output; nothing is coloured as good or bad; and a cell never says "no match" when the file list was truncated.
+9. The maker is named. The page and the documents say who made the table, that the maker has formats in it, and which readings are the maker's own.
 
 ## Decisions and why
 
 - File-name rules, not content analysis: Reading content needs running or parsing other people's code and invites argument about what counts. Names are cheap, checkable by a stranger, and safe. The cost is recall; the benchmark states it.
-- Three values, not two: A name rule cannot prove absence, so "not found" is not "no". Unknown is separate: we did not look at the right thing.
-- Precision before recall: An author who finds a wrong "found" loses trust in the whole page; a "not found" can be corrected with one file path.
+- Three values, not two: A name rule cannot prove absence, so "no match" is not "no". Unknown is separate: we did not look at the right thing, or could not.
+- Precision before recall: An author who finds a wrong "found" loses trust in the whole page; a "no match" can be corrected with one file path, and a wrong "found" can be retracted with a reason.
 - Attribution rule: The first version measured whatever repository the proposal linked, including a standards repository that was only referred to. That put someone else's files in an author's row. Now the owner must match.
 - Snapshots and conditional requests: Every API answer is stored with its ETag. A run is repeatable offline, and a daily refresh costs a handful of real requests because unchanged resources answer 304 for free.
 - One I/O module: Keeping network and files in `github.mjs` and `bin/` makes the rest testable with a fake and keeps the guardrail simple.
-- Guardrails as tests, not tools: Layer rules, a size budget, unused-export and TODO checks are about 150 lines in `tools/guardrails.mjs`, tested with planted faults. A rule that nobody tested to fail is not a rule.
+- Guardrails as tests, not tools: Layer rules, a size budget, unused-export and TODO checks live in `tools/guardrails.mjs` and its two helper modules, tested with planted faults. A rule that nobody tested to fail is not a rule.
 - A schema for every data file: `schema/` describes the output and the hand-maintained inputs; a test validates the real files, so a typo in a data file fails the build, not the page.
 
 ## How to extend
@@ -77,13 +80,13 @@ Change a rule: change the detector, METHOD.md and the golden labels together; th
 
 1. Open `out/matrix.json`, find the row, read `cells.<column>.evidence` and `reason`.
 2. Is the row unknown? The reason says why (no repository, another account's repository, a fork, an unreadable tree). Fix the data, not the code.
-3. Is it a not found for something that exists? It is a recall miss. Add a correction with a path (see METHOD.md). If many repositories miss in the same way, change the rule and rerun the benchmark.
+3. Is it a no match for something that exists? It is a recall miss. Add a correction with a path (see METHOD.md). If many repositories miss in the same way, change the rule and rerun the benchmark.
 4. Is it a found for something that does not exist? That is a precision failure and a bug: add the path to a detector test as a planted fault, fix the rule, relabel nothing.
 5. Is the page different from the data? `render.mjs` is pure; run `node bin/run.mjs --offline` and compare.
 
 ## Operations
 
-A run takes about half a minute. The matrix itself needs about 90 requests and the issue list about 45, so about 140 on a fresh machine; with snapshots on a developer machine nearly all of them are free conditional requests. The GitHub rate limit stops the run with the time to resume; every file is written atomically, so a stopped run leaves the old outputs untouched.
+A run takes about half a minute. The matrix itself needs about 100 requests and the issue list about 45, so about 150 on a fresh machine (the run prints its own count); with snapshots on a developer machine most of them are free conditional requests. The GitHub rate limit stops the run with the time to resume; every file is written atomically, so a stopped run leaves the old outputs untouched.
 Ceilings: the issue list reads at most 100 pages of 100 (10,000 issues) and stops when there are more. At ten times the size the first things to change are the tree call (GitHub truncates very large trees; rows say so) and the number of API requests per row.
 
 ## Where the tests are
@@ -94,6 +97,7 @@ Ceilings: the issue list reads at most 100 pages of 100 (10,000 issues) and stop
 | test/detect.test.mjs | every rule, including the false hits the first version had, and planted faults |
 | test/golden.test.mjs | the benchmark against the hand labels, and that the benchmark itself can fail |
 | test/collect.test.mjs, test/pipeline.test.mjs | selection, attribution, the whole chain against a fake GitHub |
+| test/pipeline-inputs.test.mjs | gists, unreachable repositories, attributions, removals, and every input that must stop the run |
 | test/build.test.mjs | determinism, escaping, ordering, corrections |
 | test/fsutil.test.mjs | atomic writes, cut-off files, the clock rule for offline runs |
 | test/render.test.mjs | links, the truncation hint, corrections on forks, page and table agree |

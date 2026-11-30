@@ -3,10 +3,13 @@
   "measuredOn": "2026-11-30",
   "selection": {
     "source": "x402-foundation/x402, issues (not pull requests), any state",
-    "themeRegex": "/delivery[- ]receipt|proof[- ]of[- ]delivery|receipt|attestation|dispute|evidence|verdict|escrow|auth-capture|reputation|accountability|trust|proof/i",
+    "themeRegex": "/delivery[- ]receipt|proof[- ]of[- ][a-z]+|receipt|attestation|dispute|evidence|verdict|escrow|auth-capture|accountability/i",
     "minComments": 8,
-    "max": 26,
-    "excluded": "authors whose login contains \"bot\""
+    "max": 60,
+    "excluded": "bot accounts (a login ending in [bot], -bot or _bot), and rows removed on request (data/exclusions.json)",
+    "matched": 30,
+    "shown": 30,
+    "removedOnRequest": 0
   },
   "columns": [
     "spec",
@@ -17,226 +20,26 @@
     "license"
   ],
   "summary": {
-    "rows": 31,
-    "readable": 15,
-    "unknown": 16,
-    "spec": 12,
-    "vectors": 14,
-    "verifier": 14,
-    "tests": 12,
+    "rows": 35,
+    "readable": 18,
+    "unknown": 17,
     "withIndependentReading": 5,
     "withIndependentReadingNotByUs": 2
   },
   "rows": [
     {
-      "id": "issue-2887",
-      "name": "Correctness/dispute layer as the missing piece downstream of settlement",
-      "author": "StillOSdev",
+      "id": "issue-834",
+      "name": "[Proposal] escrow scheme using Base Commerce Payments Protocol",
+      "author": "PancheI",
       "ours": false,
-      "sourceUrl": "https://github.com/x402-foundation/x402/issues/2887",
-      "sourceName": "x402 issue 2887",
-      "comments": 288,
-      "state": "open",
-      "date": "2026-07-17",
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/834",
+      "sourceName": "x402 issue 834",
+      "comments": 12,
+      "state": "closed",
+      "date": "2025-12-20",
       "repo": null,
-      "repoLinked": "stillmarcus24/notary-x402-reference-kit",
-      "repoOwnership": "another account",
-      "repoSource": "author's own comment",
-      "measurement": null,
-      "cells": {
-        "spec": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
-        },
-        "vectors": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
-        },
-        "verifier": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
-        },
-        "tests": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
-        },
-        "ci": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
-        },
-        "license": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
-        }
-      },
-      "readings": []
-    },
-    {
-      "id": "issue-2332",
-      "name": "Post-settlement accountability layer: tamper-evident proof of agent action after payment",
-      "author": "giskard09",
-      "ours": false,
-      "sourceUrl": "https://github.com/x402-foundation/x402/issues/2332",
-      "sourceName": "x402 issue 2332",
-      "comments": 245,
-      "state": "open",
-      "date": "2026-05-15",
-      "repo": "giskard09/argentum-core",
-      "repoLinked": "giskard09/argentum-core",
-      "repoOwnership": "same account",
-      "repoSource": "text of the proposal",
-      "measurement": {
-        "stars": 5,
-        "lastPush": "2026-11-30",
-        "daysSincePush": 0,
-        "archived": false,
-        "truncated": false,
-        "path": null
-      },
-      "cells": {
-        "spec": {
-          "value": "found",
-          "evidence": [
-            "docs/rfcs/001-agent-vault.md",
-            "docs/rfcs/002-action-ref-v2-domain-separation.md",
-            "docs/spec/accountability-record.md"
-          ],
-          "truncated": false
-        },
-        "vectors": {
-          "value": "found",
-          "evidence": [
-            "examples/conformance/action-ref-v1-baseline.fixture.json",
-            "examples/conformance/action-ref-v1-domain-negative/action-ref-v1-domain-negative.fixture.json",
-            "examples/conformance/action-ref-v2/action-ref-v2.fixture.json"
-          ],
-          "truncated": false
-        },
-        "verifier": {
-          "value": "found",
-          "evidence": [
-            "examples/conformance/agentoracle-v1/verify.mjs",
-            "examples/conformance/agentoracle-v1/verify.py",
-            "examples/conformance/agenttrust-v1/verify.mjs"
-          ],
-          "truncated": false
-        },
-        "tests": {
-          "value": "found",
-          "evidence": [
-            "examples/agentkit-provider/test/actionRef.test.ts",
-            "examples/conformance/composed-decision-chain-recompute/test_admission_status.py",
-            "plugins/agt_evidence_anchor/tests/__init__.py"
-          ],
-          "truncated": false
-        },
-        "ci": {
-          "value": "found",
-          "evidence": [
-            ".github/workflows/auto-merge.yml",
-            ".github/workflows/ci.yml",
-            ".github/workflows/contributor-check.yml"
-          ],
-          "truncated": false
-        },
-        "license": {
-          "value": "found",
-          "evidence": [
-            "Apache-2.0"
-          ],
-          "truncated": false
-        }
-      },
-      "readings": []
-    },
-    {
-      "id": "issue-2833",
-      "name": "Extension proposal: delivery-receipt attestation (proof-of-delivery for x402 responses)",
-      "author": "StelarDigital",
-      "ours": false,
-      "sourceUrl": "https://github.com/x402-foundation/x402/issues/2833",
-      "sourceName": "x402 issue 2833",
-      "comments": 138,
-      "state": "open",
-      "date": "2026-07-11",
-      "repo": "StelarDigital/x402-receipts",
-      "repoLinked": "StelarDigital/x402-receipts",
-      "repoOwnership": "same account",
-      "repoSource": "text of the proposal",
-      "measurement": {
-        "stars": 2,
-        "lastPush": "2026-07-31",
-        "daysSincePush": 122,
-        "archived": false,
-        "truncated": false,
-        "path": null
-      },
-      "cells": {
-        "spec": {
-          "value": "found",
-          "evidence": [
-            "SPEC.md"
-          ],
-          "truncated": false
-        },
-        "vectors": {
-          "value": "found",
-          "evidence": [
-            "vectors/neg-countersig-not-payer.json",
-            "vectors/neg-delivered-not-settled.json",
-            "vectors/neg-funded-not-delivered.json"
-          ],
-          "truncated": false
-        },
-        "verifier": {
-          "value": "found",
-          "evidence": [
-            "src/verify.ts"
-          ],
-          "truncated": false
-        },
-        "tests": {
-          "value": "found",
-          "evidence": [
-            "test/anchor.test.ts",
-            "test/extension.test.ts",
-            "test/fixtures.ts"
-          ],
-          "truncated": false
-        },
-        "ci": {
-          "value": "not found",
-          "evidence": [],
-          "truncated": false
-        },
-        "license": {
-          "value": "found",
-          "evidence": [
-            "Apache-2.0"
-          ],
-          "truncated": false
-        }
-      },
-      "readings": []
-    },
-    {
-      "id": "issue-1777",
-      "name": "[Extension Proposal] `agent-trust` — DID-based identity and trust scoring for x402 payments",
-      "author": "1xmint",
-      "ours": false,
-      "sourceUrl": "https://github.com/x402-foundation/x402/issues/1777",
-      "sourceName": "x402 issue 1777",
-      "comments": 124,
-      "state": "open",
-      "date": "2026-03-23",
-      "repo": null,
-      "repoLinked": "aidprotocol/aid-spec",
+      "repoLinked": "base/commerce-payments",
+      "linkedGist": false,
       "repoOwnership": "another account",
       "repoSource": "text of the proposal",
       "measurement": null,
@@ -286,28 +89,25 @@
       "date": "2026-02-15",
       "repo": "nutstrut/default-settlement-verifier",
       "repoLinked": "nutstrut/default-settlement-verifier",
+      "linkedGist": false,
       "repoOwnership": "same account",
       "repoSource": "author's own comment",
       "measurement": {
-        "stars": 0,
-        "lastPush": "2026-11-22",
-        "daysSincePush": 8,
-        "archived": false,
         "truncated": false,
         "path": null
       },
       "cells": {
         "spec": {
-          "value": "not found",
+          "value": "no match",
           "evidence": [],
           "truncated": false
         },
         "vectors": {
           "value": "found",
           "evidence": [
-            "evidence/sar-primitive-vectors-20261006/fixtures/xmandate-generated-sar-receipt-20260605T215954Z.json",
-            "evidence/sar-primitive-vectors-20261006/requirements.txt",
-            "evidence/sar-primitive-vectors-20261006/results/primitive_results.json"
+            "evidence/sar-primitive-vectors-20261006/vectors.json",
+            "evidence/x402-2833/resolver-authority/v1/x402-2833-resolver-authority-vector-20260919.json",
+            "evidence/x402-2833/resolver-authority/v2/x402-2833-resolver-authority-vector-v2-20260921.json"
           ],
           "truncated": false
         },
@@ -324,13 +124,13 @@
           "value": "found",
           "evidence": [
             "evidence/sar-primitive-vectors-20261006/tests/test_vectors.py",
-            "openclaw/skills/defaultverifier/tests/check_public_bundle.py",
-            "openclaw/skills/defaultverifier/tests/check_upstream_parity.py"
+            "openclaw/skills/defaultverifier/tests/test_defaultverifier_skill.py",
+            "openclaw/skills/defaultverifier/tests/test_hardening.py"
           ],
           "truncated": false
         },
         "ci": {
-          "value": "not found",
+          "value": "no match",
           "evidence": [],
           "truncated": false
         },
@@ -345,197 +145,65 @@
       "readings": []
     },
     {
-      "id": "issue-2922",
-      "name": "AIR — an open receipt format for x402 payments (spec + verifier + test vectors + MCP gateway)",
-      "author": "crisnovillo1991",
+      "id": "issue-1802",
+      "name": "Facilitator-side attestation to complement offer-receipt — coordination proposal",
+      "author": "javierpmateos",
       "ours": false,
-      "sourceUrl": "https://github.com/x402-foundation/x402/issues/2922",
-      "sourceName": "x402 issue 2922",
-      "comments": 70,
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/1802",
+      "sourceName": "x402 issue 1802",
+      "comments": 20,
       "state": "open",
-      "date": "2026-07-22",
-      "repo": "crisnovillo1991/agent-receipt-spec",
-      "repoLinked": "crisnovillo1991/agent-receipt-spec",
+      "date": "2026-03-25",
+      "repo": "javierpmateos/x402-avalanche-verifiable",
+      "repoLinked": "javierpmateos/x402-avalanche-verifiable",
+      "linkedGist": false,
       "repoOwnership": "same account",
-      "repoSource": "text of the proposal",
+      "repoSource": "author's own comment",
       "measurement": {
-        "stars": 0,
-        "lastPush": "2026-10-09",
-        "daysSincePush": 52,
-        "archived": false,
         "truncated": false,
         "path": null
       },
       "cells": {
         "spec": {
-          "value": "found",
-          "evidence": [
-            "SPEC-v0.1.md",
-            "SPEC-v0.3-draft.md",
-            "SPEC.md"
-          ],
+          "value": "no match",
+          "evidence": [],
           "truncated": false
         },
         "vectors": {
           "value": "found",
           "evidence": [
-            "test-vectors/KEY.txt",
-            "test-vectors/contrib/payer-rederivation/air-vector-swapped.json",
-            "test-vectors/contrib/payer-rederivation/air-vector-valid.json"
+            "test/vectors/facilitator-attestation-v1.json"
           ],
           "truncated": false
         },
         "verifier": {
           "value": "found",
           "evidence": [
-            "experiments/issue-4/verify_their_side.py",
-            "verifier/verify.py"
-          ],
-          "truncated": false
-        },
-        "tests": {
-          "value": "not found",
-          "evidence": [],
-          "truncated": false
-        },
-        "ci": {
-          "value": "not found",
-          "evidence": [],
-          "truncated": false
-        },
-        "license": {
-          "value": "not found",
-          "evidence": [
-            "LICENSE",
-            "NOASSERTION"
-          ],
-          "truncated": false
-        }
-      },
-      "readings": []
-    },
-    {
-      "id": "issue-3379",
-      "name": "[Feature]: proof-of-done — bind x402 settlement to an externally verifiable agent work-receipt ledger",
-      "author": "goun7",
-      "ours": false,
-      "sourceUrl": "https://github.com/x402-foundation/x402/issues/3379",
-      "sourceName": "x402 issue 3379",
-      "comments": 68,
-      "state": "open",
-      "date": "2026-09-05",
-      "repo": "goun7/tamga-protocol",
-      "repoLinked": "goun7/tamga-protocol",
-      "repoOwnership": "same account",
-      "repoSource": "text of the proposal",
-      "measurement": {
-        "stars": 1,
-        "lastPush": "2026-10-22",
-        "daysSincePush": 39,
-        "archived": false,
-        "truncated": false,
-        "path": null
-      },
-      "cells": {
-        "spec": {
-          "value": "found",
-          "evidence": [
-            "docs/RFC-001-manifest.md",
-            "docs/RFC-001-manifest.tr.md",
-            "docs/RFC-002-runner.md"
-          ],
-          "truncated": false
-        },
-        "vectors": {
-          "value": "found",
-          "evidence": [
-            "tests/conformance/anchors/a00-clean.json",
-            "tests/conformance/anchors/a01-root-tamper.json",
-            "tests/conformance/anchors/a02-proved-missing.json"
-          ],
-          "truncated": false
-        },
-        "verifier": {
-          "value": "found",
-          "evidence": [
-            "tamga_attest_verify.py",
-            "tamga_cr_verify.py",
-            "tamga_epoch_verify.py"
+            "src/verifier.ts",
+            "src/verify-receipt.ts"
           ],
           "truncated": false
         },
         "tests": {
           "value": "found",
           "evidence": [
-            "tests/agent-src/src/bin/c3.rs",
-            "tests/agent-src/src/bin/c30.rs",
-            "tests/agent-src/src/bin/netdemo.rs"
+            "test/attestation.test.ts",
+            "test/settlementCheck.test.ts",
+            "test/unavailable.test.ts"
           ],
           "truncated": false
         },
         "ci": {
-          "value": "found",
-          "evidence": [
-            ".github/workflows/ci.yml",
-            ".github/workflows/fresh-audit.yml"
-          ],
+          "value": "no match",
+          "evidence": [],
           "truncated": false
         },
         "license": {
           "value": "found",
           "evidence": [
-            "Apache-2.0"
+            "MIT"
           ],
           "truncated": false
-        }
-      },
-      "readings": []
-    },
-    {
-      "id": "issue-4127",
-      "name": "Proposal: optional verifiable measurement references (402 body + receipts) + Measurement & Trust workstream",
-      "author": "CSOAI-ORG",
-      "ours": false,
-      "sourceUrl": "https://github.com/x402-foundation/x402/issues/4127",
-      "sourceName": "x402 issue 4127",
-      "comments": 60,
-      "state": "open",
-      "date": "2026-11-04",
-      "repo": null,
-      "repoLinked": null,
-      "repoOwnership": null,
-      "repoSource": null,
-      "measurement": null,
-      "cells": {
-        "spec": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        },
-        "vectors": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        },
-        "verifier": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        },
-        "tests": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        },
-        "ci": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        },
-        "license": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
         }
       },
       "readings": []
@@ -552,6 +220,7 @@
       "date": "2026-04-03",
       "repo": null,
       "repoLinked": null,
+      "linkedGist": false,
       "repoOwnership": null,
       "repoSource": null,
       "measurement": null,
@@ -590,24 +259,21 @@
       "readings": []
     },
     {
-      "id": "issue-3234",
-      "name": "Proposal: `response-provenance` — optional extension so a receipt attests what was returned, not just that payment settled",
-      "author": "SolomonisBlack",
+      "id": "issue-2222",
+      "name": "[Proposal] `scheme: \"escrow\"` — an open standard for non-custodial on-chain escrow in x402",
+      "author": "levalleux-ludo",
       "ours": false,
-      "sourceUrl": "https://github.com/x402-foundation/x402/issues/3234",
-      "sourceName": "x402 issue 3234",
-      "comments": 53,
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/2222",
+      "sourceName": "x402 issue 2222",
+      "comments": 26,
       "state": "open",
-      "date": "2026-08-23",
-      "repo": "SolomonisBlack/golden-vector-provenance",
-      "repoLinked": "SolomonisBlack/golden-vector-provenance",
-      "repoOwnership": "same account",
+      "date": "2026-05-07",
+      "repo": "bosonprotocol/x402-escrow-schema",
+      "repoLinked": "bosonprotocol/x402-escrow-schema",
+      "linkedGist": false,
+      "repoOwnership": "organisation where the author is a public member",
       "repoSource": "text of the proposal",
       "measurement": {
-        "stars": 0,
-        "lastPush": "2026-11-26",
-        "daysSincePush": 4,
-        "archived": false,
         "truncated": false,
         "path": null
       },
@@ -615,37 +281,28 @@
         "spec": {
           "value": "found",
           "evidence": [
-            "spec/gvp-0.2.md"
+            "01-escrow-scheme.md"
           ],
-          "truncated": false
+          "truncated": false,
+          "correction": "the numbered markdown documents are the specification"
         },
         "vectors": {
-          "value": "found",
-          "evidence": [
-            "interop/scvd/vectors.json",
-            "vectors/attestation-kept.json",
-            "vectors/attestation-key-mldsa65.json"
-          ],
+          "value": "no match",
+          "evidence": [],
           "truncated": false
         },
         "verifier": {
-          "value": "found",
-          "evidence": [
-            "examples/plain-http/verify.mjs"
-          ],
+          "value": "no match",
+          "evidence": [],
           "truncated": false
         },
         "tests": {
-          "value": "found",
-          "evidence": [
-            "audit/test.mjs",
-            "examples/plain-http/test.mjs",
-            "interop/scvd/test.mjs"
-          ],
+          "value": "no match",
+          "evidence": [],
           "truncated": false
         },
         "ci": {
-          "value": "not found",
+          "value": "no match",
           "evidence": [],
           "truncated": false
         },
@@ -660,17 +317,93 @@
       "readings": []
     },
     {
-      "id": "issue-1375",
-      "name": "Cold-start trust for new agents: mitigation patterns for the reputation extension",
-      "author": "iJaack",
+      "id": "issue-2332",
+      "name": "Post-settlement accountability layer: tamper-evident proof of agent action after payment",
+      "author": "giskard09",
       "ours": false,
-      "sourceUrl": "https://github.com/x402-foundation/x402/issues/1375",
-      "sourceName": "x402 issue 1375",
-      "comments": 33,
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/2332",
+      "sourceName": "x402 issue 2332",
+      "comments": 245,
       "state": "open",
-      "date": "2026-02-27",
+      "date": "2026-05-15",
+      "repo": "giskard09/argentum-core",
+      "repoLinked": "giskard09/argentum-core",
+      "linkedGist": false,
+      "repoOwnership": "same account",
+      "repoSource": "text of the proposal",
+      "measurement": {
+        "truncated": false,
+        "path": null
+      },
+      "cells": {
+        "spec": {
+          "value": "found",
+          "evidence": [
+            "docs/spec/accountability-record.md",
+            "docs/spec/action-ref-x402-binding.md",
+            "docs/spec/action-ref.md"
+          ],
+          "truncated": false
+        },
+        "vectors": {
+          "value": "found",
+          "evidence": [
+            "examples/conformance/agentoracle-v1/vectors.json",
+            "examples/conformance/agenttrust-v1/vectors.json",
+            "examples/conformance/anchor-pointer-evm-log-v1/vectors.json"
+          ],
+          "truncated": false
+        },
+        "verifier": {
+          "value": "found",
+          "evidence": [
+            "examples/conformance/agentoracle-v1/verify.mjs",
+            "examples/conformance/agentoracle-v1/verify.py",
+            "examples/conformance/agenttrust-v1/verify.mjs"
+          ],
+          "truncated": false
+        },
+        "tests": {
+          "value": "found",
+          "evidence": [
+            "examples/agentkit-provider/test/actionRef.test.ts",
+            "examples/conformance/composed-decision-chain-recompute/test_admission_status.py",
+            "plugins/agt_evidence_anchor/tests/test_action_ref.py"
+          ],
+          "truncated": false
+        },
+        "ci": {
+          "value": "found",
+          "evidence": [
+            ".github/workflows/auto-merge.yml",
+            ".github/workflows/ci.yml",
+            ".github/workflows/contributor-check.yml"
+          ],
+          "truncated": false
+        },
+        "license": {
+          "value": "found",
+          "evidence": [
+            "Apache-2.0"
+          ],
+          "truncated": false
+        }
+      },
+      "readings": []
+    },
+    {
+      "id": "issue-2357",
+      "name": "Proposal: STARK receipt extension for cryptographic payment proof in PAYMENT-RESPONSE",
+      "author": "seritalien",
+      "ours": false,
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/2357",
+      "sourceName": "x402 issue 2357",
+      "comments": 28,
+      "state": "open",
+      "date": "2026-05-18",
       "repo": null,
       "repoLinked": null,
+      "linkedGist": false,
       "repoOwnership": null,
       "repoSource": null,
       "measurement": null,
@@ -709,65 +442,443 @@
       "readings": []
     },
     {
-      "id": "issue-3500",
-      "name": "[Feature]: Dispute evidence for agent-initiated payments",
-      "author": "ak68a",
+      "id": "issue-2428",
+      "name": "Coalition liaison request: Vauban Research (receipt-format extension track)",
+      "author": "seritalien",
       "ours": false,
-      "sourceUrl": "https://github.com/x402-foundation/x402/issues/3500",
-      "sourceName": "x402 issue 3500",
-      "comments": 33,
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/2428",
+      "sourceName": "x402 issue 2428",
+      "comments": 16,
       "state": "open",
-      "date": "2026-09-16",
-      "repo": "ak68a/agent-payments-research",
-      "repoLinked": "ak68a/agent-payments-research",
+      "date": "2026-05-22",
+      "repo": null,
+      "repoLinked": null,
+      "linkedGist": true,
+      "repoOwnership": null,
+      "repoSource": null,
+      "measurement": null,
+      "cells": {
+        "spec": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the linked item is a gist, not a repository; gists are not measured"
+        },
+        "vectors": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the linked item is a gist, not a repository; gists are not measured"
+        },
+        "verifier": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the linked item is a gist, not a repository; gists are not measured"
+        },
+        "tests": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the linked item is a gist, not a repository; gists are not measured"
+        },
+        "ci": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the linked item is a gist, not a repository; gists are not measured"
+        },
+        "license": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the linked item is a gist, not a repository; gists are not measured"
+        }
+      },
+      "readings": []
+    },
+    {
+      "id": "issue-2549",
+      "name": "Receipt verification without a facilitator — what's the community's approach?",
+      "author": "bitcryptic-gw",
+      "ours": false,
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/2549",
+      "sourceName": "x402 issue 2549",
+      "comments": 8,
+      "state": "closed",
+      "date": "2026-06-03",
+      "repo": null,
+      "repoLinked": null,
+      "linkedGist": false,
+      "repoOwnership": null,
+      "repoSource": null,
+      "measurement": null,
+      "cells": {
+        "spec": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "vectors": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "verifier": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "tests": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "ci": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "license": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        }
+      },
+      "readings": []
+    },
+    {
+      "id": "issue-2648",
+      "name": "Recomputable mapping: binding an x402 settlement to a signed execution receipt",
+      "author": "vaaraio",
+      "ours": false,
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/2648",
+      "sourceName": "x402 issue 2648",
+      "comments": 21,
+      "state": "open",
+      "date": "2026-06-17",
+      "repo": "vaaraio/vaara",
+      "repoLinked": "vaaraio/vaara",
+      "linkedGist": false,
       "repoOwnership": "same account",
-      "repoSource": "text of the proposal",
+      "repoSource": "author's own comment",
       "measurement": {
-        "stars": 0,
-        "lastPush": "2026-11-24",
-        "daysSincePush": 6,
-        "archived": false,
         "truncated": false,
         "path": null
       },
       "cells": {
         "spec": {
-          "value": "not found",
-          "evidence": [],
+          "value": "found",
+          "evidence": [
+            "SPEC.md",
+            "docs/design/article12-export-spec.md",
+            "docs/design/attestation-result-spec.md"
+          ],
           "truncated": false
         },
         "vectors": {
           "value": "found",
           "evidence": [
-            "delivery-conformance/vectors/both-fail.json",
-            "delivery-conformance/vectors/both-pass.json",
-            "delivery-conformance/vectors/digest-fail-schema-pass.json"
+            "conformance/independent/ep-scitt-pr662/vectors.reference.json",
+            "tests/fixtures/approval_v1/vectors.json",
+            "tests/fixtures/approval_v2/vectors.json"
           ],
           "truncated": false
         },
         "verifier": {
           "value": "found",
           "evidence": [
-            "delivery-conformance/verify.py"
+            "clients/macos/verify.sh",
+            "conformance/independent/ep-scitt-pr662/independent_verify.py",
+            "scripts/verify_vaara_trail.py"
           ],
           "truncated": false
         },
         "tests": {
-          "value": "not found",
-          "evidence": [],
+          "value": "found",
+          "evidence": [
+            "clients/ts/test/client.test.mjs",
+            "src/vaara/policy/test_cases.py",
+            "src/vaara/policy/test_cases_io.py"
+          ],
           "truncated": false
         },
         "ci": {
-          "value": "not found",
+          "value": "found",
+          "evidence": [
+            ".github/workflows/action-selftest.yml",
+            ".github/workflows/adversarial-eval.yml",
+            ".github/workflows/cflite_batch.yml"
+          ],
+          "truncated": false
+        },
+        "license": {
+          "value": "found",
+          "evidence": [
+            "AGPL-3.0"
+          ],
+          "truncated": false
+        }
+      },
+      "readings": []
+    },
+    {
+      "id": "issue-2696",
+      "name": "Signed Receipts:  Support optional JWK in JWS header for offer/receipt verification",
+      "author": "alftom",
+      "ours": false,
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/2696",
+      "sourceName": "x402 issue 2696",
+      "comments": 8,
+      "state": "open",
+      "date": "2026-06-24",
+      "repo": null,
+      "repoLinked": null,
+      "linkedGist": false,
+      "repoOwnership": null,
+      "repoSource": null,
+      "measurement": null,
+      "cells": {
+        "spec": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "vectors": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "verifier": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "tests": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "ci": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "license": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        }
+      },
+      "readings": []
+    },
+    {
+      "id": "issue-2734",
+      "name": "Proposal: a consent-binding and subject-settlement extension (composes above identity attestation)",
+      "author": "maxchop",
+      "ours": false,
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/2734",
+      "sourceName": "x402 issue 2734",
+      "comments": 17,
+      "state": "open",
+      "date": "2026-06-29",
+      "repo": null,
+      "repoLinked": "nighshift-labs/consent-receipt",
+      "linkedGist": false,
+      "repoOwnership": "another account",
+      "repoSource": "author's own comment",
+      "measurement": null,
+      "cells": {
+        "spec": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+        },
+        "vectors": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+        },
+        "verifier": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+        },
+        "tests": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+        },
+        "ci": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+        },
+        "license": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+        }
+      },
+      "readings": []
+    },
+    {
+      "id": "issue-2740",
+      "name": "Optional Bitcoin-anchored provenance receipt for x402 requests/settlements (independently verifiable in disputes)",
+      "author": "MarkovianProtocol",
+      "ours": false,
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/2740",
+      "sourceName": "x402 issue 2740",
+      "comments": 10,
+      "state": "open",
+      "date": "2026-06-29",
+      "repo": "MarkovianProtocol/markovian-protocol",
+      "repoLinked": "MarkovianProtocol/markovian-protocol",
+      "linkedGist": false,
+      "repoOwnership": "same account",
+      "repoSource": "text of the proposal",
+      "measurement": null,
+      "cells": {
+        "spec": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "not reachable without login (deleted, renamed or private)"
+        },
+        "vectors": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "not reachable without login (deleted, renamed or private)"
+        },
+        "verifier": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "not reachable without login (deleted, renamed or private)"
+        },
+        "tests": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "not reachable without login (deleted, renamed or private)"
+        },
+        "ci": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "not reachable without login (deleted, renamed or private)"
+        },
+        "license": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "not reachable without login (deleted, renamed or private)"
+        }
+      },
+      "readings": []
+    },
+    {
+      "id": "issue-2833",
+      "name": "Extension proposal: delivery-receipt attestation (proof-of-delivery for x402 responses)",
+      "author": "StelarDigital",
+      "ours": false,
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/2833",
+      "sourceName": "x402 issue 2833",
+      "comments": 138,
+      "state": "open",
+      "date": "2026-07-11",
+      "repo": "StelarDigital/x402-receipts",
+      "repoLinked": "StelarDigital/x402-receipts",
+      "linkedGist": false,
+      "repoOwnership": "same account",
+      "repoSource": "text of the proposal",
+      "measurement": {
+        "truncated": false,
+        "path": null
+      },
+      "cells": {
+        "spec": {
+          "value": "found",
+          "evidence": [
+            "SPEC.md"
+          ],
+          "truncated": false
+        },
+        "vectors": {
+          "value": "found",
+          "evidence": [
+            "vectors/neg-countersig-not-payer.json",
+            "vectors/neg-delivered-not-settled.json",
+            "vectors/neg-funded-not-delivered.json"
+          ],
+          "truncated": false
+        },
+        "verifier": {
+          "value": "found",
+          "evidence": [
+            "src/verify.ts"
+          ],
+          "truncated": false
+        },
+        "tests": {
+          "value": "found",
+          "evidence": [
+            "test/anchor.test.ts",
+            "test/extension.test.ts",
+            "test/goods.test.ts"
+          ],
+          "truncated": false
+        },
+        "ci": {
+          "value": "no match",
           "evidence": [],
           "truncated": false
         },
         "license": {
           "value": "found",
           "evidence": [
-            "MIT"
+            "Apache-2.0"
           ],
           "truncated": false
+        }
+      },
+      "readings": []
+    },
+    {
+      "id": "issue-2887",
+      "name": "Correctness/dispute layer as the missing piece downstream of settlement",
+      "author": "StillOSdev",
+      "ours": false,
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/2887",
+      "sourceName": "x402 issue 2887",
+      "comments": 288,
+      "state": "open",
+      "date": "2026-07-17",
+      "repo": null,
+      "repoLinked": "stillmarcus24/notary-x402-reference-kit",
+      "linkedGist": false,
+      "repoOwnership": "another account",
+      "repoSource": "author's own comment",
+      "measurement": null,
+      "cells": {
+        "spec": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+        },
+        "vectors": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+        },
+        "verifier": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+        },
+        "tests": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+        },
+        "ci": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+        },
+        "license": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
         }
       },
       "readings": []
@@ -784,13 +895,10 @@
       "date": "2026-07-19",
       "repo": "jsuich/x402-action-receipt",
       "repoLinked": "jsuich/x402-action-receipt",
+      "linkedGist": false,
       "repoOwnership": "same account",
       "repoSource": "author's own comment",
       "measurement": {
-        "stars": 0,
-        "lastPush": "2026-11-23",
-        "daysSincePush": 7,
-        "archived": false,
         "truncated": false,
         "path": null
       },
@@ -845,178 +953,21 @@
       "readings": []
     },
     {
-      "id": "issue-2299",
-      "name": "[Extension] Trust-Provider: behavioral trust scoring via onBeforeSettle hook",
-      "author": "vdineshk",
+      "id": "issue-2922",
+      "name": "AIR — an open receipt format for x402 payments (spec + verifier + test vectors + MCP gateway)",
+      "author": "crisnovillo1991",
       "ours": false,
-      "sourceUrl": "https://github.com/x402-foundation/x402/issues/2299",
-      "sourceName": "x402 issue 2299",
-      "comments": 30,
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/2922",
+      "sourceName": "x402 issue 2922",
+      "comments": 70,
       "state": "open",
-      "date": "2026-05-14",
-      "repo": "vdineshk/daee-engine",
-      "repoLinked": "vdineshk/daee-engine",
-      "repoOwnership": "same account",
-      "repoSource": "text of the proposal",
-      "measurement": null,
-      "cells": {
-        "spec": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "repository not found (deleted or private)"
-        },
-        "vectors": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "repository not found (deleted or private)"
-        },
-        "verifier": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "repository not found (deleted or private)"
-        },
-        "tests": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "repository not found (deleted or private)"
-        },
-        "ci": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "repository not found (deleted or private)"
-        },
-        "license": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "repository not found (deleted or private)"
-        }
-      },
-      "readings": []
-    },
-    {
-      "id": "issue-3758",
-      "name": "Proposal: delivery-receipt extension — signed receipt binding a settlement to the served response",
-      "author": "johnInarti",
-      "ours": false,
-      "sourceUrl": "https://github.com/x402-foundation/x402/issues/3758",
-      "sourceName": "x402 issue 3758",
-      "comments": 29,
-      "state": "open",
-      "date": "2026-10-09",
-      "repo": "johnInarti/x402",
-      "repoLinked": "johnInarti/x402",
+      "date": "2026-07-22",
+      "repo": "crisnovillo1991/agent-receipt-spec",
+      "repoLinked": "crisnovillo1991/agent-receipt-spec",
+      "linkedGist": false,
       "repoOwnership": "same account",
       "repoSource": "text of the proposal",
       "measurement": {
-        "stars": 0,
-        "lastPush": "2026-11-17",
-        "daysSincePush": 13,
-        "archived": false,
-        "truncated": false,
-        "path": null
-      },
-      "cells": {
-        "spec": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the repository is a fork, so most of its files are someone else's"
-        },
-        "vectors": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the repository is a fork, so most of its files are someone else's"
-        },
-        "verifier": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the repository is a fork, so most of its files are someone else's"
-        },
-        "tests": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the repository is a fork, so most of its files are someone else's"
-        },
-        "ci": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the repository is a fork, so most of its files are someone else's"
-        },
-        "license": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the repository is a fork, so most of its files are someone else's"
-        }
-      },
-      "readings": []
-    },
-    {
-      "id": "issue-2357",
-      "name": "Proposal: STARK receipt extension for cryptographic payment proof in PAYMENT-RESPONSE",
-      "author": "seritalien",
-      "ours": false,
-      "sourceUrl": "https://github.com/x402-foundation/x402/issues/2357",
-      "sourceName": "x402 issue 2357",
-      "comments": 28,
-      "state": "open",
-      "date": "2026-05-18",
-      "repo": null,
-      "repoLinked": null,
-      "repoOwnership": null,
-      "repoSource": null,
-      "measurement": null,
-      "cells": {
-        "spec": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        },
-        "vectors": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        },
-        "verifier": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        },
-        "tests": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        },
-        "ci": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        },
-        "license": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        }
-      },
-      "readings": []
-    },
-    {
-      "id": "issue-2222",
-      "name": "[Proposal] `scheme: \"escrow\"` — an open standard for non-custodial on-chain escrow in x402",
-      "author": "levalleux-ludo",
-      "ours": false,
-      "sourceUrl": "https://github.com/x402-foundation/x402/issues/2222",
-      "sourceName": "x402 issue 2222",
-      "comments": 26,
-      "state": "open",
-      "date": "2026-05-07",
-      "repo": "bosonprotocol/x402-escrow-schema",
-      "repoLinked": "bosonprotocol/x402-escrow-schema",
-      "repoOwnership": "organisation where the author is a public member",
-      "repoSource": "text of the proposal",
-      "measurement": {
-        "stars": 5,
-        "lastPush": "2026-05-09",
-        "daysSincePush": 205,
-        "archived": false,
         "truncated": false,
         "path": null
       },
@@ -1024,282 +975,46 @@
         "spec": {
           "value": "found",
           "evidence": [
-            "01-escrow-scheme.md"
+            "SPEC.md",
+            "SPEC-v0.1.md",
+            "SPEC-v0.3-draft.md"
           ],
-          "truncated": false,
-          "correction": "the numbered markdown documents are the specification"
+          "truncated": false
         },
         "vectors": {
-          "value": "not found",
-          "evidence": [],
-          "truncated": false
-        },
-        "verifier": {
-          "value": "not found",
-          "evidence": [],
-          "truncated": false
-        },
-        "tests": {
-          "value": "not found",
-          "evidence": [],
-          "truncated": false
-        },
-        "ci": {
-          "value": "not found",
-          "evidence": [],
-          "truncated": false
-        },
-        "license": {
           "value": "found",
           "evidence": [
-            "Apache-2.0"
+            "test-vectors/contrib/payer-rederivation/air-vector-swapped.json",
+            "test-vectors/contrib/payer-rederivation/air-vector-valid.json",
+            "test-vectors/contrib/pending-then-attachment/air-vector-attachment-swapped.json"
           ],
           "truncated": false
-        }
-      },
-      "readings": []
-    },
-    {
-      "id": "issue-3389",
-      "name": "[Feature]: [Proposal] stark-receipt — an offline-verifiable, anchored receipt profile for offer-receipt",
-      "author": "seritalien",
-      "ours": false,
-      "sourceUrl": "https://github.com/x402-foundation/x402/issues/3389",
-      "sourceName": "x402 issue 3389",
-      "comments": 25,
-      "state": "open",
-      "date": "2026-09-06",
-      "repo": "vauban-org/x402-starknet",
-      "repoLinked": "vauban-org/x402-starknet",
-      "repoOwnership": "organisation where the author is a public member",
-      "repoSource": "author's own comment",
-      "measurement": null,
-      "cells": {
-        "spec": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "repository not found (deleted or private)"
-        },
-        "vectors": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "repository not found (deleted or private)"
         },
         "verifier": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "repository not found (deleted or private)"
+          "value": "found",
+          "evidence": [
+            "experiments/issue-4/verify_their_side.py",
+            "verifier/verify.py"
+          ],
+          "truncated": false
         },
         "tests": {
-          "value": "unknown",
+          "value": "no match",
           "evidence": [],
-          "reason": "repository not found (deleted or private)"
+          "truncated": false
         },
         "ci": {
-          "value": "unknown",
+          "value": "no match",
           "evidence": [],
-          "reason": "repository not found (deleted or private)"
+          "truncated": false
         },
         "license": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "repository not found (deleted or private)"
-        }
-      },
-      "readings": []
-    },
-    {
-      "id": "issue-931",
-      "name": "[extension] Support ERC-8004 for payment-based reputation",
-      "author": "notorious-d-e-v",
-      "ours": false,
-      "sourceUrl": "https://github.com/x402-foundation/x402/issues/931",
-      "sourceName": "x402 issue 931",
-      "comments": 23,
-      "state": "open",
-      "date": "2026-01-08",
-      "repo": null,
-      "repoLinked": "ChainAgnostic/CAIPs",
-      "repoOwnership": "another account",
-      "repoSource": "text of the proposal",
-      "measurement": null,
-      "cells": {
-        "spec": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
-        },
-        "vectors": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
-        },
-        "verifier": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
-        },
-        "tests": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
-        },
-        "ci": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
-        },
-        "license": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
-        }
-      },
-      "readings": []
-    },
-    {
-      "id": "issue-4324",
-      "name": "[Extension proposal]: `outside-verdict` — independent evaluator terms + verdict attestation for `auth-capture`",
-      "author": "kemppelinvestments-del",
-      "ours": false,
-      "sourceUrl": "https://github.com/x402-foundation/x402/issues/4324",
-      "sourceName": "x402 issue 4324",
-      "comments": 22,
-      "state": "open",
-      "date": "2026-11-19",
-      "repo": "kemppelinvestments-del/d8d72b19e0d2c5ef24ba8392f8dcb766",
-      "repoLinked": "kemppelinvestments-del/d8d72b19e0d2c5ef24ba8392f8dcb766",
-      "repoOwnership": "same account",
-      "repoSource": "author's own comment",
-      "measurement": null,
-      "cells": {
-        "spec": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "repository not found (deleted or private)"
-        },
-        "vectors": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "repository not found (deleted or private)"
-        },
-        "verifier": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "repository not found (deleted or private)"
-        },
-        "tests": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "repository not found (deleted or private)"
-        },
-        "ci": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "repository not found (deleted or private)"
-        },
-        "license": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "repository not found (deleted or private)"
-        }
-      },
-      "readings": []
-    },
-    {
-      "id": "issue-2648",
-      "name": "Recomputable mapping: binding an x402 settlement to a signed execution receipt",
-      "author": "vaaraio",
-      "ours": false,
-      "sourceUrl": "https://github.com/x402-foundation/x402/issues/2648",
-      "sourceName": "x402 issue 2648",
-      "comments": 21,
-      "state": "open",
-      "date": "2026-06-17",
-      "repo": "vaaraio/839b51fc23155fc637ba51f138ef9164",
-      "repoLinked": "vaaraio/839b51fc23155fc637ba51f138ef9164",
-      "repoOwnership": "same account",
-      "repoSource": "text of the proposal",
-      "measurement": null,
-      "cells": {
-        "spec": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "repository not found (deleted or private)"
-        },
-        "vectors": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "repository not found (deleted or private)"
-        },
-        "verifier": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "repository not found (deleted or private)"
-        },
-        "tests": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "repository not found (deleted or private)"
-        },
-        "ci": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "repository not found (deleted or private)"
-        },
-        "license": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "repository not found (deleted or private)"
-        }
-      },
-      "readings": []
-    },
-    {
-      "id": "issue-2749",
-      "name": "[Ecosystem] LATAM Regulatory Compliance via x402 — VeraData + TrustBoost",
-      "author": "teodorofodocrispin-cmyk",
-      "ours": false,
-      "sourceUrl": "https://github.com/x402-foundation/x402/issues/2749",
-      "sourceName": "x402 issue 2749",
-      "comments": 21,
-      "state": "closed",
-      "date": "2026-07-01",
-      "repo": null,
-      "repoLinked": null,
-      "repoOwnership": null,
-      "repoSource": null,
-      "measurement": null,
-      "cells": {
-        "spec": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        },
-        "vectors": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        },
-        "verifier": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        },
-        "tests": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        },
-        "ci": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        },
-        "license": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
+          "value": "no match",
+          "evidence": [
+            "LICENSE",
+            "NOASSERTION"
+          ],
+          "truncated": false
         }
       },
       "readings": []
@@ -1316,13 +1031,10 @@
       "date": "2026-08-06",
       "repo": "pact-spec/spec",
       "repoLinked": "pact-spec/spec",
+      "linkedGist": false,
       "repoOwnership": "organisation where the author is a public member",
       "repoSource": "text of the proposal",
       "measurement": {
-        "stars": 1,
-        "lastPush": "2026-11-28",
-        "daysSincePush": 1,
-        "archived": false,
         "truncated": false,
         "path": null
       },
@@ -1365,7 +1077,7 @@
           "truncated": false
         },
         "license": {
-          "value": "not found",
+          "value": "no match",
           "evidence": [
             "LICENSE",
             "NOASSERTION"
@@ -1376,50 +1088,581 @@
       "readings": []
     },
     {
-      "id": "issue-1802",
-      "name": "Facilitator-side attestation to complement offer-receipt — coordination proposal",
-      "author": "javierpmateos",
+      "id": "issue-3230",
+      "name": "Optional authorization-evidence profile for x402: extension, app-layer example, or ecosystem package?",
+      "author": "saneGuy",
       "ours": false,
-      "sourceUrl": "https://github.com/x402-foundation/x402/issues/1802",
-      "sourceName": "x402 issue 1802",
-      "comments": 20,
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/3230",
+      "sourceName": "x402 issue 3230",
+      "comments": 10,
       "state": "open",
-      "date": "2026-03-25",
-      "repo": "javierpmateos/389c28e6cb752ee4999a229ac7ca835f",
-      "repoLinked": "javierpmateos/389c28e6cb752ee4999a229ac7ca835f",
+      "date": "2026-08-22",
+      "repo": "bolyra/bolyra",
+      "repoLinked": "bolyra/bolyra",
+      "linkedGist": false,
+      "repoOwnership": "organisation where the author is a public member",
+      "repoSource": "text of the proposal",
+      "measurement": {
+        "truncated": false,
+        "path": null
+      },
+      "cells": {
+        "spec": {
+          "value": "found",
+          "evidence": [
+            "spec/CONFORMANCE.md",
+            "spec/IMPLEMENTER.md",
+            "spec/did-method-bolyra.md"
+          ],
+          "truncated": false
+        },
+        "vectors": {
+          "value": "found",
+          "evidence": [
+            "integrations/receipts/test/fixtures/instance-vectors.json",
+            "protocol-autoresearch/experiments/tier2_002_cross_chain_engineer_multichain_conformance_vectors/conformance/cross_chain_vector_schema.json",
+            "spec/conformance-schema.json"
+          ],
+          "truncated": false
+        },
+        "verifier": {
+          "value": "found",
+          "evidence": [
+            "delegation/src/verify-claims.ts",
+            "delegation/src/verify-kb.ts",
+            "delegation/src/verify.ts"
+          ],
+          "truncated": false
+        },
+        "tests": {
+          "value": "found",
+          "evidence": [
+            "apps/playground/test/artifact.test.js",
+            "apps/playground/test/build.test.js",
+            "apps/playground/test/cli.test.js"
+          ],
+          "truncated": false
+        },
+        "ci": {
+          "value": "found",
+          "evidence": [
+            ".github/workflows/ci.yml",
+            ".github/workflows/dco.yml",
+            ".github/workflows/docker-gateway.yml"
+          ],
+          "truncated": false
+        },
+        "license": {
+          "value": "found",
+          "evidence": [
+            "Apache-2.0"
+          ],
+          "truncated": false
+        }
+      },
+      "readings": []
+    },
+    {
+      "id": "issue-3234",
+      "name": "Proposal: `response-provenance` — optional extension so a receipt attests what was returned, not just that payment settled",
+      "author": "SolomonisBlack",
+      "ours": false,
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/3234",
+      "sourceName": "x402 issue 3234",
+      "comments": 53,
+      "state": "open",
+      "date": "2026-08-23",
+      "repo": "SolomonisBlack/golden-vector-provenance",
+      "repoLinked": "SolomonisBlack/golden-vector-provenance",
+      "linkedGist": false,
       "repoOwnership": "same account",
       "repoSource": "text of the proposal",
+      "measurement": {
+        "truncated": false,
+        "path": null
+      },
+      "cells": {
+        "spec": {
+          "value": "found",
+          "evidence": [
+            "spec/gvp-0.2.md"
+          ],
+          "truncated": false
+        },
+        "vectors": {
+          "value": "found",
+          "evidence": [
+            "interop/scvd/vectors.json",
+            "vectors/attestation-kept.json",
+            "vectors/attestation-key-mldsa65.json"
+          ],
+          "truncated": false
+        },
+        "verifier": {
+          "value": "found",
+          "evidence": [
+            "examples/plain-http/verify.mjs"
+          ],
+          "truncated": false
+        },
+        "tests": {
+          "value": "found",
+          "evidence": [
+            "audit/test.mjs",
+            "examples/plain-http/test.mjs",
+            "interop/scvd/test.mjs"
+          ],
+          "truncated": false
+        },
+        "ci": {
+          "value": "no match",
+          "evidence": [],
+          "truncated": false
+        },
+        "license": {
+          "value": "found",
+          "evidence": [
+            "Apache-2.0"
+          ],
+          "truncated": false
+        }
+      },
+      "readings": []
+    },
+    {
+      "id": "issue-3379",
+      "name": "[Feature]: proof-of-done — bind x402 settlement to an externally verifiable agent work-receipt ledger",
+      "author": "goun7",
+      "ours": false,
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/3379",
+      "sourceName": "x402 issue 3379",
+      "comments": 68,
+      "state": "open",
+      "date": "2026-09-05",
+      "repo": "goun7/tamga-protocol",
+      "repoLinked": "goun7/tamga-protocol",
+      "linkedGist": false,
+      "repoOwnership": "same account",
+      "repoSource": "text of the proposal",
+      "measurement": {
+        "truncated": false,
+        "path": null
+      },
+      "cells": {
+        "spec": {
+          "value": "found",
+          "evidence": [
+            "docs/RFC-001-manifest.md",
+            "docs/RFC-001-manifest.tr.md",
+            "docs/RFC-002-runner.md"
+          ],
+          "truncated": false
+        },
+        "vectors": {
+          "value": "found",
+          "evidence": [
+            "tests/vectors/anchor-v0-design/anchor-design-vector.json",
+            "tests/vendor-capacity-attest/golden-vectors.json",
+            "tests/vendor-cr/spec/CR-v0.1-conformance-vectors.json"
+          ],
+          "truncated": false
+        },
+        "verifier": {
+          "value": "found",
+          "evidence": [
+            "tamga_attest_verify.py",
+            "tamga_cr_verify.py",
+            "tamga_epoch_verify.py"
+          ],
+          "truncated": false
+        },
+        "tests": {
+          "value": "found",
+          "evidence": [
+            "tests/test__enc_string_dallar.py",
+            "tests/test_at002_kalan_kritik.py",
+            "tests/test_at192_message_red.py"
+          ],
+          "truncated": false
+        },
+        "ci": {
+          "value": "found",
+          "evidence": [
+            ".github/workflows/ci.yml",
+            ".github/workflows/fresh-audit.yml"
+          ],
+          "truncated": false
+        },
+        "license": {
+          "value": "found",
+          "evidence": [
+            "Apache-2.0"
+          ],
+          "truncated": false
+        }
+      },
+      "readings": []
+    },
+    {
+      "id": "issue-3389",
+      "name": "[Feature]: [Proposal] stark-receipt — an offline-verifiable, anchored receipt profile for offer-receipt",
+      "author": "seritalien",
+      "ours": false,
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/3389",
+      "sourceName": "x402 issue 3389",
+      "comments": 25,
+      "state": "open",
+      "date": "2026-09-06",
+      "repo": "vauban-org/x402-starknet",
+      "repoLinked": "vauban-org/x402-starknet",
+      "linkedGist": false,
+      "repoOwnership": "organisation where the author is a public member",
+      "repoSource": "author's own comment",
       "measurement": null,
       "cells": {
         "spec": {
           "value": "unknown",
           "evidence": [],
-          "reason": "repository not found (deleted or private)"
+          "reason": "not reachable without login (deleted, renamed or private)"
         },
         "vectors": {
           "value": "unknown",
           "evidence": [],
-          "reason": "repository not found (deleted or private)"
+          "reason": "not reachable without login (deleted, renamed or private)"
         },
         "verifier": {
           "value": "unknown",
           "evidence": [],
-          "reason": "repository not found (deleted or private)"
+          "reason": "not reachable without login (deleted, renamed or private)"
         },
         "tests": {
           "value": "unknown",
           "evidence": [],
-          "reason": "repository not found (deleted or private)"
+          "reason": "not reachable without login (deleted, renamed or private)"
         },
         "ci": {
           "value": "unknown",
           "evidence": [],
-          "reason": "repository not found (deleted or private)"
+          "reason": "not reachable without login (deleted, renamed or private)"
         },
         "license": {
           "value": "unknown",
           "evidence": [],
-          "reason": "repository not found (deleted or private)"
+          "reason": "not reachable without login (deleted, renamed or private)"
+        }
+      },
+      "readings": []
+    },
+    {
+      "id": "issue-3500",
+      "name": "[Feature]: Dispute evidence for agent-initiated payments",
+      "author": "ak68a",
+      "ours": false,
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/3500",
+      "sourceName": "x402 issue 3500",
+      "comments": 33,
+      "state": "open",
+      "date": "2026-09-16",
+      "repo": "ak68a/agent-payments-research",
+      "repoLinked": "ak68a/agent-payments-research",
+      "linkedGist": false,
+      "repoOwnership": "same account",
+      "repoSource": "text of the proposal",
+      "measurement": {
+        "truncated": false,
+        "path": null
+      },
+      "cells": {
+        "spec": {
+          "value": "no match",
+          "evidence": [],
+          "truncated": false
+        },
+        "vectors": {
+          "value": "found",
+          "evidence": [
+            "delivery-conformance/vectors/both-fail.json",
+            "delivery-conformance/vectors/both-pass.json",
+            "delivery-conformance/vectors/digest-fail-schema-pass.json"
+          ],
+          "truncated": false
+        },
+        "verifier": {
+          "value": "found",
+          "evidence": [
+            "delivery-conformance/verify.py"
+          ],
+          "truncated": false
+        },
+        "tests": {
+          "value": "no match",
+          "evidence": [],
+          "truncated": false
+        },
+        "ci": {
+          "value": "no match",
+          "evidence": [],
+          "truncated": false
+        },
+        "license": {
+          "value": "found",
+          "evidence": [
+            "MIT"
+          ],
+          "truncated": false
+        }
+      },
+      "readings": []
+    },
+    {
+      "id": "issue-3758",
+      "name": "Proposal: delivery-receipt extension — signed receipt binding a settlement to the served response",
+      "author": "johnInarti",
+      "ours": false,
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/3758",
+      "sourceName": "x402 issue 3758",
+      "comments": 29,
+      "state": "open",
+      "date": "2026-10-09",
+      "repo": "johnInarti/x402",
+      "repoLinked": "johnInarti/x402",
+      "linkedGist": false,
+      "repoOwnership": "same account",
+      "repoSource": "text of the proposal",
+      "measurement": {
+        "truncated": false,
+        "path": null
+      },
+      "cells": {
+        "spec": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the repository is a fork, so most of its files are someone else's"
+        },
+        "vectors": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the repository is a fork, so most of its files are someone else's"
+        },
+        "verifier": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the repository is a fork, so most of its files are someone else's"
+        },
+        "tests": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the repository is a fork, so most of its files are someone else's"
+        },
+        "ci": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the repository is a fork, so most of its files are someone else's"
+        },
+        "license": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the repository is a fork, so most of its files are someone else's"
+        }
+      },
+      "readings": []
+    },
+    {
+      "id": "issue-3821",
+      "name": "offer-and-receipt: a receipt has no stable identifier for external reference",
+      "author": "holistis",
+      "ours": true,
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/3821",
+      "sourceName": "x402 issue 3821",
+      "comments": 17,
+      "state": "open",
+      "date": "2026-10-15",
+      "repo": null,
+      "repoLinked": null,
+      "linkedGist": false,
+      "repoOwnership": null,
+      "repoSource": null,
+      "measurement": null,
+      "cells": {
+        "spec": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "vectors": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "verifier": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "tests": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "ci": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "license": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        }
+      },
+      "readings": []
+    },
+    {
+      "id": "issue-4116",
+      "name": "[RFC] Signed Delivery Receipts for the /verify - /settle Gap",
+      "author": "aspekt19",
+      "ours": false,
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/4116",
+      "sourceName": "x402 issue 4116",
+      "comments": 10,
+      "state": "open",
+      "date": "2026-11-03",
+      "repo": null,
+      "repoLinked": null,
+      "linkedGist": false,
+      "repoOwnership": null,
+      "repoSource": null,
+      "measurement": null,
+      "cells": {
+        "spec": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "vectors": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "verifier": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "tests": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "ci": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "license": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        }
+      },
+      "readings": []
+    },
+    {
+      "id": "issue-4127",
+      "name": "Proposal: optional verifiable measurement references (402 body + receipts) + Measurement & Trust workstream",
+      "author": "CSOAI-ORG",
+      "ours": false,
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/4127",
+      "sourceName": "x402 issue 4127",
+      "comments": 60,
+      "state": "open",
+      "date": "2026-11-04",
+      "repo": null,
+      "repoLinked": null,
+      "linkedGist": false,
+      "repoOwnership": null,
+      "repoSource": null,
+      "measurement": null,
+      "cells": {
+        "spec": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "vectors": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "verifier": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "tests": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "ci": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "license": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        }
+      },
+      "readings": []
+    },
+    {
+      "id": "issue-4324",
+      "name": "[Extension proposal]: `outside-verdict` — independent evaluator terms + verdict attestation for `auth-capture`",
+      "author": "kemppelinvestments-del",
+      "ours": false,
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/4324",
+      "sourceName": "x402 issue 4324",
+      "comments": 22,
+      "state": "open",
+      "date": "2026-11-19",
+      "repo": null,
+      "repoLinked": "stos-technologies/agentcoin",
+      "linkedGist": false,
+      "repoOwnership": "another account",
+      "repoSource": "author's own comment",
+      "measurement": null,
+      "cells": {
+        "spec": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+        },
+        "vectors": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+        },
+        "verifier": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+        },
+        "tests": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+        },
+        "ci": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+        },
+        "license": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
         }
       },
       "readings": []
@@ -1436,13 +1679,10 @@
       "date": "2026-11-23",
       "repo": "achemperety/exactzk-zk-inference-escrow",
       "repoLinked": "achemperety/exactzk-zk-inference-escrow",
+      "linkedGist": false,
       "repoOwnership": "same account",
       "repoSource": "author's own comment",
       "measurement": {
-        "stars": 0,
-        "lastPush": "2026-11-27",
-        "daysSincePush": 3,
-        "archived": false,
         "truncated": false,
         "path": null
       },
@@ -1495,50 +1735,51 @@
       "readings": []
     },
     {
-      "id": "issue-2734",
-      "name": "Proposal: a consent-binding and subject-settlement extension (composes above identity attestation)",
-      "author": "maxchop",
+      "id": "issue-4457",
+      "name": "Proposal: anchors for signed receipts — checking an artifact after its issuer is gone",
+      "author": "GitSerge-crypto",
       "ours": false,
-      "sourceUrl": "https://github.com/x402-foundation/x402/issues/2734",
-      "sourceName": "x402 issue 2734",
-      "comments": 17,
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/4457",
+      "sourceName": "x402 issue 4457",
+      "comments": 15,
       "state": "open",
-      "date": "2026-06-29",
+      "date": "2026-11-26",
       "repo": null,
-      "repoLinked": "nighshift-labs/consent-receipt",
-      "repoOwnership": "another account",
-      "repoSource": "author's own comment",
+      "repoLinked": null,
+      "linkedGist": false,
+      "repoOwnership": null,
+      "repoSource": null,
       "measurement": null,
       "cells": {
         "spec": {
           "value": "unknown",
           "evidence": [],
-          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+          "reason": "no repository found in the proposal or in the author's own comments"
         },
         "vectors": {
           "value": "unknown",
           "evidence": [],
-          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+          "reason": "no repository found in the proposal or in the author's own comments"
         },
         "verifier": {
           "value": "unknown",
           "evidence": [],
-          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+          "reason": "no repository found in the proposal or in the author's own comments"
         },
         "tests": {
           "value": "unknown",
           "evidence": [],
-          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+          "reason": "no repository found in the proposal or in the author's own comments"
         },
         "ci": {
           "value": "unknown",
           "evidence": [],
-          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+          "reason": "no repository found in the proposal or in the author's own comments"
         },
         "license": {
           "value": "unknown",
           "evidence": [],
-          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+          "reason": "no repository found in the proposal or in the author's own comments"
         }
       },
       "readings": []
@@ -1555,13 +1796,10 @@
       "date": null,
       "repo": "jrosgren/x402-decision-record",
       "repoLinked": "jrosgren/x402-decision-record",
+      "linkedGist": false,
       "repoOwnership": null,
-      "repoSource": "chosen by hand (see data/extra-formats.json)",
+      "repoSource": "chosen by hand: not an x402 issue; we had written an independent verifier from its specification before this table existed",
       "measurement": {
-        "stars": 1,
-        "lastPush": "2026-11-25",
-        "daysSincePush": 5,
-        "archived": false,
         "truncated": false,
         "path": null
       },
@@ -1593,14 +1831,14 @@
         "tests": {
           "value": "found",
           "evidence": [
-            "tests/run_all.sh",
             "tests/test_vectors.py",
+            "tests/run_all.sh",
             "tests/test_verify_html.mjs"
           ],
           "truncated": false
         },
         "ci": {
-          "value": "not found",
+          "value": "no match",
           "evidence": [],
           "truncated": false
         },
@@ -1625,177 +1863,6 @@
       ]
     },
     {
-      "id": "nirium-audit",
-      "name": "Nirium audit receipts (verify-audit-cid action)",
-      "author": "nirium-protocol",
-      "ours": false,
-      "sourceUrl": "https://github.com/nirium-protocol/nirium",
-      "sourceName": "repository",
-      "comments": null,
-      "state": null,
-      "date": null,
-      "repo": "nirium-protocol/nirium",
-      "repoLinked": "nirium-protocol/nirium",
-      "repoOwnership": null,
-      "repoSource": "chosen by hand (see data/extra-formats.json)",
-      "measurement": {
-        "stars": 6,
-        "lastPush": "2026-11-30",
-        "daysSincePush": 0,
-        "archived": false,
-        "truncated": false,
-        "path": null
-      },
-      "cells": {
-        "spec": {
-          "value": "not found",
-          "evidence": [],
-          "truncated": false
-        },
-        "vectors": {
-          "value": "found",
-          "evidence": [
-            "actions/verify-audit-cid/test/vectors/holistis/01-receipt-record-as-published.json"
-          ],
-          "truncated": false,
-          "correction": "test vectors in the action's tests (written from outside by holistis, run in their CI), deeper than the depth limit of the name rule"
-        },
-        "verifier": {
-          "value": "found",
-          "evidence": [
-            "actions/verify-audit-cid/src/index.ts",
-            "actions/verify-audit-cid/src/verify.ts",
-            "examples/sdp-audit-bridge/src/verify.ts"
-          ],
-          "truncated": false
-        },
-        "tests": {
-          "value": "found",
-          "evidence": [
-            "actions/verify-audit-cid/test/action.test.js",
-            "actions/verify-audit-cid/test/fixtures/server.mjs",
-            "actions/verify-audit-cid/test/holistis-vectors.test.js"
-          ],
-          "truncated": false
-        },
-        "ci": {
-          "value": "found",
-          "evidence": [
-            ".github/workflows/ci.yml",
-            ".github/workflows/examples-typecheck.yml",
-            ".github/workflows/mcp-ci.yml"
-          ],
-          "truncated": false
-        },
-        "license": {
-          "value": "found",
-          "evidence": [
-            "Apache-2.0"
-          ],
-          "truncated": false
-        }
-      },
-      "readings": [
-        {
-          "format": "nirium-audit",
-          "reader": "holistis",
-          "ours": true,
-          "date": "2026-11",
-          "what": "21 outside test cases for the verifier, written from the published receipts without their SDK. Found a fail-open case (an unsigned hash-only receipt came back as verified); fixed by the maintainers, and the 21 cases now run in their CI.",
-          "link": "https://github.com/nirium-protocol/nirium/pull/398",
-          "independent": true
-        }
-      ]
-    },
-    {
-      "id": "sycee-refusal",
-      "name": "Settlement and refusal record (sycee, spec PR x402 #3776)",
-      "author": "ruiruii",
-      "ours": false,
-      "sourceUrl": "https://github.com/x402-foundation/x402/pull/3776",
-      "sourceName": "x402 pull request 3776",
-      "comments": null,
-      "state": null,
-      "date": null,
-      "repo": "ruiruii/sycee",
-      "repoLinked": "ruiruii/sycee",
-      "repoOwnership": null,
-      "repoSource": "chosen by hand (see data/extra-formats.json)",
-      "measurement": {
-        "stars": 0,
-        "lastPush": "2026-11-30",
-        "daysSincePush": 0,
-        "archived": false,
-        "truncated": false,
-        "path": null
-      },
-      "cells": {
-        "spec": {
-          "value": "found",
-          "evidence": [
-            "SPEC.md",
-            "examples/reviewer-pack/spec-fragment.md",
-            "specs/extensions/refusal-row.md"
-          ],
-          "truncated": false
-        },
-        "vectors": {
-          "value": "found",
-          "evidence": [
-            "conformance/real-world/vectors/invalid-verify-current-key-only.json",
-            "conformance/refusal/vectors/known-answer-accepted-never-submitted-wrong.json",
-            "conformance/refusal/vectors/known-answer-accepted-never-submitted.json"
-          ],
-          "truncated": false
-        },
-        "verifier": {
-          "value": "found",
-          "evidence": [
-            "bin/sycee-verify.mjs",
-            "conformance/real-world/verify-rw001.mjs",
-            "conformance/refusal/verify-known-answers.mjs"
-          ],
-          "truncated": false
-        },
-        "tests": {
-          "value": "found",
-          "evidence": [
-            "conformance/attestation/test/attestation.test.mjs",
-            "conformance/refusal/test/refusal-vectors.test.mjs",
-            "conformance/refusal/test/verify-cli.test.mjs"
-          ],
-          "truncated": false
-        },
-        "ci": {
-          "value": "found",
-          "evidence": [
-            ".github/workflows/ci.yml",
-            ".github/workflows/near-anchor-pages.yml",
-            ".github/workflows/near-anchor.yml"
-          ],
-          "truncated": false
-        },
-        "license": {
-          "value": "found",
-          "evidence": [
-            "Apache-2.0"
-          ],
-          "truncated": false
-        }
-      },
-      "readings": [
-        {
-          "format": "sycee-refusal",
-          "reader": "holistis",
-          "ours": true,
-          "date": "2026-11",
-          "what": "Third reading of the section 15 refusal vectors from the text alone. First run: 21 of 25 files agreed, 4 disagreements, all four fixed in the author's text; 21 plausible mistakes were planted and 15 passed every vector (since caught by new vectors). Second reading from refusal-row.md alone against 76 vectors: 42 of 76, with 25 places where the text does not decide.",
-          "link": "https://github.com/holistis/agent-receipt-verify/tree/main/research/sycee-section-15-third-reader",
-          "independent": true
-        }
-      ]
-    },
-    {
       "id": "holistis-capacity-attest",
       "name": "Signed delivery claim (capacity-attest)",
       "author": "holistis",
@@ -1807,13 +1874,10 @@
       "date": null,
       "repo": "holistis/tokenizen",
       "repoLinked": "holistis/tokenizen",
+      "linkedGist": false,
       "repoOwnership": null,
-      "repoSource": "chosen by hand (see data/extra-formats.json)",
+      "repoSource": "chosen by hand: our own format, in a package of our repository",
       "measurement": {
-        "stars": 0,
-        "lastPush": "2026-11-30",
-        "daysSincePush": 0,
-        "archived": false,
         "truncated": false,
         "path": "packages/capacity-attest"
       },
@@ -1901,8 +1965,9 @@
       "date": null,
       "repo": "holistis/agent-receipt-verify",
       "repoLinked": "holistis/agent-receipt-verify",
+      "linkedGist": false,
       "repoOwnership": null,
-      "repoSource": "chosen by hand (see data/extra-formats.json)",
+      "repoSource": "chosen by hand: our own format, in a pull request",
       "measurement": null,
       "cells": {
         "spec": {
@@ -1944,6 +2009,172 @@
           "date": "2026-11-24",
           "what": "Recomputed the known-answer vector with a second library and rechecked the checker at the pinned commit. Found that a missing payTo or signing address wrongly passed; fixed, 35 vectors pass and the old checker fails the five new negatives.",
           "link": "https://github.com/x402-foundation/x402/pull/4215#issuecomment-7046859777",
+          "independent": true
+        }
+      ]
+    },
+    {
+      "id": "nirium-audit",
+      "name": "Nirium audit receipts (verify-audit-cid action)",
+      "author": "nirium-protocol",
+      "ours": false,
+      "sourceUrl": "https://github.com/nirium-protocol/nirium",
+      "sourceName": "repository",
+      "comments": null,
+      "state": null,
+      "date": null,
+      "repo": "nirium-protocol/nirium",
+      "repoLinked": "nirium-protocol/nirium",
+      "linkedGist": false,
+      "repoOwnership": null,
+      "repoSource": "chosen by hand: not an x402 issue; we had written outside test cases for its verifier before this table existed",
+      "measurement": {
+        "truncated": false,
+        "path": null
+      },
+      "cells": {
+        "spec": {
+          "value": "no match",
+          "evidence": [],
+          "truncated": false
+        },
+        "vectors": {
+          "value": "found",
+          "evidence": [
+            "actions/verify-audit-cid/test/vectors/holistis/01-receipt-record-as-published.json"
+          ],
+          "truncated": false,
+          "correction": "test vectors in the action's tests (written from outside by holistis, run in their CI), deeper than the depth limit of the name rule",
+          "byMaker": true
+        },
+        "verifier": {
+          "value": "found",
+          "evidence": [
+            "actions/verify-audit-cid/src/index.ts",
+            "actions/verify-audit-cid/src/verify.ts",
+            "examples/sdp-audit-bridge/src/verify.ts"
+          ],
+          "truncated": false
+        },
+        "tests": {
+          "value": "found",
+          "evidence": [
+            "actions/verify-audit-cid/test/action.test.js",
+            "actions/verify-audit-cid/test/holistis-vectors.test.js",
+            "examples/audit-forensic-bridge/test/bridge.test.ts"
+          ],
+          "truncated": false
+        },
+        "ci": {
+          "value": "found",
+          "evidence": [
+            ".github/workflows/ci.yml",
+            ".github/workflows/examples-typecheck.yml",
+            ".github/workflows/mcp-ci.yml"
+          ],
+          "truncated": false
+        },
+        "license": {
+          "value": "found",
+          "evidence": [
+            "Apache-2.0"
+          ],
+          "truncated": false
+        }
+      },
+      "readings": [
+        {
+          "format": "nirium-audit",
+          "reader": "holistis",
+          "ours": true,
+          "date": "2026-11",
+          "what": "21 outside test cases for the verifier, written from the published receipts without their SDK. Found a fail-open case (an unsigned hash-only receipt came back as verified); fixed by the maintainers, and the 21 cases now run in their CI.",
+          "link": "https://github.com/nirium-protocol/nirium/pull/398",
+          "independent": true
+        }
+      ]
+    },
+    {
+      "id": "sycee-refusal",
+      "name": "Settlement and refusal record (sycee, spec PR x402 #3776)",
+      "author": "ruiruii",
+      "ours": false,
+      "sourceUrl": "https://github.com/x402-foundation/x402/pull/3776",
+      "sourceName": "x402 pull request 3776",
+      "comments": null,
+      "state": null,
+      "date": null,
+      "repo": "ruiruii/sycee",
+      "repoLinked": "ruiruii/sycee",
+      "linkedGist": false,
+      "repoOwnership": null,
+      "repoSource": "chosen by hand: a pull request, not an issue; we had read its refusal vectors from the text alone before this table existed",
+      "measurement": {
+        "truncated": false,
+        "path": null
+      },
+      "cells": {
+        "spec": {
+          "value": "found",
+          "evidence": [
+            "SPEC.md",
+            "specs/extensions/refusal-row.md",
+            "examples/reviewer-pack/spec-fragment.md"
+          ],
+          "truncated": false
+        },
+        "vectors": {
+          "value": "found",
+          "evidence": [
+            "conformance/refusal/vectors/known-answer-accepted-never-submitted-wrong.json",
+            "conformance/refusal/vectors/known-answer-accepted-never-submitted.json",
+            "conformance/refusal/vectors/known-answer-accepted-settled-wrong.json"
+          ],
+          "truncated": false
+        },
+        "verifier": {
+          "value": "found",
+          "evidence": [
+            "bin/sycee-verify.mjs",
+            "conformance/real-world/verify-rw001.mjs",
+            "conformance/refusal/verify-known-answers.mjs"
+          ],
+          "truncated": false
+        },
+        "tests": {
+          "value": "found",
+          "evidence": [
+            "conformance/attestation/test/attestation.test.mjs",
+            "conformance/refusal/test/refusal-vectors.test.mjs",
+            "conformance/refusal/test/verify-cli.test.mjs"
+          ],
+          "truncated": false
+        },
+        "ci": {
+          "value": "found",
+          "evidence": [
+            ".github/workflows/ci.yml",
+            ".github/workflows/near-anchor-pages.yml",
+            ".github/workflows/near-anchor.yml"
+          ],
+          "truncated": false
+        },
+        "license": {
+          "value": "found",
+          "evidence": [
+            "Apache-2.0"
+          ],
+          "truncated": false
+        }
+      },
+      "readings": [
+        {
+          "format": "sycee-refusal",
+          "reader": "holistis",
+          "ours": true,
+          "date": "2026-11",
+          "what": "Read the section 15 refusal vectors from the text alone and reported the places where the text can be read two ways. Four disagreements with the vectors were fixed in the author's text; the remaining places are listed in the linked report.",
+          "link": "https://github.com/holistis/agent-receipt-verify/tree/main/research/sycee-section-15-third-reader",
           "independent": true
         }
       ]

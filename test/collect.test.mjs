@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { selectProposals, findRepo, SELECTION } from '../src/collect.mjs'
+import { selectProposals, findRepo, SELECTION, countMatching } from '../src/collect.mjs'
 import { determineOwnership, isAttributed } from '../src/ownership.mjs'
 import { fakeClient } from './helpers.mjs'
 
@@ -12,14 +12,50 @@ test('selectProposals keeps themed issues with enough comments, sorted by commen
   assert.deepEqual(selectProposals(issues, { ...SELECTION, max: 1 }).map((x) => x.n), [2])
 })
 
-test('planted fault: a bot author is excluded even with many comments, and a missing comment count is zero', () => {
-  const issues = [issue(1, 'Receipt drift', 'PhilBot402', 500), issue(2, 'Receipt thing', 'x', undefined)]
+test('planted fault: a bot account is excluded even with many comments, a missing comment count is zero', () => {
+  const issues = [issue(1, 'Receipt drift', 'dependabot[bot]', 500), issue(2, 'Receipt thing', 'x', undefined), issue(3, 'Receipt more', 'release-bot', 400)]
   assert.deepEqual(selectProposals(issues), [])
+})
+
+test('a person whose name merely contains "bot" is not a bot account', () => {
+  const issues = [issue(1, 'Receipt a', 'abbott', 20), issue(2, 'Receipt b', 'robotics-lab', 20), issue(3, 'Receipt c', 'PhilBot402', 20)]
+  assert.deepEqual(selectProposals(issues).map((x) => x.n), [1, 2, 3])
+})
+
+test('the cap is a safety net, not a filter; removals on request are taken out; the count of matches is before both', () => {
+  const issues = [issue(1, 'Receipt a', 'a', 20), issue(2, 'Receipt b', 'b', 30), issue(3, 'Receipt c', 'c', 25), issue(4, 'Other', 'd', 99)]
+  assert.deepEqual(selectProposals(issues).map((x) => x.n), [2, 3, 1])
+  assert.deepEqual(selectProposals(issues, undefined, ['issue-2']).map((x) => x.n), [3, 1])
+  assert.deepEqual(selectProposals(issues, { ...SELECTION, max: 2 }).map((x) => x.n), [2, 3])
+  assert.equal(countMatching(issues), 3)
+})
+
+test('the theme rule takes receipts and disputes but not a bare "trust", "reputation" or "proof"', () => {
+  for (const t of ['Delivery receipt format', 'Dispute evidence layer', 'proof-of-delivery', 'Escrow scheme', 'Signed attestation']) assert.equal(SELECTION.themeRegex.test(t), true, t)
+  for (const t of ['Cold-start trust for agents', 'Reputation layer', 'Payout address proofs', 'LATAM compliance via TrustBoost']) assert.equal(SELECTION.themeRegex.test(t), false, t)
+})
+
+test('findRepo reads every page of comments, so a link in comment 150 is found', async () => {
+  const noise = { user: { login: 'zed' }, body: 'noise' }
+  const page1 = Array.from({ length: 100 }, () => noise)
+  const page2 = [...Array.from({ length: 49 }, () => noise), { user: { login: 'alice' }, body: 'code: github.com/alice/late' }]
+  const client = fakeClient({
+    '/repos/x402-foundation/x402/issues/30': { body: 'text only' },
+    '/repos/x402-foundation/x402/issues/30/comments?per_page=100': page1,
+    '/repos/x402-foundation/x402/issues/30/comments?per_page=100&page=2': page2,
+  })
+  assert.equal((await findRepo(client, issue(30, 't', 'alice', 150))).repo, 'alice/late')
+  const odd = fakeClient({ '/repos/x402-foundation/x402/issues/31': { body: 'x' }, '/repos/x402-foundation/x402/issues/31/comments?per_page=100': { not: 'a list' } })
+  assert.equal((await findRepo(odd, issue(31, 't', 'alice', 3))).repo, null)
+})
+
+test('the first page of issues being empty is an error, not an empty list', async () => {
+  await assert.rejects(() => fetchAllIssues({ get: async () => [] }), /first page of issues is empty/)
 })
 
 test('findRepo takes the author\'s own repository from the text of the proposal', async () => {
   const client = fakeClient({ '/repos/x402-foundation/x402/issues/10': { body: 'Spec at https://github.com/alice/receipts and see https://github.com/bob/ref' } })
-  assert.deepEqual(await findRepo(client, issue(10, 't', 'alice', 0)), { repo: 'alice/receipts', source: 'text of the proposal', links: ['alice/receipts', 'bob/ref'] })
+  assert.deepEqual(await findRepo(client, issue(10, 't', 'alice', 0)), { repo: 'alice/receipts', source: 'text of the proposal', links: ['alice/receipts', 'bob/ref'], gist: false })
 })
 
 test('findRepo falls back to the author\'s own comment, and says so', async () => {
@@ -35,7 +71,7 @@ test('findRepo falls back to the author\'s own comment, and says so', async () =
 
 test('findRepo returns null when there is no link at all, and does not ask for comments of an issue without comments', async () => {
   const client = fakeClient({ '/repos/x402-foundation/x402/issues/12': { body: 'text only' } })
-  assert.deepEqual(await findRepo(client, issue(12, 't', 'alice', 0)), { repo: null, source: null, links: [] })
+  assert.deepEqual(await findRepo(client, issue(12, 't', 'alice', 0)), { repo: null, source: null, links: [], gist: false })
   assert.equal(client.asked.some((p) => p.includes('/comments')), false)
 })
 
@@ -78,4 +114,28 @@ test('planted fault: an unreadable page stops the run, and so does a list that n
   await assert.rejects(() => fetchAllIssues(fakeClient({ [pagePath(1)]: [apiIssue(1)] })), /page 2 could not be read/)
   const endless = fakeClient(Object.fromEntries([1, 2, 3].map((p) => [pagePath(p), [apiIssue(p)]])))
   await assert.rejects(() => fetchAllIssues(endless, { maxPages: 3 }), /refusing to work from a partial list/)
+})
+
+test('findRepo reports a gist link when there is no repository, from the text or from the author\'s own comment, never from someone else\'s', async () => {
+  const id = 'd8d72b19e0d2c5ef24ba8392f8dcb766'
+  const inText = fakeClient({ '/repos/x402-foundation/x402/issues/20': { body: `spec: https://gist.github.com/alice/${id}` } })
+  assert.deepEqual(await findRepo(inText, issue(20, 't', 'alice', 0)), { repo: null, source: null, links: [], gist: true })
+  const inComment = fakeClient({
+    '/repos/x402-foundation/x402/issues/21': { body: 'text only' },
+    '/repos/x402-foundation/x402/issues/21/comments?per_page=100': [{ user: { login: 'alice' }, body: `https://gist.github.com/alice/${id}` }],
+  })
+  assert.equal((await findRepo(inComment, issue(21, 't', 'alice', 1))).gist, true)
+  const foreign = fakeClient({
+    '/repos/x402-foundation/x402/issues/22': { body: 'text only' },
+    '/repos/x402-foundation/x402/issues/22/comments?per_page=100': [{ user: { login: 'zed' }, body: `https://gist.github.com/zed/${id}` }],
+  })
+  assert.equal((await findRepo(foreign, issue(22, 't', 'alice', 1))).gist, false)
+})
+
+test('findRepo does not call it a gist when a repository was found next to it', async () => {
+  const id = 'd8d72b19e0d2c5ef24ba8392f8dcb766'
+  const client = fakeClient({ '/repos/x402-foundation/x402/issues/23': { body: `https://gist.github.com/alice/${id} and https://github.com/alice/receipts` } })
+  const r = await findRepo(client, issue(23, 't', 'alice', 0))
+  assert.equal(r.repo, 'alice/receipts')
+  assert.equal(r.gist, false)
 })

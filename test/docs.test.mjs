@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { COLUMNS, DATA_ONLY_COLUMNS } from '../src/detect.mjs'
 import { SELECTION } from '../src/collect.mjs'
 import { runBenchmark, renderBenchmark, BLOCK_START, BLOCK_END, DETECTORS } from '../tools/benchmark.mjs'
+import { CAVEAT } from '../src/render.mjs'
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8').replaceAll('\r\n', '\n') // a Windows checkout may have CRLF; the content is what counts
@@ -27,7 +28,8 @@ test('the selection rule in METHOD.md is the one in the code', () => {
   const method = read('METHOD.md')
   assert.ok(method.includes('`' + SELECTION.themeRegex.source + '`'), 'theme regex differs')
   assert.ok(method.includes(`At least ${SELECTION.minComments} comments`))
-  assert.ok(method.includes(`The ${SELECTION.max} issues with the most comments`))
+  assert.ok(method.includes(`a cap of ${SELECTION.max} is only a safety net`))
+  assert.ok(method.includes('Bot accounts (a login ending in [bot], -bot or _bot) are excluded'))
 })
 
 test('CONTRIBUTING.md states the budget that guardrails.config.json enforces', () => {
@@ -74,4 +76,44 @@ test('the RFC folder that CONTRIBUTING.md points to exists with its template, an
   for (const f of ['docs/rfcs/README.md', 'docs/rfcs/000-template.md']) assert.ok(fs.existsSync(path.join(root, f)), f)
   const version = read('src/build.mjs').match(/const VERSION = '([^']+)'/)[1]
   assert.ok(read('CHANGELOG.md').includes(`## ${version}`), `CHANGELOG has no section for ${version}`)
+})
+
+test('the spec caveat on the page, in METHOD.md and in the README is the number the benchmark produces now', () => {
+  const spec = runBenchmark().sets.holdout.spec
+  const said = `found ${spec.tp} of the ${spec.tp + spec.fn} spec files that exist`
+  for (const text of [CAVEAT, read('METHOD.md'), read('README.md')]) assert.ok(text.includes(said), `"${said}" is not in the text`)
+})
+
+test('the maker is named in the README, in METHOD.md and in the page code, and nobody is called neutral', () => {
+  for (const f of ['README.md', 'METHOD.md']) {
+    const text = read(f)
+    assert.ok(text.includes('holistis'), f)
+    assert.ok(/paid work/.test(text), f + ' does not say that the maker may sell this')
+    assert.ok(/not a neutral party|never "neutral"/.test(text), f)
+  }
+})
+
+test('the selection text in METHOD.md names the words that are left out and the way to be removed', () => {
+  const method = read('METHOD.md')
+  assert.ok(method.includes('"trust", "reputation"'))
+  assert.ok(method.includes('data/exclusions.json') && method.includes('data/attributions.json'))
+  for (const f of ['data/exclusions.json', 'data/attributions.json']) assert.ok(fs.existsSync(path.join(root, f)), f)
+})
+
+test('every path the refresh workflow commits exists, so the job can never fail on a missing file', () => {
+  const lines = read('.github/workflows/refresh.yml').split('\n').filter((l) => l.includes('git add '))
+  assert.ok(lines.length > 0)
+  for (const line of lines) {
+    const paths = line.trim().split(' ').slice(2)
+    assert.ok(paths.length > 0)
+    for (const p of paths) assert.ok(fs.existsSync(path.join(root, p)), `refresh.yml adds ${p} which does not exist`)
+  }
+})
+
+test('every workflow action is pinned to a full commit, and every workflow runs the tests before it writes anything', () => {
+  for (const f of listFiles('.github/workflows', '.yml')) {
+    const text = read(`.github/workflows/${f}`)
+    for (const line of text.split('\n').filter((l) => l.includes('uses: '))) assert.ok(/@[0-9a-f]{40}/.test(line), `${f}: ${line.trim()} is not pinned`)
+  }
+  assert.ok(read('.github/workflows/refresh.yml').indexOf('npm test') < read('.github/workflows/refresh.yml').indexOf('git push'))
 })

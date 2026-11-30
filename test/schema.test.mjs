@@ -21,6 +21,8 @@ test('every hand-maintained input file fits its schema', () => {
   for (const r of read('data/readings.json')) assert.deepEqual(against('reading', r), [], r.format + ' ' + r.reader)
   for (const c of read('data/corrections.json')) assert.deepEqual(against('correction', c), [], c.id + ' ' + c.column)
   for (const i of read('data/issues.json')) assert.deepEqual(against('issue', i), [], 'issue ' + i.n)
+  for (const a of read('data/attributions.json')) assert.deepEqual(against('attribution', a), [], a.id)
+  for (const x of read('data/exclusions.json')) assert.deepEqual(against('exclusion', x), [], x.id)
 })
 
 test('planted fault: a wrong value in a cell, a missing field and an extra field are all reported', () => {

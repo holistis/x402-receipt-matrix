@@ -39,6 +39,7 @@
     "column": "vectors",
     "evidencePath": "actions/verify-audit-cid/test/vectors/holistis/01-receipt-record-as-published.json",
     "reason": "test vectors in the action's tests (written from outside by holistis, run in their CI), deeper than the depth limit of the name rule",
-    "by": "hand reading of the file list, 2026-11-30"
+    "by": "hand reading of the file list, 2026-11-30",
+    "byMaker": true
   }
 ]

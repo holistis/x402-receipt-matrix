@@ -10,45 +10,61 @@ public GitHub repository of its author: is there a specification file, test vect
 independent readings we know of: someone other than the author who read the text, recomputed the vectors or ran a verifier.
 
 It does not rank, score or judge anyone. It does not run anyone's code. It does not say a format is good, safe or correct.
+Rows are in issue order, the first column of facts is the repository, and no star count, push date or comment count is shown.
+
+## Who makes it
+
+The maker of this table is holistis. holistis has formats in the table (marked ours), reads specifications independently, and may offer that as paid work.
+The five rows that are not x402 issues were chosen by hand, each with a stated reason (data/extra-formats.json); before this table existed we had read three of them.
+We are one reader, not a neutral party: the table says "independent of each format's author", never "neutral". Our own readings are marked "maker of this table".
+Evidence that the maker wrote (a vector file in someone else's repository, for example) is marked "file by maker" in the cell.
 
 ## What a value means
 
-- found: a file-name rule matched (the rules are below). The cell carries up to three example paths, so you can check it yourself.
-- not found: the rule did not match. The thing may still exist under another name (a spec called action-receipt.md is missed).
-- unknown: no repository could be attributed to the author, the repository is a fork, or its file tree could not be read.
+- found: a file-name rule matched (the rules are below), or a dated hand correction says so. The cell carries up to three example paths, so you can check it yourself.
+- no match: the rule did not match. The thing may still exist under another name (a spec called action-receipt.md is missed).
+- unknown: no repository could be attributed to the author, the linked item is a gist (gists are not measured), the repository is a fork, it could not be reached without login (deleted, renamed or private; we cannot tell which), its file list was truncated by GitHub, or its file tree could not be read.
 
-Precision is what the matrix promises: a found is a real thing (see the benchmark). Recall is not promised: a not found is only "not found by this rule".
+Precision on our check set is what the matrix aims at: a found is a real thing. Recall is not promised: a "no match" is only "no match by this rule". On the holdout (the repositories we did not tune the rules on) the rule found 3 of the 6 spec files that exist, so read a spec "no match" with care.
 
 ## Selection of proposals
 
 Source: x402-foundation/x402, issues (not pull requests), any state. Theme: the title matches
-`delivery[- ]receipt|proof[- ]of[- ]delivery|receipt|attestation|dispute|evidence|verdict|escrow|auth-capture|reputation|accountability|trust|proof`.
-At least 8 comments. Authors whose login contains "bot" are excluded. The 26 issues with the most comments are taken; ties go to the lowest issue number.
-Five formats from elsewhere are added by hand (data/extra-formats.json), because they are discussed in the community but are not x402 issues.
+`delivery[- ]receipt|proof[- ]of[- ][a-z]+|receipt|attestation|dispute|evidence|verdict|escrow|auth-capture|accountability`.
+At least 8 comments. Bot accounts (a login ending in [bot], -bot or _bot) are excluded.
+Every issue that matches is shown; a cap of 60 is only a safety net, and the page says how many issues matched, how many are shown and how many were removed on request.
+A word like "trust", "reputation" or a bare "proof" is not in the theme: those titles are mostly about identity or scoring, not about a receipt format.
+The rule is a keyword rule on titles, so it also lets in a title that is not really a format; the author can ask to be removed (see Removal on request).
+Five formats from elsewhere are added by hand (data/extra-formats.json), each with a reason, because they are discussed in the community but are not x402 issues.
 
 ## Which repository belongs to a proposal
 
-The first GitHub repository link in the text of the proposal, or in the author's own comments, preferring a repository owned by the author.
-A linked repository counts only if its owner is the same account as the author, or an organisation in which the author is a public member.
+The first GitHub repository link in the text of the proposal, or in the author's own comments (all pages of them), preferring a repository owned by the author.
+A gist is not a repository: it is reported as "a gist", not measured, and its address is never kept.
+A linked repository counts only if its owner is the same account as the author, or an organisation in which the author is a public member, or the author (or a public comment) said so in data/attributions.json.
 Otherwise (another person's repository, or an organisation where the author is not a public member, which includes members who keep their membership private) it is shown as "linked" and not measured, because a link to someone else's repository (a standards repository, say) says nothing about the proposal itself.
 A repository that is a fork is not measured either: most of its files are someone else's.
 
 ## Columns
 
 Only files count, not folders. The columns spec, vectors, verifier and tests ignore a path when any part of it starts with a dot (.github, .evidence) or is node_modules, vendor, dist, build, third_party, target, coverage or __pycache__. The columns ci and license look at the raw file list.
+A separator in a name is a dash, an underscore, a dot or a space.
 
 ### spec
-A markdown file named SPEC.md, SPECIFICATION.md or specs.md, or in a folder spec, specs, rfc or rfcs, or with spec in its name, or named rfc-*, at depth 2 or less.
+A markdown file named SPEC.md, SPECIFICATION.md or specs.md, or in a folder spec, specs, rfc or rfcs, or with spec in its name, or named rfc-* or rfc followed by a digit, at depth 2 or less.
+The example paths show SPEC.md first, then a file in a spec folder, then a file with spec in its name; a file named rfc... can be a copy of someone else's standard, so it comes last.
 
 ### vectors
 A data file (json, jsonl, yaml, csv or txt, not only markdown) whose own name or whose folder name contains vector, vectors, test-vectors, conformance, known-answer or golden, at depth 4 or less.
 A CI workflow, a README or a CONFORMANCE.md alone is not a vector. Fixtures do not count: those are the test data of a program, not vectors of a format.
+The example paths show a json or yaml file whose own name says vector first.
 
 ### verifier
-A code file or html page whose name contains verif (verify, verifier, verification), or code inside a folder with verif in its name, at depth 3 or less, that is not a test file.
+A code file or html page whose name contains verif at the start or after a separator (verify, verifier, verification; not "unverified"), or code inside a folder named so, at depth 3 or less, that is not a test file.
 
 ### tests
 Code inside a test, tests or __tests__ folder, a file ending in .test.* or .spec.* or _test.*, a file named test_*.py, or a file named test.* or tests.*.
+The example paths show a file named like a test first; a file that merely sits in a test folder (a fixture, an init file) counts as code in a test folder and comes after.
 
 ### ci
 A workflow file in .github/workflows.
@@ -56,20 +72,27 @@ A workflow file in .github/workflows.
 ### license
 The licence field of the repository, or a LICENSE or COPYING file in the root.
 
-## Corrections
+## Corrections, attributions and removal on request
 
-An author or a reader can correct a not found: add an entry to data/corrections.json with a column, a path and a reason. The path must exist in the real file tree of the repository;
-otherwise the run stops. A correction also stops the run when its row has no readable repository, so a correction cannot outlive what it points to. A corrected cell shows "corrected by hand" in its hover text.
+Corrections. An author or a reader can correct a cell: add an entry to data/corrections.json with a column, a reason and, for a "found", a path. The path must exist in the real file tree of the repository;
+otherwise the run stops. A correction with result "no match" retracts a wrong "found" and needs no path. A correction also stops the run when its row has no readable repository, so a correction cannot outlive what it points to.
+A corrected cell shows "corrected by hand" in its hover text, and "file by maker" when the evidence was written by the maker of this table.
+
+Attribution. If a row is unknown because the repository belongs to another account, the author (or anyone, with a public link that shows it) can say where the code lives: an entry in data/attributions.json with the repository and the public link. The row is then measured and says where the attribution came from.
+
+Removal on request. Anyone whose row is in the table can ask to be removed: an entry in data/exclusions.json with the row, a reason and the date. The row goes, and the page counts how many were removed.
+
+All three are public and dated. Entries that no longer match a row stop the run.
 
 ## Independent readings
 
 data/readings.json lists readings we know of: who, when, what they did, with a link. A reading is independent when the reader is not the author of the format.
-It is a list of what we know, not of what exists; absence means "none known to us".
+The page says how many rows have one, and how many of those are not by the maker of this table. It is a list of what we know, not of what exists; absence means "none known to us".
 
 ## Benchmark of the detectors
 
-Fifteen repositories were read by a person who answered four questions for each (is there a spec, vectors, a verifier, tests), without looking at what the detectors say.
-Six were read first (tuning) and two rules were adjusted from them. Nine were labelled before those adjustments and used to change nothing (holdout).
+Fifteen repositories were read by one person (the maker of this table, from file lists) who answered four questions for each (is there a spec, vectors, a verifier, tests), without looking at what the detectors say.
+Six were read first (tuning) and two rules were adjusted from them. Nine were labelled before those adjustments and used to change nothing (holdout); the git history cannot show that order, so take it as our statement.
 The labels are in test/golden/labels.json, the file lists in test/golden/trees. This block is generated by `node tools/benchmark.mjs --write` and a test fails when it is stale.
 
 <!-- benchmark:start -->
@@ -91,16 +114,19 @@ False hits (the rule matched, the person says it does not exist): none.
 <!-- benchmark:end -->
 
 Reading the table: precision is how often a found is right; recall is how often a thing that exists is found. On the holdout the rules never claimed a thing that is not there, and missed a part of what is.
+This is agreement with one labeller who also wrote the rules. It is not an outside check, and an outside labeller is welcome (open an issue).
 Both are limits of a name rule. They are the reason for the three values and the correction mechanism.
 
 ## Known limits
 
-- Names decide, not content. A file called vectors.json that holds no vectors is found.
-- The tree listing of a very large repository can be truncated by GitHub; such a row says so in its hover text.
-- Only public GitHub repositories are looked at. A proposal whose code lives elsewhere is unknown.
+- Names decide, not content. A file called vectors.json that holds no vectors is found, and a folder called vector-tiles counts as vectors. A verification page in html counts as a verifier.
+- The tree listing of a very large repository can be truncated by GitHub; such a cell is then unknown, not "no match".
+- Only public GitHub repositories are looked at. A proposal whose code lives elsewhere (or in a gist) is unknown.
 - The golden set is small (15 repositories), was chosen from the matrix itself and was labelled by one person (holistis) reading file lists. The holdout has only two repositories without a spec, so how often a spec is claimed wrongly is tested weakly.
+- The author's own comments are read up to ten pages of 100; a link later than that is missed.
 - A reading list is only what we know.
 
 ## Reproduce
 
-`node bin/run.mjs` fetches and builds (about 90 requests for the matrix and about 45 for the issue list with `node bin/refresh-issues.mjs`; most of them are free conditional requests on a machine that keeps snapshots). `node bin/run.mjs --offline` rebuilds from the stored snapshots (about 5 MB, kept out of git, so only the machine that ran online has them) with the moment of that run, and gives the same bytes.
+`node bin/run.mjs` fetches and builds (the number of requests depends on the snapshots; most of them are free conditional requests on a machine that keeps snapshots). `node bin/run.mjs --offline` rebuilds from the stored snapshots (kept out of git, so only the machine that ran online has them) with the moment of that run, and gives the same bytes.
+A stranger cannot rebuild the same bytes: the data is live and the snapshots are not published. A stranger can check any single cell by hand with its example paths, run the tests and the benchmark offline (test/golden is in the repository), and run `node bin/run.mjs` for a fresh measurement, which will differ where the repositories changed.

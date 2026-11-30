@@ -12,7 +12,7 @@
     "reader": "holistis",
     "ours": true,
     "date": "2026-11",
-    "what": "Third reading of the section 15 refusal vectors from the text alone. First run: 21 of 25 files agreed, 4 disagreements, all four fixed in the author's text; 21 plausible mistakes were planted and 15 passed every vector (since caught by new vectors). Second reading from refusal-row.md alone against 76 vectors: 42 of 76, with 25 places where the text does not decide.",
+    "what": "Read the section 15 refusal vectors from the text alone and reported the places where the text can be read two ways. Four disagreements with the vectors were fixed in the author's text; the remaining places are listed in the linked report.",
     "link": "https://github.com/holistis/agent-receipt-verify/tree/main/research/sycee-section-15-third-reader"
   },
   {

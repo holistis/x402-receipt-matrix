@@ -47,9 +47,25 @@ test('a snapshot that was cut off is refetched online, and reported clearly offl
 })
 
 test('resolveNow: the clock online, the given moment first, the last online run offline, an error with nothing', () => {
-  assert.equal(resolveNow({ offline: false, nowArg: null, lastRunNow: 'L', clockNow: 'C' }), 'C')
-  assert.equal(resolveNow({ offline: false, nowArg: 'G', lastRunNow: 'L', clockNow: 'C' }), 'G')
-  assert.equal(resolveNow({ offline: true, nowArg: null, lastRunNow: 'L', clockNow: 'C' }), 'L')
-  assert.equal(resolveNow({ offline: true, nowArg: 'G', lastRunNow: 'L', clockNow: 'C' }), 'G')
-  assert.throws(() => resolveNow({ offline: true, nowArg: null, lastRunNow: undefined, clockNow: 'C' }), /offline needs/)
+  const [C, G, L] = ['2026-11-30T12:00:00Z', '2026-11-29T12:00:00Z', '2026-11-28T12:00:00.123Z']
+  assert.equal(resolveNow({ offline: false, nowArg: null, lastRunNow: L, clockNow: C }), C)
+  assert.equal(resolveNow({ offline: false, nowArg: G, lastRunNow: L, clockNow: C }), G)
+  assert.equal(resolveNow({ offline: true, nowArg: null, lastRunNow: L, clockNow: C }), L)
+  assert.equal(resolveNow({ offline: true, nowArg: G, lastRunNow: L, clockNow: C }), G)
+  assert.throws(() => resolveNow({ offline: true, nowArg: null, lastRunNow: undefined, clockNow: C }), /offline needs/)
+})
+
+test('planted fault: a moment that is not a real UTC date and time stops the run, wherever it comes from', () => {
+  const C = '2026-11-30T12:00:00Z'
+  for (const bad of ['garbage', '2026-13-45T00:00:00Z', '2026-02-31T00:00:00Z', '2026-11-30', '2026-11-30T12:00:00', '2026-11-30T25:00:00Z']) {
+    assert.throws(() => resolveNow({ offline: false, nowArg: bad, lastRunNow: null, clockNow: C }), /not a valid moment/, bad)
+    assert.throws(() => resolveNow({ offline: true, nowArg: null, lastRunNow: bad, clockNow: C }), /not a valid moment/, bad)
+  }
+  assert.equal(resolveNow({ offline: true, nowArg: '2028-02-29T00:00:00Z', lastRunNow: null, clockNow: C }), '2028-02-29T00:00:00Z') // a real leap day
+})
+
+test('a byte order mark in front of a JSON file is not an error', () => {
+  const file = path.join(tmpDir('bom-'), 'a.json')
+  fs.writeFileSync(file, String.fromCharCode(0xfeff) + '{"a":1}')
+  assert.deepEqual(readJsonOr(file), { a: 1 })
 })

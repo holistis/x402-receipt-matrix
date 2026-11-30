@@ -34,7 +34,7 @@ test('end to end with a fake GitHub: attributed repo measured, foreign repo not 
   assert.equal(row('issue-3').cells.spec.value, 'unknown')
   assert.equal(matrix.rows.some((r) => r.id === 'issue-4'), false)
   assert.equal(row('ours-fmt').cells.spec.value, 'found')
-  assert.equal(row('ours-fmt').cells.verifier.value, 'not found') // verify.mjs is outside the path
+  assert.equal(row('ours-fmt').cells.verifier.value, 'no match') // verify.mjs is outside the path
   assert.equal(measurements['issue-1'].repo, 'alice/fmt')
 })
 

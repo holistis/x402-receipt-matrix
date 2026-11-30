@@ -22,6 +22,7 @@ const client = makeClient({ token: offline ? null : getToken(), snapshotDir: pat
 const { matrix } = await runPipeline({
   client, now,
   issues: read('data/issues.json'), extra: read('data/extra-formats.json'), corrections: read('data/corrections.json'), readings: read('data/readings.json'),
+  attributions: read('data/attributions.json'), exclusions: read('data/exclusions.json'),
 })
 write(`${outDir}/matrix.json`, matrix)
 write(`${outDir}/MATRIX.md`, toMarkdown(matrix))

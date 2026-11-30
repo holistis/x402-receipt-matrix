@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { buildMatrix } from '../src/build.mjs'
-import { toMarkdown, toHtml } from '../src/render.mjs'
+import { toMarkdown, toHtml, disclosure, headline, CAVEAT, LEGEND } from '../src/render.mjs'
 import { measureRepo } from '../src/detect.mjs'
-import { applyCorrections, measureProposalRepo } from '../src/measure.mjs'
+import { applyCorrections, measureProposalRepo, NOT_REACHABLE } from '../src/measure.mjs'
 import { fakeClient, meta, tree } from './helpers.mjs'
 
 const NOW = Date.parse('2026-11-30T00:00:00Z')
@@ -11,14 +11,13 @@ const measured = (paths, over = {}) => ({ repo: 'a/b', found: true, treeReadable
 const proposal = (over = {}) => ({ n: 1, t: 'A format', a: 'alice', c: 10, s: 'open', d: '2026-11-01', repo: 'alice/b', repoLinked: 'alice/b', repoOwnership: 'same account', repoSource: 'text of the proposal', ...over })
 const build = (parts = {}) => buildMatrix({ proposals: [proposal()], extra: [], measurements: { 'issue-1': measured(['SPEC.md', 'vectors/a.json']) }, readings: [], measuredOn: '2026-11-30', ...parts })
 
-test('a measured row has found and not found cells and counts them in the summary', () => {
+test('a measured row has found and no match cells, and the summary carries no found counts', () => {
   const m = build()
   const r = m.rows[0]
   assert.equal(r.cells.spec.value, 'found')
   assert.equal(r.cells.vectors.value, 'found')
-  assert.equal(r.cells.verifier.value, 'not found')
-  assert.equal(m.summary.spec, 1)
-  assert.equal(m.summary.verifier, 0)
+  assert.equal(r.cells.verifier.value, 'no match')
+  assert.deepEqual(Object.keys(m.summary).sort(), ['readable', 'rows', 'unknown', 'withIndependentReading', 'withIndependentReadingNotByUs'])
 })
 
 test('no measurement, an unreadable tree, an unattributed repository and a fork are all unknown, each with a reason', () => {
@@ -39,15 +38,15 @@ test('determinism: the same input gives byte-for-byte the same matrix, Markdown 
   assert.equal(toHtml(a), toHtml(b))
 })
 
-test('rows: most comments first, ours last, ties by id; independent readings counted only when the reader is not the author', () => {
+test('rows are in issue order whatever their comment count or author; independent readings counted only when the reader is not the author', () => {
   const m = buildMatrix({
     proposals: [proposal({ n: 1, c: 5 }), proposal({ n: 2, c: 50, a: 'bob', repo: 'bob/b' }), proposal({ n: 3, c: 5, a: 'holistis', repo: 'holistis/b' })],
     extra: [], measurements: {}, measuredOn: '2026-11-30',
     readings: [{ format: 'issue-1', reader: 'alice', ours: false, date: '2026-11', what: 'self', link: 'https://x.test/a' }, { format: 'issue-2', reader: 'holistis', ours: true, date: '2026-11', what: 'ours', link: 'https://x.test/b' }],
   })
-  assert.deepEqual(m.rows.map((r) => r.id), ['issue-2', 'issue-1', 'issue-3'])
-  assert.equal(m.rows[0].readings[0].independent, true)
-  assert.equal(m.rows[1].readings[0].independent, false)
+  assert.deepEqual(m.rows.map((r) => r.id), ['issue-1', 'issue-2', 'issue-3'])
+  assert.equal(m.rows[0].readings[0].independent, false)
+  assert.equal(m.rows[1].readings[0].independent, true)
   assert.equal(m.summary.withIndependentReading, 1)
   assert.equal(m.summary.withIndependentReadingNotByUs, 0)
 })
@@ -80,7 +79,8 @@ test('a correction shows in the cell and in the hover text; a correction whose p
 })
 
 test('measureProposalRepo: not found, unreadable tree, notMeasured reason, and a path prefix for a monorepo', async () => {
-  assert.deepEqual(await measureProposalRepo(fakeClient({}), 'a/b', NOW), { repo: 'a/b', found: false, reason: 'repository not found (deleted or private)' })
+  assert.deepEqual(await measureProposalRepo(fakeClient({}), 'a/b', NOW), { repo: 'a/b', found: false, reason: NOT_REACHABLE })
+  assert.match(NOT_REACHABLE, /without login/)
   const empty = await measureProposalRepo(fakeClient({ '/repos/a/b': meta() }), 'a/b', NOW)
   assert.equal(empty.treeReadable, false)
   assert.equal((await measureProposalRepo(fakeClient({}), 'a/b', NOW, { notMeasured: 'lives in a draft pull request' })).reason, 'lives in a draft pull request')

@@ -41,6 +41,20 @@ test('a rate limit stops the run with the time to resume, instead of retrying', 
   assert.equal(f.calls.length, 1)
 })
 
+test('a blocked or removed repository (403 without a rate limit, 410, 451) reads as not reachable and the run goes on', async () => {
+  for (const status of [403, 410, 451]) {
+    const f = fakeFetch({ '/r': () => ({ status, body: { message: 'blocked' } }) })
+    assert.equal(await makeClient({ snapshotDir: tmpDir(), fetchFn: f, delayMs: 0 }).get('/r'), null, String(status))
+  }
+})
+
+test('a secondary rate limit (403 with retry-after), a bad token (401) and a server error still stop the run', async () => {
+  const slow = fakeFetch({ '/r': () => ({ status: 403, headers: { 'retry-after': '60' } }) })
+  await assert.rejects(() => makeClient({ snapshotDir: tmpDir(), fetchFn: slow, delayMs: 0 }).get('/r'), /answered 403/)
+  const bad = fakeFetch({ '/r': () => ({ status: 401 }) })
+  await assert.rejects(() => makeClient({ snapshotDir: tmpDir(), fetchFn: bad, delayMs: 0 }).get('/r'), /answered 401/)
+})
+
 test('a server error is retried and then succeeds', async () => {
   const f = fakeFetch({ '/s': (i) => (i < 2 ? { status: 502 } : { status: 200, body: { ok: true } }) })
   const client = makeClient({ snapshotDir: tmpDir(), fetchFn: f, delayMs: 0 })

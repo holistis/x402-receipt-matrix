@@ -54,9 +54,12 @@ export function makeClient({ token = null, snapshotDir, mode = 'online', fetchFn
         stats.notModified++
         return { status: cached.status, body: cached.body }
       }
-      const empty = res.status === 404 || res.status === 409 || res.status === 204
+      // 403 (without a rate-limit signal), 410 and 451 on one repository (blocked, gone, taken down) are that repository's problem: it reads as
+      // "not reachable" and the run goes on. A rate limit (403 with retry-after or no quota left), 401 and every 5xx still stop the whole run.
+      const blocked = (res.status === 403 && !res.headers.get('retry-after')) || res.status === 410 || res.status === 451
+      const empty = res.status === 404 || res.status === 409 || res.status === 204 || blocked
       const body = empty ? null : await res.json().catch(() => null)
-      if (res.status >= 400 && res.status !== 404 && res.status !== 409) throw new Error(`GitHub answered ${res.status} for ${p}`)
+      if (res.status >= 400 && !empty) throw new Error(`GitHub answered ${res.status} for ${p}`)
       writeAtomic(file, JSON.stringify({ path: p, fetchedAt: new Date().toISOString(), status: res.status, etag: res.headers.get('etag') || null, body }))
       await sleep(delayMs)
       return { status: res.status, body }

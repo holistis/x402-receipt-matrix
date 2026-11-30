@@ -6,7 +6,8 @@
     "repo": "jrosgren/x402-decision-record",
     "sourceUrl": "https://github.com/jrosgren/x402-decision-record",
     "sourceName": "repository, release v1.0.1",
-    "ours": false
+    "ours": false,
+    "why": "not an x402 issue; we had written an independent verifier from its specification before this table existed"
   },
   {
     "id": "sycee-refusal",
@@ -15,7 +16,8 @@
     "repo": "ruiruii/sycee",
     "sourceUrl": "https://github.com/x402-foundation/x402/pull/3776",
     "sourceName": "x402 pull request 3776",
-    "ours": false
+    "ours": false,
+    "why": "a pull request, not an issue; we had read its refusal vectors from the text alone before this table existed"
   },
   {
     "id": "nirium-audit",
@@ -24,7 +26,8 @@
     "repo": "nirium-protocol/nirium",
     "sourceUrl": "https://github.com/nirium-protocol/nirium",
     "sourceName": "repository",
-    "ours": false
+    "ours": false,
+    "why": "not an x402 issue; we had written outside test cases for its verifier before this table existed"
   },
   {
     "id": "holistis-rejection-receipt",
@@ -34,6 +37,7 @@
     "sourceUrl": "https://github.com/x402-foundation/x402/pull/4215",
     "sourceName": "x402 pull request 4215",
     "ours": true,
+    "why": "our own format, in a pull request",
     "notMeasured": "not measured: the checker and vectors for this format live in open draft pull request 108 of agent-receipt-verify, not on the default branch"
   },
   {
@@ -44,6 +48,7 @@
     "sourceUrl": "https://github.com/holistis/tokenizen/tree/main/packages/capacity-attest",
     "sourceName": "package in the tokenizen repository",
     "ours": true,
+    "why": "our own format, in a package of our repository",
     "path": "packages/capacity-attest"
   }
 ]

@@ -16,6 +16,9 @@ export function writeAtomic(file, content) {
   }
 }
 
+// A byte order mark in front of the JSON (some Windows editors add one) is not an error. Code point 0xFEFF, written as a number so it stays visible.
+const stripBom = (s) => (s.charCodeAt(0) === 0xfeff ? s.slice(1) : s)
+
 export function readJsonOr(file, fallback = null) {
-  try { return JSON.parse(fs.readFileSync(file, 'utf8')) } catch { return fallback }
+  try { return JSON.parse(stripBom(fs.readFileSync(file, 'utf8'))) } catch { return fallback }
 }

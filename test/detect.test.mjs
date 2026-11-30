@@ -107,3 +107,26 @@ test('measureRepo uses the prefix for the format columns but looks at CI and lic
   assert.equal(m.license.found, true)
   assert.equal(m.daysSincePush, 10)
 })
+
+test('name rules: "unverified" is not a verifier, "rfcomm" is not an rfc, and a space counts as a separator', () => {
+  assert.equal(detectVerifier(['src/unverified.js', 'lib/emailverification.ts']).found, false)
+  assert.equal(detectVerifier(['src/my verifier.js']).found, true)
+  assert.equal(detectSpec(['rfcomm-notes.md', 'rfcount.md']).found, false)
+  assert.equal(detectSpec(['rfc-0001.md']).found, true)
+  assert.equal(detectSpec(['rfc7231.md']).found, true)
+  assert.equal(detectSpec(['my spec.md']).found, true)
+  assert.equal(detectVectors(['Test Vectors/a.json']).found, true)
+})
+
+test('evidence: the most telling paths first, every path once, at most three', () => {
+  const v = detectVectors(['vectors/notes.txt', 'vectors/a.json', 'vectors/vectors.json', 'vectors/b.json'])
+  assert.deepEqual(v.evidence, ['vectors/vectors.json', 'vectors/a.json', 'vectors/b.json'])
+  const t = detectTests(['tests/__init__.py', 'tests/fixtures.ts', 'tests/real.test.ts'])
+  assert.equal(t.evidence[0], 'tests/real.test.ts')
+  assert.equal(new Set(detectTests(['test/a.test.mjs', 'test/a.test.mjs']).evidence).size, 1)
+})
+
+test('evidence for a spec: SPEC.md first, then a spec folder, and a copy of someone else\'s rfc last', () => {
+  const s = detectSpec(['baselines/rfc7662_variants.md', 'spec/IMPLEMENTER.md', 'SPEC.md', 'docs/my-spec.md'])
+  assert.deepEqual(s.evidence, ['SPEC.md', 'spec/IMPLEMENTER.md', 'docs/my-spec.md'])
+})

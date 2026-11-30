@@ -1,6 +1,27 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { repoLinks, pickRepo } from '../src/extract.mjs'
+import { repoLinks, pickRepo, hasGistLink } from '../src/extract.mjs'
+
+test('a gist link is not a repository: gist.github.com/<owner>/<id> must not read as github.com/<owner>/<id>', () => {
+  const id = 'd8d72b19e0d2c5ef24ba8392f8dcb766'
+  assert.deepEqual(repoLinks(`spec at https://gist.github.com/alice/${id}`), [])
+  assert.deepEqual(repoLinks(`https://gist.github.com/${id} and https://gist.github.com/alice/${id}/raw/spec.md`), [])
+  assert.deepEqual(repoLinks(`gist: https://gist.github.com/alice/${id} code: https://github.com/alice/receipts`), ['alice/receipts'])
+})
+
+test('www.github.com still counts, and a host that merely ends in github.com does not', () => {
+  assert.deepEqual(repoLinks('https://www.github.com/alice/receipts'), ['alice/receipts'])
+  assert.deepEqual(repoLinks('https://notgithub.com/alice/receipts https://evil-github.com/alice/receipts https://github.com.evil.io/alice/receipts'), [])
+})
+
+test('hasGistLink sees a gist link with or without an owner, and nothing else', () => {
+  const id = 'd8d72b19e0d2c5ef24ba8392f8dcb766'
+  assert.equal(hasGistLink(`https://gist.github.com/alice/${id}`), true)
+  assert.equal(hasGistLink(`https://gist.github.com/${id}`), true)
+  assert.equal(hasGistLink('https://github.com/alice/receipts'), false)
+  assert.equal(hasGistLink('https://gist.github.com/'), false)
+  assert.equal(hasGistLink(null), false)
+})
 
 test('repoLinks takes repository links and content links, once each', () => {
   const text = 'Code: https://github.com/alice/receipts and again github.com/alice/receipts/blob/main/SPEC.md, plus https://github.com/bob/other.git.'
@@ -31,4 +52,21 @@ test('pickRepo prefers the author\'s own repository, otherwise the first link, o
   assert.equal(pickRepo(['bob/x', 'Alice/y'], 'alice'), 'Alice/y')
   assert.equal(pickRepo(['bob/x', 'carol/y'], 'alice'), 'bob/x')
   assert.equal(pickRepo([], 'alice'), null)
+})
+
+test('hostile link text cannot produce a request path that stops the run', () => {
+  assert.deepEqual(repoLinks('github.com/alice/receipts...and github.com/alice/a..b github.com/../x github.com/./x'), [])
+})
+
+test('the host is matched without regard to case, the git@ form counts, and GitHub\'s own pages are not repositories', () => {
+  assert.deepEqual(repoLinks('GitHub.com/alice/repo and git@github.com:bob/other.git'), ['alice/repo', 'bob/other'])
+  assert.deepEqual(repoLinks('https://github.com/topics/x402 https://github.com/sponsors/alice https://github.com/marketplace/actions'), [])
+})
+
+test('a zero-width or bidi character inside a link does not cut the name in two', () => {
+  const zw = String.fromCharCode(0x200b)
+  const rlo = String.fromCharCode(0x202e)
+  assert.deepEqual(repoLinks(`github.com/alice/re${zw}ceipts`), ['alice/receipts'])
+  assert.deepEqual(repoLinks(`github.com/alice/receipts${rlo}`), ['alice/receipts'])
+  assert.equal(hasGistLink(`gist.github.com/alice/d8d72b19e0d2c5ef${zw}24ba8392f8dcb766`), true)
 })

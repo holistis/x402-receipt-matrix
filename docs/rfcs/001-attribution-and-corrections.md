@@ -15,4 +15,4 @@ It will not guess ownership from names, read file contents, or accept a correcti
 Tests for every ownership outcome, a stale correction and a correction on a fork both stop the run, and the benchmark in METHOD.md keeps precision at 1.00.
 
 ## Risks
-Organisations with private membership are shown as another account, so some real repositories stay unknown until the author adds a correction or makes the membership public.
+Organisations with private membership are shown as another account, so some real repositories stay unknown until the author makes the membership public or says where the code lives (data/attributions.json, see RFC 002).

@@ -7,8 +7,9 @@ const lower = (p) => p.toLowerCase()
 const parts = (p) => lower(p).split('/')
 const depth = (p) => parts(p).length - 1 // 0 = file in the root
 
-const pick = (paths, test) => {
-  const hits = paths.filter(test)
+// The evidence is up to three different paths, the most telling first (rank is optional: higher = more telling), so a stranger checks the best one.
+const pick = (paths, test, rank = () => 0) => {
+  const hits = [...new Set(paths.filter(test))].sort((a, b) => rank(b) - rank(a))
   return { found: hits.length > 0, evidence: hits.slice(0, 3) }
 }
 
@@ -27,13 +28,13 @@ export function underPath(paths, prefix) {
 
 const DATA_EXT = /\.(json|jsonl|ya?ml|csv|txt)$/
 const CODE_EXT = /\.(mjs|cjs|js|ts|py|go|rs|java|rb|sh|html)$/
-const TEST_NAME = /(^|[-_.])(tests?|spec|__tests__)([-_.]|$)/
+const TEST_NAME = /(^|[-_. ])(tests?|spec|__tests__)([-_. ]|$)/
 const isTestPath = (d) => d.slice(0, -1).some((s) => s === 'test' || s === 'tests' || s === '__tests__') || TEST_NAME.test(d[d.length - 1].replace(CODE_EXT, '').replace(DATA_EXT, ''))
 
 // Test vectors: a data file (json, jsonl, yaml, csv, txt; NOT only markdown) whose own name or whose folder name contains
 // vector, vectors, test-vectors, conformance, known-answer or golden, at depth 4 or less. A CI workflow, a README or a CONFORMANCE.md alone is not a vector.
 // "fixtures" does not count: that is ordinary test data of a program, not vectors of a format.
-const VECTOR_NAME = /(^|[-_.])(test[-_]?vectors?|vectors?|conformance|known[-_]?answers?|golden)([-_.]|$)/
+const VECTOR_NAME = /(^|[-_. ])(test[-_ ]?vectors?|vectors?|conformance|known[-_ ]?answers?|golden)([-_. ]|$)/
 export function detectVectors(paths) {
   return pick(cleanPaths(paths), (p) => {
     if (depth(p) > 4) return false
@@ -42,29 +43,34 @@ export function detectVectors(paths) {
     if (!DATA_EXT.test(name)) return false
     if (/^(package(-lock)?|tsconfig[^/]*|composer|pnpm-lock|yarn)\.(json|ya?ml)$/.test(name)) return false
     return d.slice(0, -1).some((s) => VECTOR_NAME.test(s)) || VECTOR_NAME.test(name.replace(DATA_EXT, ''))
+  }, (p) => { // most telling first: a json/yaml file whose own name says vector, then any json/yaml file, then csv and txt
+    const name = lower(p).split('/').pop()
+    return (/\.(jsonl?|ya?ml)$/.test(name) ? 1 : 0) + (VECTOR_NAME.test(name.replace(DATA_EXT, '')) ? 2 : 0)
   })
 }
 
 // Verifier: a code file (or html page) whose name contains verif (verify, verifier, verification), or code inside a folder with verif in its name,
-// at depth 3 or less, that is not a test file.
+// at depth 3 or less, that is not a test file. "verif" must start the name or follow a separator (- _ . or a space).
+const VERIF_NAME = /(^|[-_. ])verif/
 export function detectVerifier(paths) {
   return pick(cleanPaths(paths), (p) => {
     if (depth(p) > 3) return false
     const d = parts(p)
     const name = d[d.length - 1]
     if (!CODE_EXT.test(name) || isTestPath(d)) return false
-    return /verif/.test(name) || d.slice(0, -1).some((s) => /verif/.test(s))
+    return VERIF_NAME.test(name) || d.slice(0, -1).some((s) => VERIF_NAME.test(s)) // "unverified.js" is the opposite of a verifier
   })
 }
 
 // Tests: code inside a test, tests or __tests__ folder, a file ending in .test.* or .spec.* or _test.*, named test_*.py, or named test.* / tests.* itself.
+const namedLikeATest = (name) => /\.(test|spec)\.(mjs|cjs|js|ts)$/.test(name) || /_test\.(go|py|rs)$/.test(name) || /^test_.+\.py$/.test(name) || /^tests?\.(mjs|cjs|js|ts|py)$/.test(name)
 export function detectTests(paths) {
   return pick(cleanPaths(paths), (p) => {
     const d = parts(p)
     const name = d[d.length - 1]
     const inTestDir = d.slice(0, -1).some((s) => s === 'test' || s === 'tests' || s === '__tests__') && CODE_EXT.test(name)
-    return inTestDir || /\.(test|spec)\.(mjs|cjs|js|ts)$/.test(name) || /_test\.(go|py|rs)$/.test(name) || /^test_.+\.py$/.test(name) || /^tests?\.(mjs|cjs|js|ts|py)$/.test(name)
-  })
+    return inTestDir || namedLikeATest(name)
+  }, (p) => (namedLikeATest(lower(p).split('/').pop()) ? 1 : 0)) // a file that is named like a test comes before a file that merely sits in a test folder
 }
 
 // Spec file: SPEC.md or SPECIFICATION.md, a markdown file in a folder spec or specs, a markdown file with spec in its name,
@@ -75,7 +81,12 @@ export function detectSpec(paths) {
     const d = parts(p)
     const name = d[d.length - 1]
     if (!/\.md$/.test(name)) return false
-    return /^(spec|specification|specs)\.md$/.test(name) || d.slice(0, -1).some((s) => s === 'spec' || s === 'specs' || s === 'rfc' || s === 'rfcs') || /(^|[-_])spec([-_.]|$)/.test(name) || /^rfc[-_]?\d*/.test(name)
+    return /^(spec|specification|specs)\.md$/.test(name) || d.slice(0, -1).some((s) => s === 'spec' || s === 'specs' || s === 'rfc' || s === 'rfcs') || /(^|[-_ ])spec([-_. ]|$)/.test(name) || /^rfc([-_ ]|\d)/.test(name)
+  }, (p) => { // most telling first: SPEC.md itself, then a file in a spec folder, then a file with spec in its name; a file named rfc... may be a copy of someone else's standard
+    const d = parts(p)
+    const name = d[d.length - 1]
+    if (/^(spec|specification|specs)\.md$/.test(name)) return 3
+    return d.slice(0, -1).some((s) => s === 'spec' || s === 'specs') ? 2 : /(^|[-_ ])spec([-_. ]|$)/.test(name) ? 1 : 0
   })
 }
 
