@@ -1,0 +1,50 @@
+[
+  {
+    "format": "decision-record",
+    "reader": "holistis",
+    "ours": true,
+    "date": "2026-11-20",
+    "what": "Independent verifier written from SPEC v1.0.0 and the schemas, without running the author's own verifier. It matched all 70 vectors once files had LF line endings. It also found that a Windows checkout with CRLF broke the published key-set hash anchor; fixed in v1.0.1.",
+    "link": "https://github.com/jrosgren/x402-decision-record/blob/main/CHANGELOG.md"
+  },
+  {
+    "format": "sycee-refusal",
+    "reader": "holistis",
+    "ours": true,
+    "date": "2026-11",
+    "what": "Third reading of the section 15 refusal vectors from the text alone. First run: 21 of 25 files agreed, 4 disagreements, all four fixed in the author's text; 21 plausible mistakes were planted and 15 passed every vector (since caught by new vectors). Second reading from refusal-row.md alone against 76 vectors: 42 of 76, with 25 places where the text does not decide.",
+    "link": "https://github.com/holistis/agent-receipt-verify/tree/main/research/sycee-section-15-third-reader"
+  },
+  {
+    "format": "nirium-audit",
+    "reader": "holistis",
+    "ours": true,
+    "date": "2026-11",
+    "what": "21 outside test cases for the verifier, written from the published receipts without their SDK. Found a fail-open case (an unsigned hash-only receipt came back as verified); fixed by the maintainers, and the 21 cases now run in their CI.",
+    "link": "https://github.com/nirium-protocol/nirium/pull/398"
+  },
+  {
+    "format": "holistis-rejection-receipt",
+    "reader": "NSPG13",
+    "ours": false,
+    "date": "2026-11-24",
+    "what": "Recomputed the known-answer vector with a second library and rechecked the checker at the pinned commit. Found that a missing payTo or signing address wrongly passed; fixed, 35 vectors pass and the old checker fails the five new negatives.",
+    "link": "https://github.com/x402-foundation/x402/pull/4215#issuecomment-7046859777"
+  },
+  {
+    "format": "holistis-capacity-attest",
+    "reader": "goun7",
+    "ours": false,
+    "date": "2026-11",
+    "what": "Clean-room Python verifier from the spec; reproduced all 7 vectors with no shared code.",
+    "link": "https://github.com/x402-foundation/x402/issues/2887#issuecomment-5687398497"
+  },
+  {
+    "format": "holistis-capacity-attest",
+    "reader": "StelarDigital",
+    "ours": false,
+    "date": "2026-11",
+    "what": "Ran the metered test vector against their own code: 12 of 12 green.",
+    "link": "https://github.com/x402-foundation/x402/issues/2833#issuecomment-5680708467"
+  }
+]

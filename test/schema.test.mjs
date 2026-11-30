@@ -1,0 +1,60 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { validate } from '../tools/validate.mjs'
+
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
+const read = (f) => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'))
+const matrixSchema = read('schema/matrix.schema.json')
+const inputs = read('schema/inputs.schema.json')
+const against = (name, value) => validate(value, { $ref: `#/$defs/${name}`, $defs: inputs.$defs })
+
+test('the matrix written by the last run fits its schema', () => {
+  assert.deepEqual(validate(read('out/matrix.json'), matrixSchema), [])
+})
+
+test('every hand-maintained input file fits its schema', () => {
+  for (const e of read('data/extra-formats.json')) assert.deepEqual(against('extraFormat', e), [], e.id)
+  for (const r of read('data/readings.json')) assert.deepEqual(against('reading', r), [], r.format + ' ' + r.reader)
+  for (const c of read('data/corrections.json')) assert.deepEqual(against('correction', c), [], c.id + ' ' + c.column)
+  for (const i of read('data/issues.json')) assert.deepEqual(against('issue', i), [], 'issue ' + i.n)
+})
+
+test('planted fault: a wrong value in a cell, a missing field and an extra field are all reported', () => {
+  const m = read('out/matrix.json')
+  const bad = structuredClone(m)
+  bad.rows[0].cells.spec.value = 'maybe'
+  delete bad.rows[0].author
+  bad.rows[0].surprise = 1
+  const errors = validate(bad, matrixSchema)
+  assert.ok(errors.some((e) => /cells\.spec\.value.*maybe/.test(e)), errors.join('\n'))
+  assert.ok(errors.some((e) => /missing author/.test(e)))
+  assert.ok(errors.some((e) => /unexpected field surprise/.test(e)))
+})
+
+test('planted fault: wrong types, a non-https link and a bad date are reported', () => {
+  const bad = structuredClone(read('out/matrix.json'))
+  bad.rows[0].comments = 'many'
+  bad.rows[0].sourceUrl = 'http://example.test'
+  bad.measuredOn = '30-11-2026'
+  const errors = validate(bad, matrixSchema)
+  assert.ok(errors.some((e) => /comments: expected integer or null/.test(e)))
+  assert.ok(errors.some((e) => /sourceUrl: does not match/.test(e)))
+  assert.ok(errors.some((e) => /measuredOn: does not match/.test(e)))
+})
+
+test('planted fault: a correction without a reason, a reading with a short description and an unknown column are reported', () => {
+  assert.ok(against('correction', { id: 'x', column: 'spec', evidencePath: 'a', reason: 'short', by: 'me' }).length > 0)
+  assert.ok(against('correction', { id: 'x', column: 'license', evidencePath: 'a', reason: 'long enough reason', by: 'hand' }).length > 0)
+  assert.ok(against('reading', { format: 'x', reader: 'r', ours: false, date: '2026-11', what: 'too short', link: 'https://x.test' }).length > 0)
+})
+
+test('the validator: $ref, enum, const, minItems and nested paths in error messages', () => {
+  const schema = { type: 'object', required: ['a'], properties: { a: { $ref: '#/$defs/n' }, list: { type: 'array', minItems: 2, items: { enum: ['x'] } } }, $defs: { n: { const: 5 } } }
+  assert.deepEqual(validate({ a: 5, list: ['x', 'x'] }, schema), [])
+  assert.deepEqual(validate({ a: 4, list: ['x'] }, schema).sort(), ['$.a: expected 5', '$.list: fewer than 2 items'])
+  assert.deepEqual(validate({ a: 5, list: ['x', 'y'] }, schema), ['$.list[1]: "y" is not one of "x"'])
+  assert.deepEqual(validate({ a: { $ref: '#/$defs/missing' } }, { properties: { a: { $ref: '#/$defs/missing' } } }), ['$.a: unknown $ref #/$defs/missing'])
+})

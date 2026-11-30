@@ -1,0 +1,882 @@
+{
+  "issue-2887": {
+    "repo": "stillmarcus24/notary-x402-reference-kit",
+    "gevonden": false,
+    "reden": "the linked repository belongs to another account, so it is not attributed to the author"
+  },
+  "issue-2332": {
+    "repo": "giskard09/argentum-core",
+    "gevonden": true,
+    "boomLeesbaar": true,
+    "boomAfgekapt": false,
+    "standaardTak": "main",
+    "fork": false,
+    "pad": null,
+    "spec": {
+      "waarde": true,
+      "bewijs": [
+        "docs/spec/accountability-record.md",
+        "docs/spec/action-ref-x402-binding.md",
+        "docs/spec/action-ref.md"
+      ]
+    },
+    "vectoren": {
+      "waarde": true,
+      "bewijs": [
+        "examples/conformance/action-ref-v1-baseline.fixture.json",
+        "examples/conformance/action-ref-v1-domain-negative/action-ref-v1-domain-negative.fixture.json",
+        "examples/conformance/action-ref-v2/action-ref-v2.fixture.json"
+      ]
+    },
+    "verifier": {
+      "waarde": true,
+      "bewijs": [
+        "examples/conformance/agentoracle-v1/verify.mjs",
+        "examples/conformance/agentoracle-v1/verify.py",
+        "examples/conformance/agenttrust-v1/verify.mjs"
+      ]
+    },
+    "tests": {
+      "waarde": true,
+      "bewijs": [
+        "examples/agentkit-provider/test/actionRef.test.ts",
+        "examples/conformance/composed-decision-chain-recompute/test_admission_status.py",
+        "plugins/agt_evidence_anchor/tests/__init__.py"
+      ]
+    },
+    "ci": {
+      "waarde": true,
+      "bewijs": [
+        ".github/workflows/auto-merge.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/contributor-check.yml"
+      ]
+    },
+    "licentie": {
+      "waarde": true,
+      "bewijs": [
+        "Apache-2.0"
+      ]
+    },
+    "sterren": 5,
+    "gearchiveerd": false,
+    "laatstePush": "2026-11-30",
+    "dagenSindsPush": 0,
+    "bestanden": 576
+  },
+  "issue-2833": {
+    "repo": "StelarDigital/x402-receipts",
+    "gevonden": true,
+    "boomLeesbaar": true,
+    "boomAfgekapt": false,
+    "standaardTak": "main",
+    "fork": false,
+    "pad": null,
+    "spec": {
+      "waarde": true,
+      "bewijs": [
+        "SPEC.md"
+      ]
+    },
+    "vectoren": {
+      "waarde": true,
+      "bewijs": [
+        "vectors/neg-countersig-not-payer.json",
+        "vectors/neg-delivered-not-settled.json",
+        "vectors/neg-funded-not-delivered.json"
+      ]
+    },
+    "verifier": {
+      "waarde": true,
+      "bewijs": [
+        "src/verify.ts"
+      ]
+    },
+    "tests": {
+      "waarde": true,
+      "bewijs": [
+        "test/anchor.test.ts",
+        "test/extension.test.ts",
+        "test/fixtures.ts"
+      ]
+    },
+    "ci": {
+      "waarde": false,
+      "bewijs": []
+    },
+    "licentie": {
+      "waarde": true,
+      "bewijs": [
+        "Apache-2.0"
+      ]
+    },
+    "sterren": 2,
+    "gearchiveerd": false,
+    "laatstePush": "2026-07-31",
+    "dagenSindsPush": 122,
+    "bestanden": 54
+  },
+  "issue-1777": {
+    "repo": "aidprotocol/aid-spec",
+    "gevonden": false,
+    "reden": "the linked repository belongs to another account, so it is not attributed to the author"
+  },
+  "issue-1195": {
+    "repo": "nutstrut/default-settlement-verifier",
+    "gevonden": true,
+    "boomLeesbaar": true,
+    "boomAfgekapt": false,
+    "standaardTak": "main",
+    "fork": false,
+    "pad": null,
+    "spec": {
+      "waarde": false,
+      "bewijs": []
+    },
+    "vectoren": {
+      "waarde": true,
+      "bewijs": [
+        "evidence/sar-primitive-vectors-20261006/fixtures/xmandate-generated-sar-receipt-20260605T215954Z.json",
+        "evidence/sar-primitive-vectors-20261006/requirements.txt",
+        "evidence/sar-primitive-vectors-20261006/results/primitive_results.json"
+      ]
+    },
+    "verifier": {
+      "waarde": true,
+      "bewijs": [
+        "evidence/aps-case-a-140/verify_case_a.py",
+        "examples/node-verify/verify.js",
+        "examples/verify_receipt_python.py"
+      ]
+    },
+    "tests": {
+      "waarde": true,
+      "bewijs": [
+        "evidence/sar-primitive-vectors-20261006/tests/test_vectors.py",
+        "openclaw/skills/defaultverifier/tests/check_public_bundle.py",
+        "openclaw/skills/defaultverifier/tests/check_upstream_parity.py"
+      ]
+    },
+    "ci": {
+      "waarde": false,
+      "bewijs": []
+    },
+    "licentie": {
+      "waarde": true,
+      "bewijs": [
+        "MIT"
+      ]
+    },
+    "sterren": 0,
+    "gearchiveerd": false,
+    "laatstePush": "2026-11-22",
+    "dagenSindsPush": 8,
+    "bestanden": 110
+  },
+  "issue-2922": {
+    "repo": "crisnovillo1991/agent-receipt-spec",
+    "gevonden": true,
+    "boomLeesbaar": true,
+    "boomAfgekapt": false,
+    "standaardTak": "main",
+    "fork": false,
+    "pad": null,
+    "spec": {
+      "waarde": true,
+      "bewijs": [
+        "SPEC-v0.1.md",
+        "SPEC-v0.3-draft.md",
+        "SPEC.md"
+      ]
+    },
+    "vectoren": {
+      "waarde": true,
+      "bewijs": [
+        "test-vectors/KEY.txt",
+        "test-vectors/contrib/payer-rederivation/air-vector-swapped.json",
+        "test-vectors/contrib/payer-rederivation/air-vector-valid.json"
+      ]
+    },
+    "verifier": {
+      "waarde": true,
+      "bewijs": [
+        "experiments/issue-4/verify_their_side.py",
+        "verifier/verify.py"
+      ]
+    },
+    "tests": {
+      "waarde": false,
+      "bewijs": []
+    },
+    "ci": {
+      "waarde": false,
+      "bewijs": []
+    },
+    "licentie": {
+      "waarde": false,
+      "bewijs": [
+        "LICENSE",
+        "NOASSERTION"
+      ]
+    },
+    "sterren": 0,
+    "gearchiveerd": false,
+    "laatstePush": "2026-10-09",
+    "dagenSindsPush": 52,
+    "bestanden": 121
+  },
+  "issue-3379": {
+    "repo": "goun7/tamga-protocol",
+    "gevonden": true,
+    "boomLeesbaar": true,
+    "boomAfgekapt": false,
+    "standaardTak": "main",
+    "fork": false,
+    "pad": null,
+    "spec": {
+      "waarde": false,
+      "bewijs": []
+    },
+    "vectoren": {
+      "waarde": true,
+      "bewijs": [
+        "tests/conformance/anchors/a00-clean.json",
+        "tests/conformance/anchors/a01-root-tamper.json",
+        "tests/conformance/anchors/a02-proved-missing.json"
+      ]
+    },
+    "verifier": {
+      "waarde": true,
+      "bewijs": [
+        "tamga_attest_verify.py",
+        "tamga_cr_verify.py",
+        "tamga_epoch_verify.py"
+      ]
+    },
+    "tests": {
+      "waarde": true,
+      "bewijs": [
+        "tests/agent-src/src/bin/c3.rs",
+        "tests/agent-src/src/bin/c30.rs",
+        "tests/agent-src/src/bin/netdemo.rs"
+      ]
+    },
+    "ci": {
+      "waarde": true,
+      "bewijs": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/fresh-audit.yml"
+      ]
+    },
+    "licentie": {
+      "waarde": true,
+      "bewijs": [
+        "Apache-2.0"
+      ]
+    },
+    "sterren": 1,
+    "gearchiveerd": false,
+    "laatstePush": "2026-10-22",
+    "dagenSindsPush": 39,
+    "bestanden": 658
+  },
+  "issue-3234": {
+    "repo": "SolomonisBlack/golden-vector-provenance",
+    "gevonden": true,
+    "boomLeesbaar": true,
+    "boomAfgekapt": false,
+    "standaardTak": "main",
+    "fork": false,
+    "pad": null,
+    "spec": {
+      "waarde": true,
+      "bewijs": [
+        "spec/gvp-0.2.md"
+      ]
+    },
+    "vectoren": {
+      "waarde": true,
+      "bewijs": [
+        "interop/scvd/vectors.json",
+        "vectors/attestation-kept.json",
+        "vectors/attestation-key-mldsa65.json"
+      ]
+    },
+    "verifier": {
+      "waarde": true,
+      "bewijs": [
+        "examples/plain-http/verify.mjs"
+      ]
+    },
+    "tests": {
+      "waarde": false,
+      "bewijs": []
+    },
+    "ci": {
+      "waarde": false,
+      "bewijs": []
+    },
+    "licentie": {
+      "waarde": true,
+      "bewijs": [
+        "Apache-2.0"
+      ]
+    },
+    "sterren": 0,
+    "gearchiveerd": false,
+    "laatstePush": "2026-11-26",
+    "dagenSindsPush": 4,
+    "bestanden": 95
+  },
+  "issue-3500": {
+    "repo": "ak68a/agent-payments-research",
+    "gevonden": true,
+    "boomLeesbaar": true,
+    "boomAfgekapt": false,
+    "standaardTak": "main",
+    "fork": false,
+    "pad": null,
+    "spec": {
+      "waarde": false,
+      "bewijs": []
+    },
+    "vectoren": {
+      "waarde": true,
+      "bewijs": [
+        "delivery-conformance/vectors/both-fail.json",
+        "delivery-conformance/vectors/both-pass.json",
+        "delivery-conformance/vectors/digest-fail-schema-pass.json"
+      ]
+    },
+    "verifier": {
+      "waarde": true,
+      "bewijs": [
+        "delivery-conformance/verify.py"
+      ]
+    },
+    "tests": {
+      "waarde": false,
+      "bewijs": []
+    },
+    "ci": {
+      "waarde": false,
+      "bewijs": []
+    },
+    "licentie": {
+      "waarde": true,
+      "bewijs": [
+        "MIT"
+      ]
+    },
+    "sterren": 0,
+    "gearchiveerd": false,
+    "laatstePush": "2026-11-24",
+    "dagenSindsPush": 6,
+    "bestanden": 63
+  },
+  "issue-2906": {
+    "repo": "jsuich/x402-action-receipt",
+    "gevonden": true,
+    "boomLeesbaar": true,
+    "boomAfgekapt": false,
+    "standaardTak": "master",
+    "fork": false,
+    "pad": null,
+    "spec": {
+      "waarde": false,
+      "bewijs": []
+    },
+    "vectoren": {
+      "waarde": true,
+      "bewijs": [
+        "conformance/requirements.json",
+        "vectors/MANIFEST.json",
+        "vectors/err_config_context_null.json"
+      ]
+    },
+    "verifier": {
+      "waarde": true,
+      "bewijs": [
+        "verify.mjs"
+      ]
+    },
+    "tests": {
+      "waarde": false,
+      "bewijs": []
+    },
+    "ci": {
+      "waarde": true,
+      "bewijs": [
+        ".github/workflows/conformance.yml"
+      ]
+    },
+    "licentie": {
+      "waarde": true,
+      "bewijs": [
+        "Apache-2.0"
+      ]
+    },
+    "sterren": 0,
+    "gearchiveerd": false,
+    "laatstePush": "2026-11-23",
+    "dagenSindsPush": 7,
+    "bestanden": 548
+  },
+  "issue-2299": {
+    "repo": "vdineshk/daee-engine",
+    "gevonden": false,
+    "reden": "repo niet gevonden (verwijderd of privé)"
+  },
+  "issue-3758": {
+    "repo": "johnInarti/x402",
+    "gevonden": true,
+    "boomLeesbaar": true,
+    "boomAfgekapt": false,
+    "standaardTak": "main",
+    "fork": true,
+    "pad": null,
+    "spec": {
+      "waarde": true,
+      "bewijs": [
+        "specs/CONTRIBUTING.md",
+        "specs/README.md",
+        "specs/extensions/bazaar.md"
+      ]
+    },
+    "vectoren": {
+      "waarde": false,
+      "bewijs": []
+    },
+    "verifier": {
+      "waarde": true,
+      "bewijs": [
+        "go/mechanisms/evm/verify_1271.go",
+        "go/mechanisms/evm/verify_eoa.go",
+        "go/mechanisms/evm/verify_universal.go"
+      ]
+    },
+    "tests": {
+      "waarde": true,
+      "bewijs": [
+        "go/client_test.go",
+        "go/errors_test.go",
+        "go/extensions/bazaar/bazaar_test.go"
+      ]
+    },
+    "ci": {
+      "waarde": true,
+      "bewijs": [
+        ".github/workflows/check_format.yml",
+        ".github/workflows/check_go.yml",
+        ".github/workflows/check_lint.yml"
+      ]
+    },
+    "licentie": {
+      "waarde": true,
+      "bewijs": [
+        "Apache-2.0"
+      ]
+    },
+    "sterren": 0,
+    "gearchiveerd": false,
+    "laatstePush": "2026-11-17",
+    "dagenSindsPush": 13,
+    "bestanden": 3444
+  },
+  "issue-2222": {
+    "repo": "bosonprotocol/x402-escrow-schema",
+    "gevonden": true,
+    "boomLeesbaar": true,
+    "boomAfgekapt": false,
+    "standaardTak": "main",
+    "fork": false,
+    "pad": null,
+    "spec": {
+      "waarde": false,
+      "bewijs": []
+    },
+    "vectoren": {
+      "waarde": false,
+      "bewijs": []
+    },
+    "verifier": {
+      "waarde": false,
+      "bewijs": []
+    },
+    "tests": {
+      "waarde": false,
+      "bewijs": []
+    },
+    "ci": {
+      "waarde": false,
+      "bewijs": []
+    },
+    "licentie": {
+      "waarde": true,
+      "bewijs": [
+        "Apache-2.0"
+      ]
+    },
+    "sterren": 5,
+    "gearchiveerd": false,
+    "laatstePush": "2026-05-09",
+    "dagenSindsPush": 205,
+    "bestanden": 7
+  },
+  "issue-3389": {
+    "repo": "vauban-org/x402-starknet",
+    "gevonden": false,
+    "reden": "repo niet gevonden (verwijderd of privé)"
+  },
+  "issue-931": {
+    "repo": "ChainAgnostic/CAIPs",
+    "gevonden": false,
+    "reden": "the linked repository belongs to another account, so it is not attributed to the author"
+  },
+  "issue-4324": {
+    "repo": "kemppelinvestments-del/d8d72b19e0d2c5ef24ba8392f8dcb766",
+    "gevonden": false,
+    "reden": "repo niet gevonden (verwijderd of privé)"
+  },
+  "issue-2648": {
+    "repo": "vaaraio/839b51fc23155fc637ba51f138ef9164",
+    "gevonden": false,
+    "reden": "repo niet gevonden (verwijderd of privé)"
+  },
+  "issue-3065": {
+    "repo": "pact-spec/spec",
+    "gevonden": true,
+    "boomLeesbaar": true,
+    "boomAfgekapt": false,
+    "standaardTak": "main",
+    "fork": false,
+    "pad": null,
+    "spec": {
+      "waarde": false,
+      "bewijs": []
+    },
+    "vectoren": {
+      "waarde": true,
+      "bewijs": [
+        "profiles/bonded-restitution/vectors.json"
+      ]
+    },
+    "verifier": {
+      "waarde": false,
+      "bewijs": []
+    },
+    "tests": {
+      "waarde": true,
+      "bewijs": [
+        "examples/acceptance-harness/test_acceptance.py"
+      ]
+    },
+    "ci": {
+      "waarde": true,
+      "bewijs": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    "licentie": {
+      "waarde": false,
+      "bewijs": [
+        "LICENSE",
+        "NOASSERTION"
+      ]
+    },
+    "sterren": 1,
+    "gearchiveerd": false,
+    "laatstePush": "2026-11-28",
+    "dagenSindsPush": 1,
+    "bestanden": 81
+  },
+  "issue-1802": {
+    "repo": "javierpmateos/389c28e6cb752ee4999a229ac7ca835f",
+    "gevonden": false,
+    "reden": "repo niet gevonden (verwijderd of privé)"
+  },
+  "issue-4390": {
+    "repo": "achemperety/exactzk-zk-inference-escrow",
+    "gevonden": true,
+    "boomLeesbaar": true,
+    "boomAfgekapt": false,
+    "standaardTak": "main",
+    "fork": false,
+    "pad": null,
+    "spec": {
+      "waarde": true,
+      "bewijs": [
+        "docs/spec-notes.md"
+      ]
+    },
+    "vectoren": {
+      "waarde": true,
+      "bewijs": [
+        "docs/test-vectors/erc8505-erc8183-lapsed-after-delivery.json"
+      ]
+    },
+    "verifier": {
+      "waarde": true,
+      "bewijs": [
+        "scripts/verify_entry.py"
+      ]
+    },
+    "tests": {
+      "waarde": true,
+      "bewijs": [
+        "circuits/spike-mlp/test_batch_verifier_bytecode_repro.py",
+        "circuits/spike-mlp/test_fixtures_bytecode_freshness.py",
+        "circuits/spike-mlp/test_verifier_bytecode_repro.py"
+      ]
+    },
+    "ci": {
+      "waarde": true,
+      "bewijs": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    "licentie": {
+      "waarde": true,
+      "bewijs": [
+        "MIT"
+      ]
+    },
+    "sterren": 0,
+    "gearchiveerd": false,
+    "laatstePush": "2026-11-27",
+    "dagenSindsPush": 3,
+    "bestanden": 308
+  },
+  "issue-2734": {
+    "repo": "nighshift-labs/consent-receipt",
+    "gevonden": false,
+    "reden": "the linked repository belongs to another account, so it is not attributed to the author"
+  },
+  "decision-record": {
+    "repo": "jrosgren/x402-decision-record",
+    "gevonden": true,
+    "boomLeesbaar": true,
+    "boomAfgekapt": false,
+    "standaardTak": "main",
+    "fork": false,
+    "pad": null,
+    "spec": {
+      "waarde": true,
+      "bewijs": [
+        "SPEC.md"
+      ]
+    },
+    "vectoren": {
+      "waarde": true,
+      "bewijs": [
+        "test-vectors/v1.0/binding-inputs.json",
+        "test-vectors/v1.0/example-outcome-record.json",
+        "test-vectors/v1.0/expected.json"
+      ]
+    },
+    "verifier": {
+      "waarde": true,
+      "bewijs": [
+        "verifier/verify.html",
+        "verifier/verify.py"
+      ]
+    },
+    "tests": {
+      "waarde": true,
+      "bewijs": [
+        "tests/run_all.sh",
+        "tests/test_vectors.py",
+        "tests/test_verify_html.mjs"
+      ]
+    },
+    "ci": {
+      "waarde": false,
+      "bewijs": []
+    },
+    "licentie": {
+      "waarde": true,
+      "bewijs": [
+        "MIT"
+      ]
+    },
+    "sterren": 1,
+    "gearchiveerd": false,
+    "laatstePush": "2026-11-25",
+    "dagenSindsPush": 5,
+    "bestanden": 112
+  },
+  "sycee-refusal": {
+    "repo": "ruiruii/sycee",
+    "gevonden": true,
+    "boomLeesbaar": true,
+    "boomAfgekapt": false,
+    "standaardTak": "main",
+    "fork": false,
+    "pad": null,
+    "spec": {
+      "waarde": true,
+      "bewijs": [
+        "SPEC.md",
+        "examples/reviewer-pack/spec-fragment.md",
+        "specs/extensions/refusal-row.md"
+      ]
+    },
+    "vectoren": {
+      "waarde": true,
+      "bewijs": [
+        "conformance/real-world/vectors/invalid-verify-current-key-only.json",
+        "conformance/refusal/vectors/known-answer-accepted-never-submitted-wrong.json",
+        "conformance/refusal/vectors/known-answer-accepted-never-submitted.json"
+      ]
+    },
+    "verifier": {
+      "waarde": true,
+      "bewijs": [
+        "bin/sycee-verify.mjs",
+        "conformance/real-world/verify-rw001.mjs",
+        "conformance/refusal/verify-known-answers.mjs"
+      ]
+    },
+    "tests": {
+      "waarde": true,
+      "bewijs": [
+        "conformance/attestation/test/attestation.test.mjs",
+        "conformance/refusal/test/refusal-vectors.test.mjs",
+        "conformance/refusal/test/verify-cli.test.mjs"
+      ]
+    },
+    "ci": {
+      "waarde": true,
+      "bewijs": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/near-anchor-pages.yml",
+        ".github/workflows/near-anchor.yml"
+      ]
+    },
+    "licentie": {
+      "waarde": true,
+      "bewijs": [
+        "Apache-2.0"
+      ]
+    },
+    "sterren": 0,
+    "gearchiveerd": false,
+    "laatstePush": "2026-11-30",
+    "dagenSindsPush": 0,
+    "bestanden": 456
+  },
+  "nirium-audit": {
+    "repo": "nirium-protocol/nirium",
+    "gevonden": true,
+    "boomLeesbaar": true,
+    "boomAfgekapt": false,
+    "standaardTak": "main",
+    "fork": false,
+    "pad": null,
+    "spec": {
+      "waarde": false,
+      "bewijs": []
+    },
+    "vectoren": {
+      "waarde": false,
+      "bewijs": []
+    },
+    "verifier": {
+      "waarde": true,
+      "bewijs": [
+        "actions/verify-audit-cid/src/index.ts",
+        "actions/verify-audit-cid/src/verify.ts",
+        "examples/sdp-audit-bridge/src/verify.ts"
+      ]
+    },
+    "tests": {
+      "waarde": true,
+      "bewijs": [
+        "actions/verify-audit-cid/test/action.test.js",
+        "actions/verify-audit-cid/test/fixtures/server.mjs",
+        "actions/verify-audit-cid/test/holistis-vectors.test.js"
+      ]
+    },
+    "ci": {
+      "waarde": true,
+      "bewijs": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/examples-typecheck.yml",
+        ".github/workflows/mcp-ci.yml"
+      ]
+    },
+    "licentie": {
+      "waarde": true,
+      "bewijs": [
+        "Apache-2.0"
+      ]
+    },
+    "sterren": 6,
+    "gearchiveerd": false,
+    "laatstePush": "2026-11-30",
+    "dagenSindsPush": 0,
+    "bestanden": 781
+  },
+  "holistis-rejection-receipt": {
+    "repo": "holistis/agent-receipt-verify",
+    "gevonden": false,
+    "reden": "not measured: the checker and vectors for this format live in open draft pull request 108 of agent-receipt-verify, not on the default branch"
+  },
+  "holistis-capacity-attest": {
+    "repo": "holistis/tokenizen",
+    "gevonden": true,
+    "boomLeesbaar": true,
+    "boomAfgekapt": false,
+    "standaardTak": "main",
+    "fork": false,
+    "pad": "packages/capacity-attest",
+    "spec": {
+      "waarde": true,
+      "bewijs": [
+        "docs/metered-delivery-spec.md"
+      ]
+    },
+    "vectoren": {
+      "waarde": true,
+      "bewijs": [
+        "examples/metered-claim-testvector.json",
+        "examples/offer-receipt-link-testvector.json"
+      ]
+    },
+    "verifier": {
+      "waarde": true,
+      "bewijs": [
+        "examples/verify-erc8004-live.mjs",
+        "examples/verify-metered-example.mjs",
+        "examples/verify-offer-receipt-link.mjs"
+      ]
+    },
+    "tests": {
+      "waarde": true,
+      "bewijs": [
+        "src/bazaar-discovery.test.ts",
+        "src/completeness-fixture.test.ts",
+        "src/completeness.fuzz.test.ts"
+      ]
+    },
+    "ci": {
+      "waarde": true,
+      "bewijs": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/codeql.yml",
+        ".github/workflows/dependabot-auto-merge.yml"
+      ]
+    },
+    "licentie": {
+      "waarde": true,
+      "bewijs": [
+        "MIT"
+      ]
+    },
+    "sterren": 0,
+    "gearchiveerd": false,
+    "laatstePush": "2026-11-30",
+    "dagenSindsPush": 0,
+    "bestanden": 125
+  }
+}

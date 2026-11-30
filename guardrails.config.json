@@ -1,0 +1,9 @@
+{
+  "layers": {
+    "pure": ["src/extract.mjs", "src/detect.mjs", "src/build.mjs", "src/collect.mjs", "src/ownership.mjs", "src/measure.mjs", "src/pipeline.mjs"],
+    "forbiddenImports": ["node:fs", "node:child_process", "node:crypto", "node:os", "node:net", "node:http", "node:https", "node:path", "node:process"],
+    "forbiddenCalls": ["fetch(", "process.", "Date.now(", "new Date(", "Math.random(", "require("]
+  },
+  "budget": { "maxFileLines": 200, "maxFunctionLines": 60, "maxLineLength": 240 },
+  "testBudget": { "maxFileLines": 260, "maxFunctionLines": 60, "maxLineLength": 300 }
+}

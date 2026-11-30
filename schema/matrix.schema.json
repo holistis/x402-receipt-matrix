@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "x402 receipt format matrix (out/matrix.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "measuredOn", "selection", "columns", "summary", "rows"],
+  "properties": {
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "measuredOn": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "selection": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source", "themeRegex", "minComments", "max", "excluded"],
+      "properties": { "source": { "type": "string" }, "themeRegex": { "type": "string" }, "minComments": { "type": "integer", "minimum": 0 }, "max": { "type": "integer", "minimum": 1 }, "excluded": { "type": "string" } }
+    },
+    "columns": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "summary": {
+      "type": "object", "additionalProperties": false,
+      "required": ["rows", "readable", "unknown", "spec", "vectors", "verifier", "tests", "withIndependentReading", "withIndependentReadingNotByUs"],
+      "properties": {
+        "rows": { "type": "integer", "minimum": 0 }, "readable": { "type": "integer", "minimum": 0 }, "unknown": { "type": "integer", "minimum": 0 },
+        "spec": { "type": "integer", "minimum": 0 }, "vectors": { "type": "integer", "minimum": 0 }, "verifier": { "type": "integer", "minimum": 0 }, "tests": { "type": "integer", "minimum": 0 },
+        "withIndependentReading": { "type": "integer", "minimum": 0 }, "withIndependentReadingNotByUs": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "rows": { "type": "array", "items": { "$ref": "#/$defs/row" } }
+  },
+  "$defs": {
+    "cell": {
+      "type": "object", "additionalProperties": false, "required": ["value", "evidence"],
+      "properties": {
+        "value": { "enum": ["found", "not found", "unknown"] },
+        "evidence": { "type": "array", "items": { "type": "string" } },
+        "reason": { "type": "string" }, "truncated": { "type": "boolean" }, "correction": { "type": "string" }
+      }
+    },
+    "reading": {
+      "type": "object", "additionalProperties": false, "required": ["format", "reader", "ours", "date", "what", "link", "independent"],
+      "properties": {
+        "format": { "type": "string" }, "reader": { "type": "string" }, "ours": { "type": "boolean" }, "date": { "type": "string" },
+        "what": { "type": "string" }, "link": { "type": "string", "pattern": "^https://" }, "independent": { "type": "boolean" }
+      }
+    },
+    "row": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "name", "author", "ours", "sourceUrl", "sourceName", "comments", "state", "date", "repo", "repoLinked", "repoOwnership", "repoSource", "measurement", "cells", "readings"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" }, "name": { "type": "string", "minLength": 1 }, "author": { "type": "string", "minLength": 1 }, "ours": { "type": "boolean" },
+        "sourceUrl": { "type": "string", "pattern": "^https://" }, "sourceName": { "type": "string" },
+        "comments": { "type": ["integer", "null"] }, "state": { "type": ["string", "null"] }, "date": { "type": ["string", "null"] },
+        "repo": { "type": ["string", "null"] }, "repoLinked": { "type": ["string", "null"] }, "repoOwnership": { "type": ["string", "null"] }, "repoSource": { "type": ["string", "null"] },
+        "measurement": {
+          "type": ["object", "null"], "additionalProperties": false,
+          "properties": { "stars": { "type": ["integer", "null"] }, "lastPush": { "type": ["string", "null"] }, "daysSincePush": { "type": ["integer", "null"] }, "archived": { "type": ["boolean", "null"] }, "truncated": { "type": "boolean" }, "path": { "type": ["string", "null"] } }
+        },
+        "cells": {
+          "type": "object", "additionalProperties": false, "required": ["spec", "vectors", "verifier", "tests", "ci", "license"],
+          "properties": { "spec": { "$ref": "#/$defs/cell" }, "vectors": { "$ref": "#/$defs/cell" }, "verifier": { "$ref": "#/$defs/cell" }, "tests": { "$ref": "#/$defs/cell" }, "ci": { "$ref": "#/$defs/cell" }, "license": { "$ref": "#/$defs/cell" } }
+        },
+        "readings": { "type": "array", "items": { "$ref": "#/$defs/reading" } }
+      }
+    }
+  }
+}

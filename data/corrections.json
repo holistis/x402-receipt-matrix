@@ -1,0 +1,44 @@
+[
+  {
+    "id": "issue-2906",
+    "column": "spec",
+    "evidencePath": "action-receipt.md",
+    "reason": "the specification document is called action-receipt.md",
+    "by": "hand reading of the file list, 2026-11-30"
+  },
+  {
+    "id": "issue-2906",
+    "column": "tests",
+    "evidencePath": "conformance/run_vectors.py",
+    "reason": "a conformance runner that executes the vectors",
+    "by": "hand reading of the file list, 2026-11-30"
+  },
+  {
+    "id": "issue-2222",
+    "column": "spec",
+    "evidencePath": "01-escrow-scheme.md",
+    "reason": "the numbered markdown documents are the specification",
+    "by": "hand reading of the file list, 2026-11-30"
+  },
+  {
+    "id": "issue-3065",
+    "column": "spec",
+    "evidencePath": "draft/draft-laxsharma-pact-01.txt",
+    "reason": "an IETF-style draft, not a markdown file",
+    "by": "hand reading of the file list, 2026-11-30"
+  },
+  {
+    "id": "issue-3065",
+    "column": "verifier",
+    "evidencePath": "tools/validate.py",
+    "reason": "validator of task specifications",
+    "by": "hand reading of the file list, 2026-11-30"
+  },
+  {
+    "id": "nirium-audit",
+    "column": "vectors",
+    "evidencePath": "actions/verify-audit-cid/test/vectors/holistis/01-receipt-record-as-published.json",
+    "reason": "test vectors in the action's tests (written from outside by holistis, run in their CI), deeper than the depth limit of the name rule",
+    "by": "hand reading of the file list, 2026-11-30"
+  }
+]

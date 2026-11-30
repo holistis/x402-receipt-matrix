@@ -1,0 +1,5 @@
+snapshots/
+node_modules/
+*.log
+.DS_Store
+out-check/

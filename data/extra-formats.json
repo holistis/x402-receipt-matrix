@@ -1,0 +1,49 @@
+[
+  {
+    "id": "decision-record",
+    "name": "Signed pre-payment decision record (x402-decision-record)",
+    "author": "jrosgren",
+    "repo": "jrosgren/x402-decision-record",
+    "sourceUrl": "https://github.com/jrosgren/x402-decision-record",
+    "sourceName": "repository, release v1.0.1",
+    "ours": false
+  },
+  {
+    "id": "sycee-refusal",
+    "name": "Settlement and refusal record (sycee, spec PR x402 #3776)",
+    "author": "ruiruii",
+    "repo": "ruiruii/sycee",
+    "sourceUrl": "https://github.com/x402-foundation/x402/pull/3776",
+    "sourceName": "x402 pull request 3776",
+    "ours": false
+  },
+  {
+    "id": "nirium-audit",
+    "name": "Nirium audit receipts (verify-audit-cid action)",
+    "author": "nirium-protocol",
+    "repo": "nirium-protocol/nirium",
+    "sourceUrl": "https://github.com/nirium-protocol/nirium",
+    "sourceName": "repository",
+    "ours": false
+  },
+  {
+    "id": "holistis-rejection-receipt",
+    "name": "Rejection receipt (x402 PR 4215, checker in agent-receipt-verify)",
+    "author": "holistis",
+    "repo": "holistis/agent-receipt-verify",
+    "sourceUrl": "https://github.com/x402-foundation/x402/pull/4215",
+    "sourceName": "x402 pull request 4215",
+    "ours": true,
+    "notMeasured": "not measured: the checker and vectors for this format live in open draft pull request 108 of agent-receipt-verify, not on the default branch"
+  },
+  {
+    "id": "holistis-capacity-attest",
+    "name": "Signed delivery claim (capacity-attest)",
+    "author": "holistis",
+    "repo": "holistis/tokenizen",
+    "sourceUrl": "https://github.com/holistis/tokenizen/tree/main/packages/capacity-attest",
+    "sourceName": "package in the tokenizen repository",
+    "ours": true,
+    "path": "packages/capacity-attest"
+  }
+]

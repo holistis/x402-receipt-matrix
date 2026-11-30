@@ -1,0 +1,26 @@
+{
+  "about": "Hand labels for the golden set. A person read each repository's file list and answered four questions, without looking at what the detectors say. true = the thing exists in the repository, false = it does not, null = not labelled (the reader could not tell). The 'tuning' set was read first and two rules were adjusted from it (rfc-named markdown counts as a spec; a file called test.* counts as a test). The 'holdout' set was labelled BEFORE those two adjustments and was not used to change any rule.",
+  "questions": {
+    "spec": "Is there a document that specifies the format, beyond a README (SPEC.md, RFC files, a spec folder, numbered design documents of the format)?",
+    "vectors": "Is there a set of data files offered as test vectors or known answers of the format (not just fixtures for the project's own unit tests)?",
+    "verifier": "Is there a program whose purpose is to check an instance of the format (verify, check, validate script, CLI or library function)?",
+    "tests": "Are there automated tests (a test folder, test files or a conformance runner)?"
+  },
+  "repos": [
+    { "repo": "giskard09/argentum-core", "set": "tuning", "spec": true, "vectors": true, "verifier": true, "tests": true },
+    { "repo": "StelarDigital/x402-receipts", "set": "tuning", "spec": true, "vectors": true, "verifier": true, "tests": true },
+    { "repo": "nutstrut/default-settlement-verifier", "set": "tuning", "spec": false, "vectors": true, "verifier": true, "tests": true, "note": "ARCHITECTURE.md and docs exist but no document that specifies the format; borderline" },
+    { "repo": "crisnovillo1991/agent-receipt-spec", "set": "tuning", "spec": true, "vectors": true, "verifier": true, "tests": false },
+    { "repo": "goun7/tamga-protocol", "set": "tuning", "spec": true, "vectors": true, "verifier": true, "tests": true, "note": "the specification is a series of RFC-numbered documents under docs" },
+    { "repo": "SolomonisBlack/golden-vector-provenance", "set": "tuning", "spec": true, "vectors": true, "verifier": true, "tests": true, "note": "tests are files called test.mjs in several folders" },
+    { "repo": "ak68a/agent-payments-research", "set": "holdout", "spec": false, "vectors": true, "verifier": true, "tests": false, "note": "research notes, no specification document" },
+    { "repo": "jsuich/x402-action-receipt", "set": "holdout", "spec": true, "vectors": true, "verifier": true, "tests": true, "note": "the spec is action-receipt.md; the tests are a conformance runner" },
+    { "repo": "bosonprotocol/x402-escrow-schema", "set": "holdout", "spec": true, "vectors": false, "verifier": false, "tests": false, "note": "numbered markdown documents are the spec" },
+    { "repo": "pact-spec/spec", "set": "holdout", "spec": true, "vectors": true, "verifier": true, "tests": true, "note": "the spec lives in draft/ and schemas/; the checker is tools/validate.py" },
+    { "repo": "achemperety/exactzk-zk-inference-escrow", "set": "holdout", "spec": true, "vectors": true, "verifier": true, "tests": true },
+    { "repo": "nighshift-labs/consent-receipt", "set": "holdout", "spec": false, "vectors": false, "verifier": true, "tests": true, "note": "the checker is tools/consent_receipt_check.py; examples are not vectors" },
+    { "repo": "jrosgren/x402-decision-record", "set": "holdout", "spec": true, "vectors": true, "verifier": true, "tests": true },
+    { "repo": "nirium-protocol/nirium", "set": "holdout", "spec": null, "vectors": true, "verifier": true, "tests": true, "note": "spec not labelled (could not tell from the listing); the vectors are deeper than the depth limit" },
+    { "repo": "ruiruii/sycee", "set": "holdout", "spec": true, "vectors": true, "verifier": true, "tests": true }
+  ]
+}

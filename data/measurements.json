@@ -1,0 +1,908 @@
+{
+  "issue-2887": {
+    "repo": "stillmarcus24/notary-x402-reference-kit",
+    "found": false,
+    "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+  },
+  "issue-2332": {
+    "repo": "giskard09/argentum-core",
+    "found": true,
+    "treeReadable": true,
+    "truncated": false,
+    "defaultBranch": "main",
+    "fork": false,
+    "path": null,
+    "spec": {
+      "found": true,
+      "evidence": [
+        "docs/rfcs/001-agent-vault.md",
+        "docs/rfcs/002-action-ref-v2-domain-separation.md",
+        "docs/spec/accountability-record.md"
+      ]
+    },
+    "vectors": {
+      "found": true,
+      "evidence": [
+        "examples/conformance/action-ref-v1-baseline.fixture.json",
+        "examples/conformance/action-ref-v1-domain-negative/action-ref-v1-domain-negative.fixture.json",
+        "examples/conformance/action-ref-v2/action-ref-v2.fixture.json"
+      ]
+    },
+    "verifier": {
+      "found": true,
+      "evidence": [
+        "examples/conformance/agentoracle-v1/verify.mjs",
+        "examples/conformance/agentoracle-v1/verify.py",
+        "examples/conformance/agenttrust-v1/verify.mjs"
+      ]
+    },
+    "tests": {
+      "found": true,
+      "evidence": [
+        "examples/agentkit-provider/test/actionRef.test.ts",
+        "examples/conformance/composed-decision-chain-recompute/test_admission_status.py",
+        "plugins/agt_evidence_anchor/tests/__init__.py"
+      ]
+    },
+    "ci": {
+      "found": true,
+      "evidence": [
+        ".github/workflows/auto-merge.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/contributor-check.yml"
+      ]
+    },
+    "license": {
+      "found": true,
+      "evidence": [
+        "Apache-2.0"
+      ]
+    },
+    "stars": 5,
+    "archived": false,
+    "lastPush": "2026-11-30",
+    "daysSincePush": 0,
+    "files": 576
+  },
+  "issue-2833": {
+    "repo": "StelarDigital/x402-receipts",
+    "found": true,
+    "treeReadable": true,
+    "truncated": false,
+    "defaultBranch": "main",
+    "fork": false,
+    "path": null,
+    "spec": {
+      "found": true,
+      "evidence": [
+        "SPEC.md"
+      ]
+    },
+    "vectors": {
+      "found": true,
+      "evidence": [
+        "vectors/neg-countersig-not-payer.json",
+        "vectors/neg-delivered-not-settled.json",
+        "vectors/neg-funded-not-delivered.json"
+      ]
+    },
+    "verifier": {
+      "found": true,
+      "evidence": [
+        "src/verify.ts"
+      ]
+    },
+    "tests": {
+      "found": true,
+      "evidence": [
+        "test/anchor.test.ts",
+        "test/extension.test.ts",
+        "test/fixtures.ts"
+      ]
+    },
+    "ci": {
+      "found": false,
+      "evidence": []
+    },
+    "license": {
+      "found": true,
+      "evidence": [
+        "Apache-2.0"
+      ]
+    },
+    "stars": 2,
+    "archived": false,
+    "lastPush": "2026-07-31",
+    "daysSincePush": 122,
+    "files": 54
+  },
+  "issue-1777": {
+    "repo": "aidprotocol/aid-spec",
+    "found": false,
+    "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+  },
+  "issue-1195": {
+    "repo": "nutstrut/default-settlement-verifier",
+    "found": true,
+    "treeReadable": true,
+    "truncated": false,
+    "defaultBranch": "main",
+    "fork": false,
+    "path": null,
+    "spec": {
+      "found": false,
+      "evidence": []
+    },
+    "vectors": {
+      "found": true,
+      "evidence": [
+        "evidence/sar-primitive-vectors-20261006/fixtures/xmandate-generated-sar-receipt-20260605T215954Z.json",
+        "evidence/sar-primitive-vectors-20261006/requirements.txt",
+        "evidence/sar-primitive-vectors-20261006/results/primitive_results.json"
+      ]
+    },
+    "verifier": {
+      "found": true,
+      "evidence": [
+        "evidence/aps-case-a-140/verify_case_a.py",
+        "examples/node-verify/verify.js",
+        "examples/verify_receipt_python.py"
+      ]
+    },
+    "tests": {
+      "found": true,
+      "evidence": [
+        "evidence/sar-primitive-vectors-20261006/tests/test_vectors.py",
+        "openclaw/skills/defaultverifier/tests/check_public_bundle.py",
+        "openclaw/skills/defaultverifier/tests/check_upstream_parity.py"
+      ]
+    },
+    "ci": {
+      "found": false,
+      "evidence": []
+    },
+    "license": {
+      "found": true,
+      "evidence": [
+        "MIT"
+      ]
+    },
+    "stars": 0,
+    "archived": false,
+    "lastPush": "2026-11-22",
+    "daysSincePush": 8,
+    "files": 110
+  },
+  "issue-2922": {
+    "repo": "crisnovillo1991/agent-receipt-spec",
+    "found": true,
+    "treeReadable": true,
+    "truncated": false,
+    "defaultBranch": "main",
+    "fork": false,
+    "path": null,
+    "spec": {
+      "found": true,
+      "evidence": [
+        "SPEC-v0.1.md",
+        "SPEC-v0.3-draft.md",
+        "SPEC.md"
+      ]
+    },
+    "vectors": {
+      "found": true,
+      "evidence": [
+        "test-vectors/KEY.txt",
+        "test-vectors/contrib/payer-rederivation/air-vector-swapped.json",
+        "test-vectors/contrib/payer-rederivation/air-vector-valid.json"
+      ]
+    },
+    "verifier": {
+      "found": true,
+      "evidence": [
+        "experiments/issue-4/verify_their_side.py",
+        "verifier/verify.py"
+      ]
+    },
+    "tests": {
+      "found": false,
+      "evidence": []
+    },
+    "ci": {
+      "found": false,
+      "evidence": []
+    },
+    "license": {
+      "found": false,
+      "evidence": [
+        "LICENSE",
+        "NOASSERTION"
+      ]
+    },
+    "stars": 0,
+    "archived": false,
+    "lastPush": "2026-10-09",
+    "daysSincePush": 52,
+    "files": 121
+  },
+  "issue-3379": {
+    "repo": "goun7/tamga-protocol",
+    "found": true,
+    "treeReadable": true,
+    "truncated": false,
+    "defaultBranch": "main",
+    "fork": false,
+    "path": null,
+    "spec": {
+      "found": true,
+      "evidence": [
+        "docs/RFC-001-manifest.md",
+        "docs/RFC-001-manifest.tr.md",
+        "docs/RFC-002-runner.md"
+      ]
+    },
+    "vectors": {
+      "found": true,
+      "evidence": [
+        "tests/conformance/anchors/a00-clean.json",
+        "tests/conformance/anchors/a01-root-tamper.json",
+        "tests/conformance/anchors/a02-proved-missing.json"
+      ]
+    },
+    "verifier": {
+      "found": true,
+      "evidence": [
+        "tamga_attest_verify.py",
+        "tamga_cr_verify.py",
+        "tamga_epoch_verify.py"
+      ]
+    },
+    "tests": {
+      "found": true,
+      "evidence": [
+        "tests/agent-src/src/bin/c3.rs",
+        "tests/agent-src/src/bin/c30.rs",
+        "tests/agent-src/src/bin/netdemo.rs"
+      ]
+    },
+    "ci": {
+      "found": true,
+      "evidence": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/fresh-audit.yml"
+      ]
+    },
+    "license": {
+      "found": true,
+      "evidence": [
+        "Apache-2.0"
+      ]
+    },
+    "stars": 1,
+    "archived": false,
+    "lastPush": "2026-10-22",
+    "daysSincePush": 39,
+    "files": 658
+  },
+  "issue-3234": {
+    "repo": "SolomonisBlack/golden-vector-provenance",
+    "found": true,
+    "treeReadable": true,
+    "truncated": false,
+    "defaultBranch": "main",
+    "fork": false,
+    "path": null,
+    "spec": {
+      "found": true,
+      "evidence": [
+        "spec/gvp-0.2.md"
+      ]
+    },
+    "vectors": {
+      "found": true,
+      "evidence": [
+        "interop/scvd/vectors.json",
+        "vectors/attestation-kept.json",
+        "vectors/attestation-key-mldsa65.json"
+      ]
+    },
+    "verifier": {
+      "found": true,
+      "evidence": [
+        "examples/plain-http/verify.mjs"
+      ]
+    },
+    "tests": {
+      "found": true,
+      "evidence": [
+        "audit/test.mjs",
+        "examples/plain-http/test.mjs",
+        "interop/scvd/test.mjs"
+      ]
+    },
+    "ci": {
+      "found": false,
+      "evidence": []
+    },
+    "license": {
+      "found": true,
+      "evidence": [
+        "Apache-2.0"
+      ]
+    },
+    "stars": 0,
+    "archived": false,
+    "lastPush": "2026-11-26",
+    "daysSincePush": 4,
+    "files": 95
+  },
+  "issue-3500": {
+    "repo": "ak68a/agent-payments-research",
+    "found": true,
+    "treeReadable": true,
+    "truncated": false,
+    "defaultBranch": "main",
+    "fork": false,
+    "path": null,
+    "spec": {
+      "found": false,
+      "evidence": []
+    },
+    "vectors": {
+      "found": true,
+      "evidence": [
+        "delivery-conformance/vectors/both-fail.json",
+        "delivery-conformance/vectors/both-pass.json",
+        "delivery-conformance/vectors/digest-fail-schema-pass.json"
+      ]
+    },
+    "verifier": {
+      "found": true,
+      "evidence": [
+        "delivery-conformance/verify.py"
+      ]
+    },
+    "tests": {
+      "found": false,
+      "evidence": []
+    },
+    "ci": {
+      "found": false,
+      "evidence": []
+    },
+    "license": {
+      "found": true,
+      "evidence": [
+        "MIT"
+      ]
+    },
+    "stars": 0,
+    "archived": false,
+    "lastPush": "2026-11-24",
+    "daysSincePush": 6,
+    "files": 63
+  },
+  "issue-2906": {
+    "repo": "jsuich/x402-action-receipt",
+    "found": true,
+    "treeReadable": true,
+    "truncated": false,
+    "defaultBranch": "master",
+    "fork": false,
+    "path": null,
+    "spec": {
+      "found": true,
+      "evidence": [
+        "action-receipt.md"
+      ],
+      "correction": "the specification document is called action-receipt.md"
+    },
+    "vectors": {
+      "found": true,
+      "evidence": [
+        "conformance/requirements.json",
+        "vectors/MANIFEST.json",
+        "vectors/err_config_context_null.json"
+      ]
+    },
+    "verifier": {
+      "found": true,
+      "evidence": [
+        "verify.mjs"
+      ]
+    },
+    "tests": {
+      "found": true,
+      "evidence": [
+        "conformance/run_vectors.py"
+      ],
+      "correction": "a conformance runner that executes the vectors"
+    },
+    "ci": {
+      "found": true,
+      "evidence": [
+        ".github/workflows/conformance.yml"
+      ]
+    },
+    "license": {
+      "found": true,
+      "evidence": [
+        "Apache-2.0"
+      ]
+    },
+    "stars": 0,
+    "archived": false,
+    "lastPush": "2026-11-23",
+    "daysSincePush": 7,
+    "files": 548
+  },
+  "issue-2299": {
+    "repo": "vdineshk/daee-engine",
+    "found": false,
+    "reason": "repository not found (deleted or private)"
+  },
+  "issue-3758": {
+    "repo": "johnInarti/x402",
+    "found": true,
+    "treeReadable": true,
+    "truncated": false,
+    "defaultBranch": "main",
+    "fork": true,
+    "path": null,
+    "spec": {
+      "found": true,
+      "evidence": [
+        "specs/CONTRIBUTING.md",
+        "specs/README.md",
+        "specs/extensions/bazaar.md"
+      ]
+    },
+    "vectors": {
+      "found": false,
+      "evidence": []
+    },
+    "verifier": {
+      "found": true,
+      "evidence": [
+        "go/mechanisms/evm/verify_1271.go",
+        "go/mechanisms/evm/verify_eoa.go",
+        "go/mechanisms/evm/verify_universal.go"
+      ]
+    },
+    "tests": {
+      "found": true,
+      "evidence": [
+        "e2e/test.ts",
+        "go/client_test.go",
+        "go/errors_test.go"
+      ]
+    },
+    "ci": {
+      "found": true,
+      "evidence": [
+        ".github/workflows/check_format.yml",
+        ".github/workflows/check_go.yml",
+        ".github/workflows/check_lint.yml"
+      ]
+    },
+    "license": {
+      "found": true,
+      "evidence": [
+        "Apache-2.0"
+      ]
+    },
+    "stars": 0,
+    "archived": false,
+    "lastPush": "2026-11-17",
+    "daysSincePush": 13,
+    "files": 3444
+  },
+  "issue-2222": {
+    "repo": "bosonprotocol/x402-escrow-schema",
+    "found": true,
+    "treeReadable": true,
+    "truncated": false,
+    "defaultBranch": "main",
+    "fork": false,
+    "path": null,
+    "spec": {
+      "found": true,
+      "evidence": [
+        "01-escrow-scheme.md"
+      ],
+      "correction": "the numbered markdown documents are the specification"
+    },
+    "vectors": {
+      "found": false,
+      "evidence": []
+    },
+    "verifier": {
+      "found": false,
+      "evidence": []
+    },
+    "tests": {
+      "found": false,
+      "evidence": []
+    },
+    "ci": {
+      "found": false,
+      "evidence": []
+    },
+    "license": {
+      "found": true,
+      "evidence": [
+        "Apache-2.0"
+      ]
+    },
+    "stars": 5,
+    "archived": false,
+    "lastPush": "2026-05-09",
+    "daysSincePush": 205,
+    "files": 7
+  },
+  "issue-3389": {
+    "repo": "vauban-org/x402-starknet",
+    "found": false,
+    "reason": "repository not found (deleted or private)"
+  },
+  "issue-931": {
+    "repo": "ChainAgnostic/CAIPs",
+    "found": false,
+    "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+  },
+  "issue-4324": {
+    "repo": "kemppelinvestments-del/d8d72b19e0d2c5ef24ba8392f8dcb766",
+    "found": false,
+    "reason": "repository not found (deleted or private)"
+  },
+  "issue-2648": {
+    "repo": "vaaraio/839b51fc23155fc637ba51f138ef9164",
+    "found": false,
+    "reason": "repository not found (deleted or private)"
+  },
+  "issue-3065": {
+    "repo": "pact-spec/spec",
+    "found": true,
+    "treeReadable": true,
+    "truncated": false,
+    "defaultBranch": "main",
+    "fork": false,
+    "path": null,
+    "spec": {
+      "found": true,
+      "evidence": [
+        "draft/draft-laxsharma-pact-01.txt"
+      ],
+      "correction": "an IETF-style draft, not a markdown file"
+    },
+    "vectors": {
+      "found": true,
+      "evidence": [
+        "profiles/bonded-restitution/vectors.json"
+      ]
+    },
+    "verifier": {
+      "found": true,
+      "evidence": [
+        "tools/validate.py"
+      ],
+      "correction": "validator of task specifications"
+    },
+    "tests": {
+      "found": true,
+      "evidence": [
+        "examples/acceptance-harness/test_acceptance.py"
+      ]
+    },
+    "ci": {
+      "found": true,
+      "evidence": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    "license": {
+      "found": false,
+      "evidence": [
+        "LICENSE",
+        "NOASSERTION"
+      ]
+    },
+    "stars": 1,
+    "archived": false,
+    "lastPush": "2026-11-28",
+    "daysSincePush": 1,
+    "files": 81
+  },
+  "issue-1802": {
+    "repo": "javierpmateos/389c28e6cb752ee4999a229ac7ca835f",
+    "found": false,
+    "reason": "repository not found (deleted or private)"
+  },
+  "issue-4390": {
+    "repo": "achemperety/exactzk-zk-inference-escrow",
+    "found": true,
+    "treeReadable": true,
+    "truncated": false,
+    "defaultBranch": "main",
+    "fork": false,
+    "path": null,
+    "spec": {
+      "found": true,
+      "evidence": [
+        "docs/spec-notes.md"
+      ]
+    },
+    "vectors": {
+      "found": true,
+      "evidence": [
+        "docs/test-vectors/erc8505-erc8183-lapsed-after-delivery.json"
+      ]
+    },
+    "verifier": {
+      "found": true,
+      "evidence": [
+        "scripts/verify_entry.py"
+      ]
+    },
+    "tests": {
+      "found": true,
+      "evidence": [
+        "circuits/spike-mlp/test_batch_verifier_bytecode_repro.py",
+        "circuits/spike-mlp/test_fixtures_bytecode_freshness.py",
+        "circuits/spike-mlp/test_verifier_bytecode_repro.py"
+      ]
+    },
+    "ci": {
+      "found": true,
+      "evidence": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    "license": {
+      "found": true,
+      "evidence": [
+        "MIT"
+      ]
+    },
+    "stars": 0,
+    "archived": false,
+    "lastPush": "2026-11-27",
+    "daysSincePush": 3,
+    "files": 308
+  },
+  "issue-2734": {
+    "repo": "nighshift-labs/consent-receipt",
+    "found": false,
+    "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+  },
+  "decision-record": {
+    "repo": "jrosgren/x402-decision-record",
+    "found": true,
+    "treeReadable": true,
+    "truncated": false,
+    "defaultBranch": "main",
+    "fork": false,
+    "path": null,
+    "spec": {
+      "found": true,
+      "evidence": [
+        "SPEC.md"
+      ]
+    },
+    "vectors": {
+      "found": true,
+      "evidence": [
+        "test-vectors/v1.0/binding-inputs.json",
+        "test-vectors/v1.0/example-outcome-record.json",
+        "test-vectors/v1.0/expected.json"
+      ]
+    },
+    "verifier": {
+      "found": true,
+      "evidence": [
+        "verifier/verify.html",
+        "verifier/verify.py"
+      ]
+    },
+    "tests": {
+      "found": true,
+      "evidence": [
+        "tests/run_all.sh",
+        "tests/test_vectors.py",
+        "tests/test_verify_html.mjs"
+      ]
+    },
+    "ci": {
+      "found": false,
+      "evidence": []
+    },
+    "license": {
+      "found": true,
+      "evidence": [
+        "MIT"
+      ]
+    },
+    "stars": 1,
+    "archived": false,
+    "lastPush": "2026-11-25",
+    "daysSincePush": 5,
+    "files": 112
+  },
+  "sycee-refusal": {
+    "repo": "ruiruii/sycee",
+    "found": true,
+    "treeReadable": true,
+    "truncated": false,
+    "defaultBranch": "main",
+    "fork": false,
+    "path": null,
+    "spec": {
+      "found": true,
+      "evidence": [
+        "SPEC.md",
+        "examples/reviewer-pack/spec-fragment.md",
+        "specs/extensions/refusal-row.md"
+      ]
+    },
+    "vectors": {
+      "found": true,
+      "evidence": [
+        "conformance/real-world/vectors/invalid-verify-current-key-only.json",
+        "conformance/refusal/vectors/known-answer-accepted-never-submitted-wrong.json",
+        "conformance/refusal/vectors/known-answer-accepted-never-submitted.json"
+      ]
+    },
+    "verifier": {
+      "found": true,
+      "evidence": [
+        "bin/sycee-verify.mjs",
+        "conformance/real-world/verify-rw001.mjs",
+        "conformance/refusal/verify-known-answers.mjs"
+      ]
+    },
+    "tests": {
+      "found": true,
+      "evidence": [
+        "conformance/attestation/test/attestation.test.mjs",
+        "conformance/refusal/test/refusal-vectors.test.mjs",
+        "conformance/refusal/test/verify-cli.test.mjs"
+      ]
+    },
+    "ci": {
+      "found": true,
+      "evidence": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/near-anchor-pages.yml",
+        ".github/workflows/near-anchor.yml"
+      ]
+    },
+    "license": {
+      "found": true,
+      "evidence": [
+        "Apache-2.0"
+      ]
+    },
+    "stars": 0,
+    "archived": false,
+    "lastPush": "2026-11-30",
+    "daysSincePush": 0,
+    "files": 456
+  },
+  "nirium-audit": {
+    "repo": "nirium-protocol/nirium",
+    "found": true,
+    "treeReadable": true,
+    "truncated": false,
+    "defaultBranch": "main",
+    "fork": false,
+    "path": null,
+    "spec": {
+      "found": false,
+      "evidence": []
+    },
+    "vectors": {
+      "found": true,
+      "evidence": [
+        "actions/verify-audit-cid/test/vectors/holistis/01-receipt-record-as-published.json"
+      ],
+      "correction": "test vectors in the action's tests (written from outside by holistis, run in their CI), deeper than the depth limit of the name rule"
+    },
+    "verifier": {
+      "found": true,
+      "evidence": [
+        "actions/verify-audit-cid/src/index.ts",
+        "actions/verify-audit-cid/src/verify.ts",
+        "examples/sdp-audit-bridge/src/verify.ts"
+      ]
+    },
+    "tests": {
+      "found": true,
+      "evidence": [
+        "actions/verify-audit-cid/test/action.test.js",
+        "actions/verify-audit-cid/test/fixtures/server.mjs",
+        "actions/verify-audit-cid/test/holistis-vectors.test.js"
+      ]
+    },
+    "ci": {
+      "found": true,
+      "evidence": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/examples-typecheck.yml",
+        ".github/workflows/mcp-ci.yml"
+      ]
+    },
+    "license": {
+      "found": true,
+      "evidence": [
+        "Apache-2.0"
+      ]
+    },
+    "stars": 6,
+    "archived": false,
+    "lastPush": "2026-11-30",
+    "daysSincePush": 0,
+    "files": 781
+  },
+  "holistis-rejection-receipt": {
+    "repo": "holistis/agent-receipt-verify",
+    "found": false,
+    "reason": "not measured: the checker and vectors for this format live in open draft pull request 108 of agent-receipt-verify, not on the default branch"
+  },
+  "holistis-capacity-attest": {
+    "repo": "holistis/tokenizen",
+    "found": true,
+    "treeReadable": true,
+    "truncated": false,
+    "defaultBranch": "main",
+    "fork": false,
+    "path": "packages/capacity-attest",
+    "spec": {
+      "found": true,
+      "evidence": [
+        "docs/metered-delivery-spec.md"
+      ]
+    },
+    "vectors": {
+      "found": true,
+      "evidence": [
+        "examples/metered-claim-testvector.json",
+        "examples/offer-receipt-link-testvector.json"
+      ]
+    },
+    "verifier": {
+      "found": true,
+      "evidence": [
+        "examples/verify-erc8004-live.mjs",
+        "examples/verify-metered-example.mjs",
+        "examples/verify-offer-receipt-link.mjs"
+      ]
+    },
+    "tests": {
+      "found": true,
+      "evidence": [
+        "src/bazaar-discovery.test.ts",
+        "src/completeness-fixture.test.ts",
+        "src/completeness.fuzz.test.ts"
+      ]
+    },
+    "ci": {
+      "found": true,
+      "evidence": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/codeql.yml",
+        ".github/workflows/dependabot-auto-merge.yml"
+      ]
+    },
+    "license": {
+      "found": true,
+      "evidence": [
+        "MIT"
+      ]
+    },
+    "stars": 0,
+    "archived": false,
+    "lastPush": "2026-11-30",
+    "daysSincePush": 0,
+    "files": 125
+  }
+}

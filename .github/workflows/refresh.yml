@@ -1,0 +1,39 @@
+# Refreshes the matrix once a day from public GitHub data and commits the result when it changed.
+# Reads only. Uses the built-in token (public data). A fresh runner has no snapshots, so about 140 real requests per run, far inside
+# the limit of 1000 per hour; on a developer machine the snapshots make most requests free (conditional).
+# A run that cannot finish (rate limit, unreadable page) fails loudly and writes nothing.
+name: refresh
+
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+      - name: Tests and guardrails before anything is written
+        run: |
+          npm test
+          node tools/guardrails.mjs
+      - name: Refresh issues and matrix
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node bin/refresh-issues.mjs
+          node bin/run.mjs
+      - name: Commit when something changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/issues.json data/proposals.json data/measurements.json out
+          if git diff --cached --quiet; then echo "no change"; else git commit -m "Refresh the matrix"; git push; fi
