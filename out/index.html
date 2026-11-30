@@ -3,14 +3,20 @@
 <title>x402 receipt format matrix</title>
 <style>
 :root{--bg:#fff;--fg:#1a1a1a;--mut:#555;--line:#d6d6d6;--found:#0b6b2e;--notfound:#8a2a1a;--unknown:#6b6b6b;--link:#0b4fb3}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121212;--fg:#ececec;--mut:#b0b0b0;--line:#3a3a3a;--found:#5fd38a;--notfound:#ff9a86;--unknown:#a8a8a8;--link:#8ab4ff}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+--bg:#121212;--fg:#ececec;--mut:#b0b0b0;--line:#3a3a3a;--found:#5fd38a;--notfound:#ff9a86;--unknown:#a8a8a8;--link:#8ab4ff}}
 body{margin:0;padding:1rem 1.25rem;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
 main{max-width:1200px;margin:0 auto}a{color:var(--link)}
-.table{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:900px}th,td{border-bottom:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}
-thead th{position:sticky;top:0;background:var(--bg)}td.found{color:var(--found);font-weight:600}td.not-found{color:var(--notfound)}td.unknown{color:var(--unknown)}.ours,footer,.mut{color:var(--mut)}
+.table{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:900px}
+th,td{border-bottom:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}
+thead th{position:sticky;top:0;background:var(--bg)}
+td.found{color:var(--found);font-weight:600}td.not-found{color:var(--notfound)}td.unknown{color:var(--unknown)}
+.ours,footer,.mut{color:var(--mut)}
 </style></head><body><main>
 <h1>x402 receipt format matrix</h1>
-<p class="mut">Measured on 2026-11-30. Version 0.1.0. Each cell is a measurement of a public GitHub repository by a file-name rule described in <a href="METHOD.md">METHOD.md</a>. Hover a cell for example evidence. Nothing here ranks or judges an author.</p>
+<p class="mut">Measured on 2026-11-30. Version 0.1.0.
+Each cell is a measurement of a public GitHub repository by a file-name rule described in <a href="METHOD.md">METHOD.md</a>.
+Hover a cell for example evidence. Nothing here ranks or judges an author.</p>
 <p>31 formats. 15 with a repository we could read, 14 with test vectors found, 14 with a verifier found, 5 with an independent reading known to us.</p>
 <div class="table"><table>
 <thead><tr><th scope="col">Format</th><th scope="col">Author</th><th scope="col">Comments</th><th scope="col">Repo</th><th scope="col">Spec</th><th scope="col">Vectors</th><th scope="col">Verifier</th><th scope="col">Tests</th><th scope="col">Independent readings known to us</th></tr></thead>
@@ -47,6 +53,6 @@ thead th{position:sticky;top:0;background:var(--bg)}td.found{color:var(--found);
 <tr><th scope="row"><a href="https://github.com/holistis/tokenizen/tree/main/packages/capacity-attest">Signed delivery claim (capacity-attest)</a> <span class="ours">(ours)</span></th><td>holistis</td><td></td><td><a href="https://github.com/holistis/tokenizen">holistis/tokenizen</a></td><td class="found" title="e.g. docs/metered-delivery-spec.md">found</td><td class="found" title="e.g. examples/metered-claim-testvector.json, examples/offer-receipt-link-testvector.json">found</td><td class="found" title="e.g. examples/verify-erc8004-live.mjs, examples/verify-metered-example.mjs, examples/verify-offer-receipt-link.mjs">found</td><td class="found" title="e.g. src/bazaar-discovery.test.ts, src/completeness-fixture.test.ts, src/completeness.fuzz.test.ts">found</td><td><a href="https://github.com/x402-foundation/x402/issues/2887#issuecomment-5687398497">goun7</a>; <a href="https://github.com/x402-foundation/x402/issues/2833#issuecomment-5680708467">StelarDigital</a></td></tr>
 <tr><th scope="row"><a href="https://github.com/x402-foundation/x402/pull/4215">Rejection receipt (x402 PR 4215, checker in agent-receipt-verify)</a> <span class="ours">(ours)</span></th><td>holistis</td><td></td><td><a href="https://github.com/holistis/agent-receipt-verify">holistis/agent-receipt-verify</a></td><td class="unknown" title="not measured: the checker and vectors for this format live in open draft pull request 108 of agent-receipt-verify, not on the default branch">unknown</td><td class="unknown" title="not measured: the checker and vectors for this format live in open draft pull request 108 of agent-receipt-verify, not on the default branch">unknown</td><td class="unknown" title="not measured: the checker and vectors for this format live in open draft pull request 108 of agent-receipt-verify, not on the default branch">unknown</td><td class="unknown" title="not measured: the checker and vectors for this format live in open draft pull request 108 of agent-receipt-verify, not on the default branch">unknown</td><td><a href="https://github.com/x402-foundation/x402/pull/4215#issuecomment-7046859777">NSPG13</a></td></tr>
 </tbody></table></div>
-<p class="mut">found means a file-name rule matched. not found means it did not; the thing may exist under another name. unknown means no repository could be attributed to the author, or its file tree could not be read. A wrong cell? Open an issue: <a href="https://github.com/holistis/x402-receipt-matrix/issues">https://github.com/holistis/x402-receipt-matrix/issues</a>. We correct in public, with the date.</p>
+<p class="mut">found = a file-name rule matched (see METHOD.md). not found = the rule did not match; the thing may still exist under another name. unknown = no repository could be attributed to the author, or its file tree could not be read. A wrong cell? Open an issue: <a href="https://github.com/holistis/x402-receipt-matrix/issues">https://github.com/holistis/x402-receipt-matrix/issues</a>. We correct in public, with the date.</p>
 <footer><p>Cite as: github.com/holistis/x402-receipt-matrix</p></footer>
 </main></body></html>

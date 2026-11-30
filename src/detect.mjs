@@ -93,6 +93,8 @@ export function detectLicense(paths, meta) {
 }
 
 export const COLUMNS = ['spec', 'vectors', 'verifier', 'tests', 'ci', 'license']
+// Measured and stored, but not shown on the page and not part of the golden benchmark.
+export const DATA_ONLY_COLUMNS = ['ci', 'license']
 
 export function measureRepo(paths, meta, now, { path = null } = {}) {
   const own = underPath(paths, path)

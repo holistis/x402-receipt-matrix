@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { COLUMNS } from '../src/detect.mjs'
+import { COLUMNS, DATA_ONLY_COLUMNS } from '../src/detect.mjs'
 import { SELECTION } from '../src/collect.mjs'
 import { runBenchmark, renderBenchmark, BLOCK_START, BLOCK_END, DETECTORS } from '../tools/benchmark.mjs'
 
@@ -63,7 +63,7 @@ test('the schema files named in the documents exist and the licence and ignore f
 })
 
 test('the benchmark tool, the labels and the code agree on which columns exist', () => {
-  const measured = COLUMNS.filter((c) => !['ci', 'license'].includes(c)).sort()
+  const measured = COLUMNS.filter((c) => !DATA_ONLY_COLUMNS.includes(c)).sort()
   assert.deepEqual(Object.keys(DETECTORS).sort(), measured)
   const labels = JSON.parse(read('test/golden/labels.json'))
   for (const e of labels.repos) for (const c of measured) assert.ok(c in e, `${e.repo} has no label for ${c}`)

@@ -37,7 +37,9 @@ All network access goes through one object (`makeClient` in `src/github.mjs`), w
 | src/fsutil.mjs | atomic file writes and tolerant JSON reads | no, on purpose |
 | bin/run.mjs | thin shell: read data, call the pipeline, write outputs | no |
 | bin/refresh-issues.mjs | refresh data/issues.json from GitHub | no |
-| tools/ | benchmark, schema validator, guardrails, make-golden-trees | no |
+| tools/benchmark.mjs, tools/make-golden-trees.mjs | the detector benchmark and its fixtures | no |
+| tools/validate.mjs | the small JSON Schema validator | no |
+| tools/guardrails.mjs, tools/guardrails-rules.mjs, tools/noise.mjs | the structure rules, the rule checks, and the reader that blanks strings and comments | no |
 
 "Pure" is enforced: `tools/guardrails.mjs` fails the build when a pure module imports fs, path, crypto, os or child_process, or uses fetch, process, the clock or randomness.
 
@@ -64,8 +66,8 @@ All network access goes through one object (`makeClient` in `src/github.mjs`), w
 
 ## How to extend
 
-Add a column: write a detector in `src/detect.mjs` and add its name to `COLUMNS`; add it to the render columns if it should be on the page; add a section with the same name to METHOD.md;
-label the golden set for it (`test/golden/labels.json`), add it to DETECTORS in tools/benchmark.mjs, and run `node tools/benchmark.mjs --write`; add detector tests with planted faults; add it to the schema cells. The docs and schema tests fail until the section, the labels, the detector entry and the schema all agree.
+Add a column: write a detector in `src/detect.mjs` and add its name to `COLUMNS` (and to `DATA_ONLY_COLUMNS` if it is only stored, like ci and license: then it needs no labels, no DETECTORS entry and no benchmark); add it to the render columns if it should be on the page; add a section with the same name to METHOD.md;
+label the golden set for it (`test/golden/labels.json`), add it to DETECTORS in tools/benchmark.mjs, and run `node tools/benchmark.mjs --write`; add detector tests with planted faults; add it to the schema cells. The docs and schema tests fail until the section, the labels, the detector entry and the schema all agree. Any new column makes `out/matrix.json` stale: run `node bin/run.mjs` online (it needs GITHUB_TOKEN or the gh CLI) and commit the new `out/`, otherwise the schema test fails.
 
 Add a proposal source: add rows to `data/extra-formats.json` (with a repo and a source link), or change the selection in `src/collect.mjs` and METHOD.md together.
 

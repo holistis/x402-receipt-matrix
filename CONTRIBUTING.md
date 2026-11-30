@@ -15,6 +15,10 @@ These rules hold for every change, whoever or whatever wrote it.
 - The docs follow the code: a new column needs a section in METHOD.md and golden labels; a changed rule regenerates the benchmark block.
 - Every data file has a schema in schema/ and is validated by a test.
 
+## Adopting the guardrails in an existing project
+Copy tools/noise.mjs, tools/guardrails-rules.mjs and tools/guardrails.mjs and write a guardrails.config.json (see ARCHITECTURE.md). Run `node tools/guardrails.mjs --write-baseline` to record what already breaks the rules.
+The baseline only lets existing violations stay as long as they do not get worse; when one is fixed the baseline must shrink, and anything new fails.
+
 ## How to check
 `npm test` runs the tests, `node tools/guardrails.mjs` runs the guardrails. Both must pass.
 

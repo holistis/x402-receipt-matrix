@@ -11,7 +11,7 @@ It does not rank or judge anyone, it does not run anyone's code, and a "not foun
 ## Use it
 ```
 node bin/run.mjs            # fetch from GitHub (needs GITHUB_TOKEN or the gh CLI), write out/
-node bin/run.mjs --offline  # rebuild from the stored snapshots, same bytes
+node bin/run.mjs --offline  # rebuild from snapshots of an earlier online run (kept out of git), same bytes
 npm test                    # tests
 node tools/guardrails.mjs   # structure rules
 ```

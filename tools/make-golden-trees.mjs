@@ -10,7 +10,7 @@ for (const repo of process.argv.slice(2)) {
   const meta = read(`/repos/${repo}`)
   const tree = meta && read(`/repos/${repo}/git/trees/${encodeURIComponent(meta.default_branch)}?recursive=1`)
   if (!tree || !tree.tree) { console.log('no tree for', repo); continue }
-  const paths = tree.tree.filter((t) => t.type === 'blob' || t.type === 'tree').map((t) => t.path)
+  const paths = tree.tree.filter((t) => t.type === 'blob').map((t) => t.path)
   fs.writeFileSync(path.join(root, 'test/golden/trees', repo.replace('/', '__') + '.json'), JSON.stringify({ repo, defaultBranch: meta.default_branch, fork: !!meta.fork, paths }))
   console.log(repo, paths.length)
 }

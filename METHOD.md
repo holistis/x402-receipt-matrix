@@ -35,7 +35,7 @@ A repository that is a fork is not measured either: most of its files are someon
 
 ## Columns
 
-Paths are ignored when any part of the path starts with a dot (.github, .evidence) or is node_modules, vendor, dist, build, third_party, target, coverage or __pycache__.
+Only files count, not folders. The columns spec, vectors, verifier and tests ignore a path when any part of it starts with a dot (.github, .evidence) or is node_modules, vendor, dist, build, third_party, target, coverage or __pycache__. The columns ci and license look at the raw file list.
 
 ### spec
 A markdown file named SPEC.md, SPECIFICATION.md or specs.md, or in a folder spec, specs, rfc or rfcs, or with spec in its name, or named rfc-*, at depth 2 or less.
@@ -103,4 +103,4 @@ Both are limits of a name rule. They are the reason for the three values and the
 
 ## Reproduce
 
-`node bin/run.mjs` fetches and builds (about 90 requests for the matrix and about 45 for the issue list with `node bin/refresh-issues.mjs`; most of them are free conditional requests on a machine that keeps snapshots). `node bin/run.mjs --offline` rebuilds from the stored snapshots and gives the same bytes.
+`node bin/run.mjs` fetches and builds (about 90 requests for the matrix and about 45 for the issue list with `node bin/refresh-issues.mjs`; most of them are free conditional requests on a machine that keeps snapshots). `node bin/run.mjs --offline` rebuilds from the stored snapshots (about 5 MB, kept out of git, so only the machine that ran online has them) with the moment of that run, and gives the same bytes.
