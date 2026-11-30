@@ -16,6 +16,7 @@ export async function measureProposalRepo(client, repo, now, { path = null, notM
 // A correction is a hand-made claim that a column is 'found', backed by a path. The path must exist in the real file tree,
 // otherwise the run stops: a correction can never outlive the file it points to.
 export function applyCorrections(measured, paths, corrections) {
+  if (corrections.length && measured.fork) throw new Error(`corrections cannot apply to ${measured.repo}: it is a fork, so its cells are unknown and a correction would be invisible`)
   for (const c of corrections) {
     if (!paths.includes(c.evidencePath)) throw new Error(`correction ${c.id} ${c.column}: path ${c.evidencePath} is not in the file tree of ${measured.repo}`)
     measured[c.column] = { found: true, evidence: [c.evidencePath], correction: c.reason }

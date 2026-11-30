@@ -2,6 +2,7 @@
 // is escaped, and only https links are rendered as links.
 
 const safeUrl = (u) => (typeof u === 'string' && /^https:\/\/[A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%-]+$/.test(u) ? u : null)
+const mdUrl = (u) => u.replace(/\(/g, '%28').replace(/\)/g, '%29')
 const md = (s) => String(s ?? '').replace(/[\\`*_{}\[\]<>|#~]/g, (c) => '\\' + c).replace(/\s+/g, ' ').trim()
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 const CORE_COLUMNS = ['spec', 'vectors', 'verifier', 'tests']
@@ -10,9 +11,9 @@ const LEGEND = 'found = a file-name rule matched (see METHOD.md). not found = th
 
 function mdRow(r) {
   const link = safeUrl(r.sourceUrl)
-  const name = link ? `[${md(r.name)}](${link})` : md(r.name)
-  const readers = r.readings.filter((x) => x.independent).map((x) => `${md(x.reader)}${safeUrl(x.link) ? ` ([source](${x.link}))` : ''}`).join('; ') || 'none known'
-  const repo = r.repo ? md(r.repo) : r.repoLinked ? `(linked: ${md(r.repoLinked)}, ${md(r.repoOwnership || 'not attributed')})` : 'not found'
+  const name = link ? `[${md(r.name)}](${mdUrl(link)})` : md(r.name)
+  const readers = r.readings.filter((x) => x.independent).map((x) => `${md(x.reader)}${safeUrl(x.link) ? ` ([source](${mdUrl(x.link)}))` : ''}`).join('; ') || 'none known'
+  const repo = r.repo ? md(r.repo) + (r.measurement && r.measurement.truncated ? ' (file list truncated by GitHub)' : '') : r.repoLinked ? `(linked: ${md(r.repoLinked)}, ${md(r.repoOwnership || 'not attributed')})` : 'not found'
   const cells = CORE_COLUMNS.map((k) => r.cells[k].value).join(' | ')
   return `| ${name}${r.ours ? ' (ours)' : ''} | ${md(r.author)} | ${r.comments ?? ''} | ${repo} | ${cells} | ${readers} |`
 }

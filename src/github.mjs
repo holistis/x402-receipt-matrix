@@ -9,6 +9,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
 import { execFileSync } from 'node:child_process'
+import { writeAtomic, readJsonOr } from './fsutil.mjs'
 
 const API = 'https://api.github.com'
 const PATH_OK = /^\/[A-Za-z0-9_./%?=&:,~+-]+$/
@@ -33,9 +34,9 @@ export function makeClient({ token = null, snapshotDir, mode = 'online', fetchFn
     async fetch(p) {
       if (!PATH_OK.test(p) || p.includes('//') || p.includes('..')) throw new Error('unexpected path: ' + String(p).slice(0, 60))
       const file = fileOf(p)
-      const cached = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null
+      const cached = readJsonOr(file)
       if (mode === 'offline') {
-        if (!cached) throw new Error('no snapshot for ' + p)
+        if (!cached) throw new Error(fs.existsSync(file) ? 'snapshot unreadable (cut off?) for ' + p : 'no snapshot for ' + p)
         return { status: cached.status, body: cached.body }
       }
       stats.requests++
@@ -56,7 +57,7 @@ export function makeClient({ token = null, snapshotDir, mode = 'online', fetchFn
       const empty = res.status === 404 || res.status === 409 || res.status === 204
       const body = empty ? null : await res.json().catch(() => null)
       if (res.status >= 400 && res.status !== 404 && res.status !== 409) throw new Error(`GitHub answered ${res.status} for ${p}`)
-      fs.writeFileSync(file, JSON.stringify({ path: p, fetchedAt: new Date().toISOString(), status: res.status, etag: res.headers.get('etag') || null, body }))
+      writeAtomic(file, JSON.stringify({ path: p, fetchedAt: new Date().toISOString(), status: res.status, etag: res.headers.get('etag') || null, body }))
       await sleep(delayMs)
       return { status: res.status, body }
     },

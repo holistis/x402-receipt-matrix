@@ -19,7 +19,7 @@ data/readings.json ────────────────────�
 ```
 
 `src/pipeline.mjs` is that whole chain as one function. `bin/run.mjs` only reads the data files, calls it and writes the outputs.
-All network access goes through one object (`makeClient` in `src/github.mjs`), which tests replace with a fake.
+All network access goes through one object (`makeClient` in `src/github.mjs`), which tests replace with a fake. Files are written atomically (temporary file, then rename) so a crash never leaves half a file.
 
 ## Modules
 
@@ -33,18 +33,20 @@ All network access goes through one object (`makeClient` in `src/github.mjs`), w
 | src/build.mjs | combine everything into the matrix object | yes |
 | src/render.mjs | Markdown and HTML, with escaping | yes |
 | src/pipeline.mjs | the chain as one function | yes (same) |
-| src/github.mjs | the only module that does network and file I/O | no, on purpose |
+| src/github.mjs | the GitHub client: network, snapshots, conditional requests | no, on purpose |
+| src/fsutil.mjs | atomic file writes and tolerant JSON reads | no, on purpose |
 | bin/run.mjs | thin shell: read data, call the pipeline, write outputs | no |
+| bin/refresh-issues.mjs | refresh data/issues.json from GitHub | no |
 | tools/ | benchmark, schema validator, guardrails, make-golden-trees | no |
 
 "Pure" is enforced: `tools/guardrails.mjs` fails the build when a pure module imports fs, path, crypto, os or child_process, or uses fetch, process, the clock or randomness.
 
 ## What must stay true (invariants)
 
-1. Determinism. The same input gives byte-for-byte the same output. The date comes in as a parameter; nothing reads the clock inside the chain. `node bin/run.mjs --offline` must reproduce `out/` exactly.
+1. Determinism. The same input gives byte-for-byte the same output. The date comes in as a parameter; nothing reads the clock inside the chain. `node bin/run.mjs --offline` rebuilds `out/` from the snapshots with the moment of the last online run (snapshots/last-run.json) or the one given with --now, and gives the same bytes.
 2. Third-party code is never executed. Detectors look at paths only. A new feature that needs to run someone's code belongs in a throwaway sandbox, not here.
 3. A repository is attributed to an author only on evidence (same account, or an organisation where the author is a public member). Otherwise the row is unknown with a reason.
-4. A correction must point at a path that exists in the real file tree, and must land on a row that has a readable repository. Otherwise the run stops.
+4. A correction must point at a path that exists in the real file tree, and must land on a row that has a readable repository that is not a fork. Otherwise the run stops.
 5. Everything that came from outside is escaped when rendered, and only https links become links.
 6. No dependencies. package.json has none, and no install-time scripts.
 7. A found must be right. Precision is the promise; recall is not (see METHOD.md and the benchmark).
@@ -63,7 +65,7 @@ All network access goes through one object (`makeClient` in `src/github.mjs`), w
 ## How to extend
 
 Add a column: write a detector in `src/detect.mjs` and add its name to `COLUMNS`; add it to the render columns if it should be on the page; add a section with the same name to METHOD.md;
-label the golden set for it (`test/golden/labels.json`) and run `node tools/benchmark.mjs --write`; add detector tests with planted faults; add it to the schema. The docs test tells you what you forgot.
+label the golden set for it (`test/golden/labels.json`), add it to DETECTORS in tools/benchmark.mjs, and run `node tools/benchmark.mjs --write`; add detector tests with planted faults; add it to the schema cells. The docs and schema tests fail until the section, the labels, the detector entry and the schema all agree.
 
 Add a proposal source: add rows to `data/extra-formats.json` (with a repo and a source link), or change the selection in `src/collect.mjs` and METHOD.md together.
 
@@ -79,8 +81,8 @@ Change a rule: change the detector, METHOD.md and the golden labels together; th
 
 ## Operations
 
-A run takes about half a minute and about 90 requests the first time, and a handful of real ones afterwards. The GitHub rate limit stops the run with the time to resume; nothing is half written.
-At ten times the size the first things to change are the tree call (GitHub truncates very large trees; rows say so) and the number of API requests per row.
+A run takes about half a minute. The matrix itself needs about 90 requests and the issue list about 45, so about 140 on a fresh machine; with snapshots on a developer machine nearly all of them are free conditional requests. The GitHub rate limit stops the run with the time to resume; every file is written atomically, so a stopped run leaves the old outputs untouched.
+Ceilings: the issue list reads at most 100 pages of 100 (10,000 issues) and stops when there are more. At ten times the size the first things to change are the tree call (GitHub truncates very large trees; rows say so) and the number of API requests per row.
 
 ## Where the tests are
 
@@ -91,6 +93,8 @@ At ten times the size the first things to change are the tree call (GitHub trunc
 | test/golden.test.mjs | the benchmark against the hand labels, and that the benchmark itself can fail |
 | test/collect.test.mjs, test/pipeline.test.mjs | selection, attribution, the whole chain against a fake GitHub |
 | test/build.test.mjs | determinism, escaping, ordering, corrections |
+| test/fsutil.test.mjs | atomic writes, cut-off files, the clock rule for offline runs |
+| test/render.test.mjs | links, the truncation hint, corrections on forks, page and table agree |
 | test/github.test.mjs | snapshots, ETag, rate limit, path safety, the token never stored |
 | test/guardrails.test.mjs | the guardrails catch what they claim to catch |
 | test/schema.test.mjs | the contract for outputs and inputs |

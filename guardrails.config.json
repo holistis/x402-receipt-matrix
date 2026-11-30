@@ -1,6 +1,7 @@
 {
   "layers": {
-    "pure": ["src/extract.mjs", "src/detect.mjs", "src/build.mjs", "src/collect.mjs", "src/ownership.mjs", "src/measure.mjs", "src/pipeline.mjs"],
+    "pure": ["src/extract.mjs", "src/detect.mjs", "src/build.mjs", "src/render.mjs", "src/collect.mjs", "src/ownership.mjs", "src/measure.mjs", "src/pipeline.mjs"],
+    "io": ["src/github.mjs", "src/fsutil.mjs"],
     "forbiddenImports": ["node:fs", "node:child_process", "node:crypto", "node:os", "node:net", "node:http", "node:https", "node:path", "node:process"],
     "forbiddenCalls": ["fetch(", "process.", "Date.now(", "new Date(", "Math.random(", "require("]
   },

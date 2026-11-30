@@ -5,7 +5,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { COLUMNS } from '../src/detect.mjs'
 import { SELECTION } from '../src/collect.mjs'
-import { runBenchmark, renderBenchmark, BLOCK_START, BLOCK_END } from '../tools/benchmark.mjs'
+import { runBenchmark, renderBenchmark, BLOCK_START, BLOCK_END, DETECTORS } from '../tools/benchmark.mjs'
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8')
@@ -60,4 +60,18 @@ test('the documents contain no em or en dash and no double asterisks (plain text
 test('the schema files named in the documents exist and the licence and ignore files are there', () => {
   for (const f of ['schema/matrix.schema.json', 'schema/inputs.schema.json', 'LICENSE', '.gitignore']) assert.ok(fs.existsSync(path.join(root, f)), f)
   assert.equal(read('.gitignore').includes('snapshots'), true)
+})
+
+test('the benchmark tool, the labels and the code agree on which columns exist', () => {
+  const measured = COLUMNS.filter((c) => !['ci', 'license'].includes(c)).sort()
+  assert.deepEqual(Object.keys(DETECTORS).sort(), measured)
+  const labels = JSON.parse(read('test/golden/labels.json'))
+  for (const e of labels.repos) for (const c of measured) assert.ok(c in e, `${e.repo} has no label for ${c}`)
+  assert.ok(labels.labelledBy && labels.labelledOn)
+})
+
+test('the RFC folder that CONTRIBUTING.md points to exists with its template, and CHANGELOG names the current version', () => {
+  for (const f of ['docs/rfcs/README.md', 'docs/rfcs/000-template.md']) assert.ok(fs.existsSync(path.join(root, f)), f)
+  const version = read('src/build.mjs').match(/const VERSION = '([^']+)'/)[1]
+  assert.ok(read('CHANGELOG.md').includes(`## ${version}`), `CHANGELOG has no section for ${version}`)
 })

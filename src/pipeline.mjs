@@ -5,6 +5,15 @@ import { determineOwnership, isAttributed } from './ownership.mjs'
 import { measureProposalRepo } from './measure.mjs'
 import { buildMatrix } from './build.mjs'
 
+// Which moment does a run stand for? Online: the clock. Offline: the moment given, or else the moment of the last online run, so that an
+// offline rebuild gives the same bytes. Offline without either is an error. The clock is a parameter: this module never reads it.
+export function resolveNow({ offline, nowArg, lastRunNow, clockNow }) {
+  if (nowArg) return nowArg
+  if (!offline) return clockNow
+  if (lastRunNow) return lastRunNow
+  throw new Error('offline needs --now=... or a previous online run (snapshots/last-run.json)')
+}
+
 export async function runPipeline({ client, issues, extra, corrections, readings, now }) {
   const nowMs = Date.parse(now)
   const forId = (id) => corrections.filter((c) => c.id === id)

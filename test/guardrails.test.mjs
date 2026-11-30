@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { stripNoise, functionLengths, checkBudget, checkLayers, checkUnusedExports, checkTodos, checkNoDependencies, runGuardrails } from '../tools/guardrails.mjs'
+import { stripNoise, functionLengths, checkBudget, checkClassified, checkLayers, checkUnusedExports, checkTodos, checkNoDependencies, runGuardrails } from '../tools/guardrails.mjs'
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -38,13 +38,15 @@ test('planted fault: a too long function, file and line are each reported (budge
   assert.deepEqual(checkBudget({ 'a.mjs': 'function f() {\n  return 1\n}\n' }, { maxFileLines: 50, maxFunctionLines: 60, maxLineLength: 100 }), [])
 })
 
-const layers = { pure: ['src/pure.mjs'], forbiddenImports: ['node:fs', 'node:child_process'], forbiddenCalls: ['fetch(', 'process.', 'Date.now(', 'Math.random('] }
+const layers = { pure: ['src/pure.mjs'], forbiddenImports: ['node:fs', 'node:child_process'], forbiddenCalls: ['fetch(', 'process.', 'Date.now(', 'new Date(', 'Math.random(', 'require('] }
 
 test('planted fault: a pure module that reads files, fetches, uses the clock or randomness is reported', () => {
   assert.equal(checkLayers({ 'src/pure.mjs': "import fs from 'node:fs'\n" }, layers).length, 1)
   assert.equal(checkLayers({ 'src/pure.mjs': 'const x = await fetch(u)\n' }, layers).length, 1)
   assert.equal(checkLayers({ 'src/pure.mjs': 'const t = Date.now()\n' }, layers).length, 1)
   assert.equal(checkLayers({ 'src/pure.mjs': 'const t = Math.random()\n' }, layers).length, 1)
+  assert.equal(checkLayers({ 'src/pure.mjs': 'const d = new Date()\n' }, layers).length, 1)
+  assert.equal(checkLayers({ 'src/pure.mjs': "const x = require('node:fs')\n" }, layers).length, 1)
   assert.equal(checkLayers({ 'src/pure.mjs': "import('node:child_process')\n" }, layers).length, 1)
 })
 
@@ -73,4 +75,10 @@ test('planted fault: any dependency or install-time script in package.json is re
   assert.equal(checkNoDependencies({ devDependencies: { eslint: '9' } }).length, 1)
   assert.equal(checkNoDependencies({ scripts: { postinstall: 'node x' } }).length, 1)
   assert.deepEqual(checkNoDependencies({ scripts: { test: 'node --test' }, dependencies: {} }), [])
+})
+
+test('planted fault: a source file listed nowhere, or listed twice, is reported (it could escape the purity rule)', () => {
+  const lists = { pure: ['src/a.mjs'], io: ['src/b.mjs', 'src/a.mjs'] }
+  const v = checkClassified({ 'src/a.mjs': '', 'src/b.mjs': '', 'src/new.mjs': '', 'bin/run.mjs': '' }, lists)
+  assert.deepEqual(v.sort(), ['src/a.mjs: listed as both pure and io', 'src/new.mjs: not listed as pure or as io in guardrails.config.json'])
 })

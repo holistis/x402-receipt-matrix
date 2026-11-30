@@ -1,5 +1,5 @@
-# Once a week: run the guardrails and report anything that drifted (unused exports, long files, stale TODOs).
-# It only reports. A person (or a tool) decides what to clean up, and the tests prove nothing broke.
+# Once a week: run the guardrails and the tests. A broken rule fails the run, and the failure is the report (GitHub notifies the owner).
+# Nothing is changed by this job. A person (or a tool) decides what to clean up, and the tests prove nothing broke.
 name: weekly-cleanup
 
 on:

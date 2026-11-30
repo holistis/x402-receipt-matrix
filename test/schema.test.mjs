@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { validate } from '../tools/validate.mjs'
+import { COLUMNS } from '../src/detect.mjs'
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const read = (f) => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'))
@@ -57,4 +58,14 @@ test('the validator: $ref, enum, const, minItems and nested paths in error messa
   assert.deepEqual(validate({ a: 4, list: ['x'] }, schema).sort(), ['$.a: expected 5', '$.list: fewer than 2 items'])
   assert.deepEqual(validate({ a: 5, list: ['x', 'y'] }, schema), ['$.list[1]: "y" is not one of "x"'])
   assert.deepEqual(validate({ a: { $ref: '#/$defs/missing' } }, { properties: { a: { $ref: '#/$defs/missing' } } }), ['$.a: unknown $ref #/$defs/missing'])
+})
+
+test('the golden labels fit their schema, and every labelled repository has a stored file list', () => {
+  const labels = read('test/golden/labels.json')
+  assert.deepEqual(validate(labels, read('schema/golden.schema.json')), [])
+  for (const e of labels.repos) assert.ok(fs.existsSync(path.join(root, 'test/golden/trees', e.repo.replace('/', '__') + '.json')), e.repo)
+})
+
+test('the schema lists exactly the columns the code measures', () => {
+  assert.deepEqual(read('schema/matrix.schema.json').$defs.row.properties.cells.required, COLUMNS)
 })

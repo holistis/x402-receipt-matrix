@@ -92,6 +92,17 @@ export function checkBudget(files, { maxFileLines, maxFunctionLines, maxLineLeng
 const dropComments = (src) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
 const moduleNames = (src) => [...dropComments(src).matchAll(/(?:import|export)\s[^;]*?from\s*['"]([^'"]+)['"]|import\(\s*['"]([^'"]+)['"]\s*\)|import\s*['"]([^'"]+)['"]/g)].map((m) => m[1] || m[2] || m[3])
 
+// Every file in src is either declared pure or declared I/O, so a new file cannot slip past the purity rule by being listed nowhere.
+export function checkClassified(files, { pure, io, srcDir = 'src/' }) {
+  const v = []
+  for (const file of Object.keys(files).filter((f) => f.startsWith(srcDir))) {
+    const n = (pure.includes(file) ? 1 : 0) + (io.includes(file) ? 1 : 0)
+    if (n === 0) v.push(`${file}: not listed as pure or as io in guardrails.config.json`)
+    if (n === 2) v.push(`${file}: listed as both pure and io`)
+  }
+  return v
+}
+
 export function checkLayers(files, { pure, forbiddenImports, forbiddenCalls, srcDir = 'src/' }) {
   const v = []
   for (const [file, src] of Object.entries(files)) {
@@ -160,7 +171,11 @@ export function runGuardrails(root) {
   const all = readTree(root, ['src', 'bin', 'tools', 'test'])
   const tests = Object.fromEntries(Object.entries(all).filter(([f]) => f.startsWith('test/')))
   const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
-  return [...checkLayers(all, config.layers), ...checkBudget(code, config.budget), ...checkBudget(tests, config.testBudget), ...checkUnusedExports(all), ...checkTodos(all), ...checkNoDependencies(pkg)]
+  return [
+    ...checkClassified(all, config.layers), ...checkLayers(all, config.layers),
+    ...checkBudget(code, config.budget), ...checkBudget(tests, config.testBudget),
+    ...checkUnusedExports(all), ...checkTodos(all), ...checkNoDependencies(pkg),
+  ]
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {

@@ -30,7 +30,7 @@ Five formats from elsewhere are added by hand (data/extra-formats.json), because
 
 The first GitHub repository link in the text of the proposal, or in the author's own comments, preferring a repository owned by the author.
 A linked repository counts only if its owner is the same account as the author, or an organisation in which the author is a public member.
-Otherwise it is shown as "linked" and not measured, because a link to someone else's repository (a standards repository, say) says nothing about the proposal itself.
+Otherwise (another person's repository, or an organisation where the author is not a public member, which includes members who keep their membership private) it is shown as "linked" and not measured, because a link to someone else's repository (a standards repository, say) says nothing about the proposal itself.
 A repository that is a fork is not measured either: most of its files are someone else's.
 
 ## Columns
@@ -98,9 +98,9 @@ Both are limits of a name rule. They are the reason for the three values and the
 - Names decide, not content. A file called vectors.json that holds no vectors is found.
 - The tree listing of a very large repository can be truncated by GitHub; such a row says so in its hover text.
 - Only public GitHub repositories are looked at. A proposal whose code lives elsewhere is unknown.
-- The golden set is small (15 repositories) and was chosen from the matrix itself.
+- The golden set is small (15 repositories), was chosen from the matrix itself and was labelled by one person (holistis) reading file lists. The holdout has only two repositories without a spec, so how often a spec is claimed wrongly is tested weakly.
 - A reading list is only what we know.
 
 ## Reproduce
 
-`node bin/run.mjs` fetches and builds (about 90 requests, most of them free conditional requests after the first run). `node bin/run.mjs --offline` rebuilds from the stored snapshots and gives the same bytes.
+`node bin/run.mjs` fetches and builds (about 90 requests for the matrix and about 45 for the issue list with `node bin/refresh-issues.mjs`; most of them are free conditional requests on a machine that keeps snapshots). `node bin/run.mjs --offline` rebuilds from the stored snapshots and gives the same bytes.
