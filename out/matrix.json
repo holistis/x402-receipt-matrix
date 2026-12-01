@@ -7,9 +7,24 @@
     "minComments": 8,
     "max": 60,
     "excluded": "bot accounts (a login ending in [bot], -bot or _bot), and rows removed on request (data/exclusions.json)",
+    "titleMatches": 79,
     "matched": 30,
-    "shown": 30,
-    "removedOnRequest": 0
+    "shown": 27,
+    "removedOnRequest": 0,
+    "notFormats": [
+      {
+        "id": "issue-2428",
+        "reason": "a coalition liaison request (a letter of engagement), not a format proposal"
+      },
+      {
+        "id": "issue-2549",
+        "reason": "a question about how the community verifies receipts, not a format proposal"
+      },
+      {
+        "id": "issue-3821",
+        "reason": "an issue opened by the maker about the offer-receipt format of others, not a format of its own"
+      }
+    ]
   },
   "columns": [
     "spec",
@@ -20,12 +35,13 @@
     "license"
   ],
   "summary": {
-    "rows": 35,
+    "rows": 32,
     "readable": 18,
-    "unknown": 17,
+    "unknown": 14,
     "withIndependentReading": 5,
     "withIndependentReadingNotByUs": 2
   },
+  "warnings": [],
   "rows": [
     {
       "id": "issue-834",
@@ -34,9 +50,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/834",
       "sourceName": "x402 issue 834",
-      "comments": 12,
       "state": "closed",
       "date": "2025-12-20",
+      "readBeforeByMaker": false,
       "repo": null,
       "repoLinked": "base/commerce-payments",
       "linkedGist": false,
@@ -84,9 +100,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/1195",
       "sourceName": "x402 issue 1195",
-      "comments": 120,
       "state": "open",
       "date": "2026-02-15",
+      "readBeforeByMaker": false,
       "repo": "nutstrut/default-settlement-verifier",
       "repoLinked": "nutstrut/default-settlement-verifier",
       "linkedGist": false,
@@ -151,9 +167,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/1802",
       "sourceName": "x402 issue 1802",
-      "comments": 20,
       "state": "open",
       "date": "2026-03-25",
+      "readBeforeByMaker": false,
       "repo": "javierpmateos/x402-avalanche-verifiable",
       "repoLinked": "javierpmateos/x402-avalanche-verifiable",
       "linkedGist": false,
@@ -215,9 +231,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/1921",
       "sourceName": "x402 issue 1921",
-      "comments": 54,
       "state": "open",
       "date": "2026-04-03",
+      "readBeforeByMaker": false,
       "repo": null,
       "repoLinked": null,
       "linkedGist": false,
@@ -265,9 +281,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/2222",
       "sourceName": "x402 issue 2222",
-      "comments": 26,
       "state": "open",
       "date": "2026-05-07",
+      "readBeforeByMaker": false,
       "repo": "bosonprotocol/x402-escrow-schema",
       "repoLinked": "bosonprotocol/x402-escrow-schema",
       "linkedGist": false,
@@ -284,7 +300,8 @@
             "01-escrow-scheme.md"
           ],
           "truncated": false,
-          "correction": "the numbered markdown documents are the specification"
+          "correction": "the numbered markdown documents are the specification",
+          "correctedOn": "2026-11-30"
         },
         "vectors": {
           "value": "no match",
@@ -323,9 +340,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/2332",
       "sourceName": "x402 issue 2332",
-      "comments": 245,
       "state": "open",
       "date": "2026-05-15",
+      "readBeforeByMaker": false,
       "repo": "giskard09/argentum-core",
       "repoLinked": "giskard09/argentum-core",
       "linkedGist": false,
@@ -398,109 +415,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/2357",
       "sourceName": "x402 issue 2357",
-      "comments": 28,
       "state": "open",
       "date": "2026-05-18",
-      "repo": null,
-      "repoLinked": null,
-      "linkedGist": false,
-      "repoOwnership": null,
-      "repoSource": null,
-      "measurement": null,
-      "cells": {
-        "spec": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        },
-        "vectors": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        },
-        "verifier": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        },
-        "tests": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        },
-        "ci": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        },
-        "license": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        }
-      },
-      "readings": []
-    },
-    {
-      "id": "issue-2428",
-      "name": "Coalition liaison request: Vauban Research (receipt-format extension track)",
-      "author": "seritalien",
-      "ours": false,
-      "sourceUrl": "https://github.com/x402-foundation/x402/issues/2428",
-      "sourceName": "x402 issue 2428",
-      "comments": 16,
-      "state": "open",
-      "date": "2026-05-22",
-      "repo": null,
-      "repoLinked": null,
-      "linkedGist": true,
-      "repoOwnership": null,
-      "repoSource": null,
-      "measurement": null,
-      "cells": {
-        "spec": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the linked item is a gist, not a repository; gists are not measured"
-        },
-        "vectors": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the linked item is a gist, not a repository; gists are not measured"
-        },
-        "verifier": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the linked item is a gist, not a repository; gists are not measured"
-        },
-        "tests": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the linked item is a gist, not a repository; gists are not measured"
-        },
-        "ci": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the linked item is a gist, not a repository; gists are not measured"
-        },
-        "license": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the linked item is a gist, not a repository; gists are not measured"
-        }
-      },
-      "readings": []
-    },
-    {
-      "id": "issue-2549",
-      "name": "Receipt verification without a facilitator — what's the community's approach?",
-      "author": "bitcryptic-gw",
-      "ours": false,
-      "sourceUrl": "https://github.com/x402-foundation/x402/issues/2549",
-      "sourceName": "x402 issue 2549",
-      "comments": 8,
-      "state": "closed",
-      "date": "2026-06-03",
+      "readBeforeByMaker": false,
       "repo": null,
       "repoLinked": null,
       "linkedGist": false,
@@ -548,9 +465,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/2648",
       "sourceName": "x402 issue 2648",
-      "comments": 21,
       "state": "open",
       "date": "2026-06-17",
+      "readBeforeByMaker": false,
       "repo": "vaaraio/vaara",
       "repoLinked": "vaaraio/vaara",
       "linkedGist": false,
@@ -623,9 +540,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/2696",
       "sourceName": "x402 issue 2696",
-      "comments": 8,
       "state": "open",
       "date": "2026-06-24",
+      "readBeforeByMaker": false,
       "repo": null,
       "repoLinked": null,
       "linkedGist": false,
@@ -673,9 +590,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/2734",
       "sourceName": "x402 issue 2734",
-      "comments": 17,
       "state": "open",
       "date": "2026-06-29",
+      "readBeforeByMaker": false,
       "repo": null,
       "repoLinked": "nighshift-labs/consent-receipt",
       "linkedGist": false,
@@ -723,9 +640,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/2740",
       "sourceName": "x402 issue 2740",
-      "comments": 10,
       "state": "open",
       "date": "2026-06-29",
+      "readBeforeByMaker": false,
       "repo": "MarkovianProtocol/markovian-protocol",
       "repoLinked": "MarkovianProtocol/markovian-protocol",
       "linkedGist": false,
@@ -773,9 +690,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/2833",
       "sourceName": "x402 issue 2833",
-      "comments": 138,
       "state": "open",
       "date": "2026-07-11",
+      "readBeforeByMaker": false,
       "repo": "StelarDigital/x402-receipts",
       "repoLinked": "StelarDigital/x402-receipts",
       "linkedGist": false,
@@ -840,9 +757,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/2887",
       "sourceName": "x402 issue 2887",
-      "comments": 288,
       "state": "open",
       "date": "2026-07-17",
+      "readBeforeByMaker": false,
       "repo": null,
       "repoLinked": "stillmarcus24/notary-x402-reference-kit",
       "linkedGist": false,
@@ -890,9 +807,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/2906",
       "sourceName": "x402 issue 2906",
-      "comments": 32,
       "state": "open",
       "date": "2026-07-19",
+      "readBeforeByMaker": false,
       "repo": "jsuich/x402-action-receipt",
       "repoLinked": "jsuich/x402-action-receipt",
       "linkedGist": false,
@@ -909,7 +826,8 @@
             "action-receipt.md"
           ],
           "truncated": false,
-          "correction": "the specification document is called action-receipt.md"
+          "correction": "the specification document is called action-receipt.md",
+          "correctedOn": "2026-11-30"
         },
         "vectors": {
           "value": "found",
@@ -933,7 +851,8 @@
             "conformance/run_vectors.py"
           ],
           "truncated": false,
-          "correction": "a conformance runner that executes the vectors"
+          "correction": "a conformance runner that executes the vectors",
+          "correctedOn": "2026-11-30"
         },
         "ci": {
           "value": "found",
@@ -959,9 +878,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/2922",
       "sourceName": "x402 issue 2922",
-      "comments": 70,
       "state": "open",
       "date": "2026-07-22",
+      "readBeforeByMaker": false,
       "repo": "crisnovillo1991/agent-receipt-spec",
       "repoLinked": "crisnovillo1991/agent-receipt-spec",
       "linkedGist": false,
@@ -1026,9 +945,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/3065",
       "sourceName": "x402 issue 3065",
-      "comments": 21,
       "state": "open",
       "date": "2026-08-06",
+      "readBeforeByMaker": false,
       "repo": "pact-spec/spec",
       "repoLinked": "pact-spec/spec",
       "linkedGist": false,
@@ -1045,7 +964,8 @@
             "draft/draft-laxsharma-pact-01.txt"
           ],
           "truncated": false,
-          "correction": "an IETF-style draft, not a markdown file"
+          "correction": "an IETF-style draft, not a markdown file",
+          "correctedOn": "2026-11-30"
         },
         "vectors": {
           "value": "found",
@@ -1060,7 +980,8 @@
             "tools/validate.py"
           ],
           "truncated": false,
-          "correction": "validator of task specifications"
+          "correction": "validator of task specifications",
+          "correctedOn": "2026-11-30"
         },
         "tests": {
           "value": "found",
@@ -1094,9 +1015,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/3230",
       "sourceName": "x402 issue 3230",
-      "comments": 10,
       "state": "open",
       "date": "2026-08-22",
+      "readBeforeByMaker": false,
       "repo": "bolyra/bolyra",
       "repoLinked": "bolyra/bolyra",
       "linkedGist": false,
@@ -1169,9 +1090,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/3234",
       "sourceName": "x402 issue 3234",
-      "comments": 53,
       "state": "open",
       "date": "2026-08-23",
+      "readBeforeByMaker": false,
       "repo": "SolomonisBlack/golden-vector-provenance",
       "repoLinked": "SolomonisBlack/golden-vector-provenance",
       "linkedGist": false,
@@ -1201,7 +1122,8 @@
         "verifier": {
           "value": "found",
           "evidence": [
-            "examples/plain-http/verify.mjs"
+            "examples/plain-http/verify.mjs",
+            "tools/spec-only-verify.mjs"
           ],
           "truncated": false
         },
@@ -1236,9 +1158,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/3379",
       "sourceName": "x402 issue 3379",
-      "comments": 68,
       "state": "open",
       "date": "2026-09-05",
+      "readBeforeByMaker": false,
       "repo": "goun7/tamga-protocol",
       "repoLinked": "goun7/tamga-protocol",
       "linkedGist": false,
@@ -1310,9 +1232,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/3389",
       "sourceName": "x402 issue 3389",
-      "comments": 25,
       "state": "open",
       "date": "2026-09-06",
+      "readBeforeByMaker": false,
       "repo": "vauban-org/x402-starknet",
       "repoLinked": "vauban-org/x402-starknet",
       "linkedGist": false,
@@ -1360,9 +1282,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/3500",
       "sourceName": "x402 issue 3500",
-      "comments": 33,
       "state": "open",
       "date": "2026-09-16",
+      "readBeforeByMaker": false,
       "repo": "ak68a/agent-payments-research",
       "repoLinked": "ak68a/agent-payments-research",
       "linkedGist": false,
@@ -1421,9 +1343,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/3758",
       "sourceName": "x402 issue 3758",
-      "comments": 29,
       "state": "open",
       "date": "2026-10-09",
+      "readBeforeByMaker": false,
       "repo": "johnInarti/x402",
       "repoLinked": "johnInarti/x402",
       "linkedGist": false,
@@ -1468,65 +1390,15 @@
       "readings": []
     },
     {
-      "id": "issue-3821",
-      "name": "offer-and-receipt: a receipt has no stable identifier for external reference",
-      "author": "holistis",
-      "ours": true,
-      "sourceUrl": "https://github.com/x402-foundation/x402/issues/3821",
-      "sourceName": "x402 issue 3821",
-      "comments": 17,
-      "state": "open",
-      "date": "2026-10-15",
-      "repo": null,
-      "repoLinked": null,
-      "linkedGist": false,
-      "repoOwnership": null,
-      "repoSource": null,
-      "measurement": null,
-      "cells": {
-        "spec": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        },
-        "vectors": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        },
-        "verifier": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        },
-        "tests": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        },
-        "ci": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        },
-        "license": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "no repository found in the proposal or in the author's own comments"
-        }
-      },
-      "readings": []
-    },
-    {
       "id": "issue-4116",
       "name": "[RFC] Signed Delivery Receipts for the /verify - /settle Gap",
       "author": "aspekt19",
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/4116",
       "sourceName": "x402 issue 4116",
-      "comments": 10,
       "state": "open",
       "date": "2026-11-03",
+      "readBeforeByMaker": false,
       "repo": null,
       "repoLinked": null,
       "linkedGist": false,
@@ -1574,9 +1446,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/4127",
       "sourceName": "x402 issue 4127",
-      "comments": 60,
       "state": "open",
       "date": "2026-11-04",
+      "readBeforeByMaker": false,
       "repo": null,
       "repoLinked": null,
       "linkedGist": false,
@@ -1624,9 +1496,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/4324",
       "sourceName": "x402 issue 4324",
-      "comments": 22,
       "state": "open",
       "date": "2026-11-19",
+      "readBeforeByMaker": false,
       "repo": null,
       "repoLinked": "stos-technologies/agentcoin",
       "linkedGist": false,
@@ -1674,9 +1546,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/4390",
       "sourceName": "x402 issue 4390",
-      "comments": 19,
       "state": "open",
       "date": "2026-11-23",
+      "readBeforeByMaker": false,
       "repo": "achemperety/exactzk-zk-inference-escrow",
       "repoLinked": "achemperety/exactzk-zk-inference-escrow",
       "linkedGist": false,
@@ -1704,7 +1576,8 @@
         "verifier": {
           "value": "found",
           "evidence": [
-            "scripts/verify_entry.py"
+            "scripts/verify_entry.py",
+            "src/VerifierRegistry.sol"
           ],
           "truncated": false
         },
@@ -1741,9 +1614,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/4457",
       "sourceName": "x402 issue 4457",
-      "comments": 15,
       "state": "open",
       "date": "2026-11-26",
+      "readBeforeByMaker": false,
       "repo": null,
       "repoLinked": null,
       "linkedGist": false,
@@ -1791,9 +1664,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/jrosgren/x402-decision-record",
       "sourceName": "repository, release v1.0.1",
-      "comments": null,
       "state": null,
       "date": null,
+      "readBeforeByMaker": true,
       "repo": "jrosgren/x402-decision-record",
       "repoLinked": "jrosgren/x402-decision-record",
       "linkedGist": false,
@@ -1858,6 +1731,8 @@
           "date": "2026-11-20",
           "what": "Independent verifier written from SPEC v1.0.0 and the schemas, without running the author's own verifier. It matched all 70 vectors once files had LF line endings. It also found that a Windows checkout with CRLF broke the published key-set hash anchor; fixed in v1.0.1.",
           "link": "https://github.com/jrosgren/x402-decision-record/blob/main/CHANGELOG.md",
+          "kind": "reimplementation",
+          "byAuthor": false,
           "independent": true
         }
       ]
@@ -1869,9 +1744,9 @@
       "ours": true,
       "sourceUrl": "https://github.com/holistis/tokenizen/tree/main/packages/capacity-attest",
       "sourceName": "package in the tokenizen repository",
-      "comments": null,
       "state": null,
       "date": null,
+      "readBeforeByMaker": false,
       "repo": "holistis/tokenizen",
       "repoLinked": "holistis/tokenizen",
       "linkedGist": false,
@@ -1937,19 +1812,23 @@
           "format": "holistis-capacity-attest",
           "reader": "goun7",
           "ours": false,
-          "date": "2026-11",
-          "what": "Clean-room Python verifier from the spec; reproduced all 7 vectors with no shared code.",
+          "date": "2026-09-15",
+          "what": "Wrote a verifier in stdlib-only Python, sharing no code with the format (no ethers, no Node), and reproduced the verdicts of all 7 vectors, including two negative controls.",
           "link": "https://github.com/x402-foundation/x402/issues/2887#issuecomment-5687398497",
+          "kind": "reimplementation",
+          "byAuthor": false,
           "independent": true
         },
         {
           "format": "holistis-capacity-attest",
           "reader": "StelarDigital",
           "ours": false,
-          "date": "2026-11",
-          "what": "Ran the metered test vector against their own code: 12 of 12 green.",
+          "date": "2026-09-15",
+          "what": "Ran the format author's own example verifier against its metered test vector: 12 of 12 checks green. This runs the author's code, so it is not an independent implementation.",
           "link": "https://github.com/x402-foundation/x402/issues/2833#issuecomment-5680708467",
-          "independent": true
+          "kind": "ran-authors-code",
+          "byAuthor": false,
+          "independent": false
         }
       ]
     },
@@ -1960,9 +1839,9 @@
       "ours": true,
       "sourceUrl": "https://github.com/x402-foundation/x402/pull/4215",
       "sourceName": "x402 pull request 4215",
-      "comments": null,
       "state": null,
       "date": null,
+      "readBeforeByMaker": false,
       "repo": "holistis/agent-receipt-verify",
       "repoLinked": "holistis/agent-receipt-verify",
       "linkedGist": false,
@@ -2006,9 +1885,22 @@
           "format": "holistis-rejection-receipt",
           "reader": "NSPG13",
           "ours": false,
-          "date": "2026-11-24",
-          "what": "Recomputed the known-answer vector with a second library and rechecked the checker at the pinned commit. Found that a missing payTo or signing address wrongly passed; fixed, 35 vectors pass and the old checker fails the five new negatives.",
+          "date": "2026-11-20",
+          "what": "Recomputed the fixed known-answer vector offline with a second library (Python eth-account) and standard-library canonical JSON: the receipt id and origin salt match, signature recovery matches the published test address, and four controls fail as they should.",
           "link": "https://github.com/x402-foundation/x402/pull/4215#issuecomment-7046859777",
+          "kind": "recomputed",
+          "byAuthor": false,
+          "independent": true
+        },
+        {
+          "format": "holistis-rejection-receipt",
+          "reader": "NSPG13",
+          "ours": false,
+          "kind": "recomputed",
+          "date": "2026-11-24",
+          "what": "Rechecked the actual checker at pinned commits and found that a missing payTo or signer address wrongly passed; after the fix all 35 recorded vectors pass and the old checker still falsely passes the five new negative vectors.",
+          "link": "https://github.com/x402-foundation/x402/pull/4215#issuecomment-7144622089",
+          "byAuthor": false,
           "independent": true
         }
       ]
@@ -2020,9 +1912,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/nirium-protocol/nirium",
       "sourceName": "repository",
-      "comments": null,
       "state": null,
       "date": null,
+      "readBeforeByMaker": true,
       "repo": "nirium-protocol/nirium",
       "repoLinked": "nirium-protocol/nirium",
       "linkedGist": false,
@@ -2045,6 +1937,7 @@
           ],
           "truncated": false,
           "correction": "test vectors in the action's tests (written from outside by holistis, run in their CI), deeper than the depth limit of the name rule",
+          "correctedOn": "2026-11-30",
           "byMaker": true
         },
         "verifier": {
@@ -2090,6 +1983,8 @@
           "date": "2026-11",
           "what": "21 outside test cases for the verifier, written from the published receipts without their SDK. Found a fail-open case (an unsigned hash-only receipt came back as verified); fixed by the maintainers, and the 21 cases now run in their CI.",
           "link": "https://github.com/nirium-protocol/nirium/pull/398",
+          "kind": "reimplementation",
+          "byAuthor": false,
           "independent": true
         }
       ]
@@ -2101,9 +1996,9 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/pull/3776",
       "sourceName": "x402 pull request 3776",
-      "comments": null,
       "state": null,
       "date": null,
+      "readBeforeByMaker": true,
       "repo": "ruiruii/sycee",
       "repoLinked": "ruiruii/sycee",
       "linkedGist": false,
@@ -2175,6 +2070,8 @@
           "date": "2026-11",
           "what": "Read the section 15 refusal vectors from the text alone and reported the places where the text can be read two ways. Four disagreements with the vectors were fixed in the author's text; the remaining places are listed in the linked report.",
           "link": "https://github.com/holistis/agent-receipt-verify/tree/main/research/sycee-section-15-third-reader",
+          "kind": "reimplementation",
+          "byAuthor": false,
           "independent": true
         }
       ]

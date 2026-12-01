@@ -39,11 +39,11 @@ test('planted fault: a wrong value in a cell, a missing field and an extra field
 
 test('planted fault: wrong types, a non-https link and a bad date are reported', () => {
   const bad = structuredClone(read('out/matrix.json'))
-  bad.rows[0].comments = 'many'
+  bad.rows[0].state = 5
   bad.rows[0].sourceUrl = 'http://example.test'
   bad.measuredOn = '30-11-2026'
   const errors = validate(bad, matrixSchema)
-  assert.ok(errors.some((e) => /comments: expected integer or null/.test(e)))
+  assert.ok(errors.some((e) => /state: expected string or null/.test(e)))
   assert.ok(errors.some((e) => /sourceUrl: does not match/.test(e)))
   assert.ok(errors.some((e) => /measuredOn: does not match/.test(e)))
 })

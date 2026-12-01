@@ -89,3 +89,36 @@ test('measureProposalRepo: not found, unreadable tree, notMeasured reason, and a
   assert.equal(r.spec.found, true)
   assert.equal(r.vectors.found, false)
 })
+
+test('a reader who only ran the author\'s own example is shown but does not count as independent; the author never counts', () => {
+  const readings = [
+    { format: 'issue-1', reader: 'bob', ours: false, kind: 'ran-authors-code', date: '2026-09', what: 'ran the example of the author', link: 'https://x.test/a' },
+    { format: 'issue-1', reader: 'Alice', ours: false, kind: 'reimplementation', date: '2026-09', what: 'the author checking own work', link: 'https://x.test/b' },
+  ]
+  const m = build({ readings })
+  const [ran, self] = m.rows[0].readings
+  assert.deepEqual([ran.byAuthor, ran.independent, self.byAuthor, self.independent], [false, false, true, false])
+  assert.equal(m.summary.withIndependentReading, 0)
+  assert.ok(toMarkdown(m).includes('ran the format\'s own example'))
+  const real = build({ readings: [{ ...readings[0], kind: 'reimplementation' }] })
+  assert.equal(real.summary.withIndependentReading, 1)
+})
+
+test('a truncated file list keeps a hand correction, a readable row is one where at least one question was answered, and the owner of the repository counts as the author', () => {
+  const truncatedWithRetraction = applyCorrections(measured(['README.md'], { truncated: true }), ['README.md'], [{ id: 'x', column: 'spec', result: 'no match', reason: 'a long enough reason', date: '2026-12-01' }])
+  const row = build({ measurements: { 'issue-1': truncatedWithRetraction } }).rows[0]
+  assert.equal(row.cells.spec.value, 'no match')
+  assert.equal(row.cells.spec.correctedOn, '2026-12-01')
+  assert.equal(row.cells.vectors.value, 'unknown')
+  const m = build({ measurements: { 'issue-1': measured(['SPEC.md'], { truncated: true }) } })
+  assert.equal(m.summary.readable, 1)
+  const owner = build({ readings: [{ format: 'issue-1', reader: 'Alice', ours: false, kind: 'reimplementation', date: '2026-11', what: 'the owner of the repository', link: 'https://x.test/a' }], proposals: [proposal({ a: 'someone', repo: 'alice/b' })] })
+  assert.equal(owner.rows[0].readings[0].byAuthor, true)
+})
+
+test('rows come out in the same order whatever the language of the machine, and the output carries no comment count', () => {
+  const handChosen = (id) => ({ id, name: id, author: id, repo: id + '/' + id, sourceUrl: 'https://x.test', sourceName: 'x', ours: false, why: 'a reason that is long enough' })
+  const m = build({ proposals: [proposal({ n: 11 }), proposal({ n: 2 })], extra: [handChosen('b-extra'), handChosen('a-extra')] })
+  assert.deepEqual(m.rows.map((r) => r.id), ['issue-2', 'issue-11', 'a-extra', 'b-extra'])
+  assert.equal(JSON.stringify(m).includes('"comments"'), false, 'no comment count as a field')
+})

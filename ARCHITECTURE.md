@@ -26,7 +26,9 @@ All network access goes through one object (`makeClient` in `src/github.mjs`), w
 | Module | Responsibility | Pure? |
 |---|---|---|
 | src/extract.mjs | find repository links in text (a gist is not a repository) | yes |
-| src/text.mjs | remove invisible and bidi characters from outside text | yes |
+| src/text.mjs | remove invisible, bidi and control characters from outside text | yes |
+| src/inputs.mjs | check the hand-maintained inputs; decide which attributions and removals stand | yes (talks to the client it is given) |
+| src/proof.mjs | read a public GitHub statement and check who wrote it and what it names | yes (same) |
 | src/detect.mjs | the file-name rules (one function per column) | yes |
 | src/collect.mjs | the selection rule; find the repository of a proposal | yes (talks to the client it is given) |
 | src/ownership.mjs | may a linked repository be attributed to the author | yes (same) |
@@ -48,13 +50,14 @@ All network access goes through one object (`makeClient` in `src/github.mjs`), w
 
 1. Determinism. The same input gives byte-for-byte the same output. The date comes in as a parameter; nothing reads the clock inside the chain. `node bin/run.mjs --offline` rebuilds `out/` from the snapshots with the moment of the last online run (snapshots/last-run.json) or the one given with --now, and gives the same bytes.
 2. Third-party code is never executed. Detectors look at paths only. A new feature that needs to run someone's code belongs in a throwaway sandbox, not here.
-3. A repository is attributed to an author only on evidence (same account, an organisation where the author is a public member, or a public link in data/attributions.json). Otherwise the row is unknown with a reason.
-4. A correction that says "found" must point at a path that exists in the real file tree, and every correction, attribution and exclusion must land on a row. Otherwise the run stops. Inputs that cannot be told apart (duplicate ids, an orphan reading, a reader that is not a plain account name, an empty selection, an extra path that matches no file) stop the run too.
+3. A repository is attributed to an author only on evidence (same account, an organisation where the author is a public member, or a public statement of the author that names it, checked on every run). Otherwise the row is unknown with a reason.
+4. A correction that says "found" must point at a path that exists in the real file tree, and every correction, attribution and exclusion must land on a row. Otherwise the run stops. Inputs that cannot be told apart (duplicate ids or entries, an orphan reading, a reader that is not a plain account name, a reading whose ours flag does not match its reader, an empty selection, an extra path that matches no file) stop the run too. A lenient run (the weekly refresh) turns what a third party can break (a vanished file, a deleted comment) into a warning in the output; a strict run stops.
 5. Everything that came from outside is escaped when rendered, and only https links become links.
 6. No dependencies. package.json has none, and no install-time scripts.
 7. A found must be right. Precision is the aim; recall is not promised (see METHOD.md and the benchmark).
 8. Nothing ranks. Rows are in issue order; no star count, comment count or push date is in the output; nothing is coloured as good or bad; and a cell never says "no match" when the file list was truncated.
-9. The maker is named. The page and the documents say who made the table, that the maker has formats in it, and which readings are the maker's own.
+9. Nobody can be attributed or removed by a stranger: an attribution or a removal on request needs a public statement written by the author of that row.
+10. The maker is named. The page and the documents say who made the table, that the maker has formats in it, and which readings are the maker's own.
 
 ## Decisions and why
 

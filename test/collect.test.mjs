@@ -71,7 +71,7 @@ test('findRepo falls back to the author\'s own comment, and says so', async () =
 
 test('findRepo returns null when there is no link at all, and does not ask for comments of an issue without comments', async () => {
   const client = fakeClient({ '/repos/x402-foundation/x402/issues/12': { body: 'text only' } })
-  assert.deepEqual(await findRepo(client, issue(12, 't', 'alice', 0)), { repo: null, source: null, links: [], gist: false })
+  assert.deepEqual(await findRepo(client, issue(12, 't', 'alice', 0)), { repo: null, source: null, links: [], gist: false, incomplete: false })
   assert.equal(client.asked.some((p) => p.includes('/comments')), false)
 })
 
@@ -101,7 +101,7 @@ const pagePath = (p) => `/repos/x402-foundation/x402/issues?state=all&per_page=1
 
 test('slimIssue keeps number, title, state, author, date and comment count, and survives a missing user', () => {
   assert.deepEqual(slimIssue(apiIssue(3)), { n: 3, t: 't3', s: 'open', a: 'alice', d: '2026-11-04', c: 3 })
-  assert.equal(slimIssue(apiIssue(1, { user: null })).a, '')
+  assert.equal(slimIssue(apiIssue(1, { user: null })).a, 'ghost')
   assert.equal(slimIssue(apiIssue(1, { comments: undefined })).c, 0)
 })
 
@@ -119,7 +119,7 @@ test('planted fault: an unreadable page stops the run, and so does a list that n
 test('findRepo reports a gist link when there is no repository, from the text or from the author\'s own comment, never from someone else\'s', async () => {
   const id = 'd8d72b19e0d2c5ef24ba8392f8dcb766'
   const inText = fakeClient({ '/repos/x402-foundation/x402/issues/20': { body: `spec: https://gist.github.com/alice/${id}` } })
-  assert.deepEqual(await findRepo(inText, issue(20, 't', 'alice', 0)), { repo: null, source: null, links: [], gist: true })
+  assert.deepEqual(await findRepo(inText, issue(20, 't', 'alice', 0)), { repo: null, source: null, links: [], gist: true, incomplete: false })
   const inComment = fakeClient({
     '/repos/x402-foundation/x402/issues/21': { body: 'text only' },
     '/repos/x402-foundation/x402/issues/21/comments?per_page=100': [{ user: { login: 'alice' }, body: `https://gist.github.com/alice/${id}` }],
@@ -138,4 +138,18 @@ test('findRepo does not call it a gist when a repository was found next to it', 
   const r = await findRepo(client, issue(23, 't', 'alice', 0))
   assert.equal(r.repo, 'alice/receipts')
   assert.equal(r.gist, false)
+})
+
+test('planted fault: an unreadable or capped comment list is "incomplete", not "no repository"', async () => {
+  const base = { '/repos/x402-foundation/x402/issues/40': { body: 'text only' } }
+  const blocked = fakeClient({ ...base, '/repos/x402-foundation/x402/issues/40/comments?per_page=100': null })
+  assert.equal((await findRepo(blocked, issue(40, 't', 'alice', 5))).incomplete, true)
+  const full = Array.from({ length: 100 }, () => ({ user: { login: 'zed' }, body: 'noise' }))
+  const capped = { ...base }
+  for (let p = 1; p <= 10; p++) capped['/repos/x402-foundation/x402/issues/40/comments?per_page=100' + (p > 1 ? '&page=' + p : '')] = full
+  assert.equal((await findRepo(fakeClient(capped), issue(40, 't', 'alice', 1000))).incomplete, true)
+  const secondPageGone = fakeClient({ ...base, '/repos/x402-foundation/x402/issues/40/comments?per_page=100': full })
+  assert.equal((await findRepo(secondPageGone, issue(40, 't', 'alice', 150))).incomplete, true)
+  const fine = fakeClient({ ...base, '/repos/x402-foundation/x402/issues/40/comments?per_page=100': [{ user: { login: 'zed' }, body: 'x' }] })
+  assert.equal((await findRepo(fine, issue(40, 't', 'alice', 1))).incomplete, false)
 })

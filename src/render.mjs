@@ -1,57 +1,76 @@
 // Rendering the matrix as a Markdown table and as a static HTML page. Pure. All text that came from outside (titles, authors, links)
 // is escaped, and only https links are rendered as links. Nothing is coloured as good or bad: a "no match" is not a verdict.
-
 import { withoutInvisible } from './text.mjs'
 
 const safeUrl = (u) => (typeof u === 'string' && /^https:\/\/[A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%-]+$/.test(u) ? u : null)
 const mdUrl = (u) => u.replace(/\(/g, '%28').replace(/\)/g, '%29')
 const md = (s) => withoutInvisible(s).replace(/[\\`*_{}\[\]<>|#~]/g, (c) => '\\' + c).replace(/\s+/g, ' ').trim()
 const esc = (s) => withoutInvisible(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+const code = (s) => '`' + withoutInvisible(s).replace(/[`|\r\n]/g, ' ').trim() + '`' // a code span cannot turn into a link, whatever the text says
 const CORE_COLUMNS = ['spec', 'vectors', 'verifier', 'tests']
 
 export const LEGEND = 'found = a file-name rule matched (see METHOD.md). no match = the rule did not match; the thing may still exist under another name. '
-  + 'unknown = no repository could be attributed to the author, the linked item is a gist (gists are not measured), the repository could not be reached without login, or its file list could not be read or was truncated. '
-  + 'ours = a format of the maker of this table.'
+  + 'unknown = no repository could be attributed to the author, the linked item is a gist (gists are not measured), the repository could not be reached without login, '
+  + 'the comments could not be read in full, or its file list could not be read or was truncated. '
+  + '(corrected by hand) = a person made this cell by hand on the date shown, with a reason (data/corrections.json), instead of the rule. file by maker = the evidence file was written by the maker of this table. '
+  + 'ours = a format of the maker of this table. none known to us = we have not looked for readings of this row, or found none.'
 // The numbers in the caveat are checked against the benchmark by a test (test/docs.test.mjs).
 export const CAVEAT = 'Read a "no match" with care: on the repositories we did not tune the rules on (labelled by the maker), the rule found 3 of the 6 spec files that exist. See METHOD.md.'
 
 export function disclosure(matrix) {
   const ours = matrix.rows.filter((r) => r.ours).length
-  const byHand = matrix.rows.filter((r) => !/^issue-\d+$/.test(r.id)).length
+  const byHand = matrix.rows.filter((r) => !/^issue-\d+$/.test(r.id))
+  const before = byHand.filter((r) => r.readBeforeByMaker).length
   return `Made by holistis, who has ${ours} formats in this table (marked ours) and reads specifications independently, which may become paid work. `
-    + `${byHand} rows were chosen by hand, each with a stated reason (data/extra-formats.json); the others come from a fixed rule on the x402 issues. We are one reader, not a neutral party.`
+    + `${byHand.length} rows were chosen by hand, each with a stated reason (data/extra-formats.json), and ${before} of them are formats the maker had read before choosing them; `
+    + 'the others come from a fixed rule on the x402 issues. We are one reader, not a neutral party.'
 }
 
 export function headline(matrix) {
   const s = matrix.summary, sel = matrix.selection
-  return `Rows: ${s.rows}. ${sel.matched} issues matched the selection rule, ${sel.shown} are shown, ${sel.removedOnRequest} removed on request. Repository readable: ${s.readable}. `
-    + `Rows with a reading by someone other than the format's author: ${s.withIndependentReading} (of these, ${s.withIndependentReadingNotByUs} have a reading by someone other than the maker of this table).`
+  return `Rows: ${s.rows}. ${sel.titleMatches} issues have a title that matches the selection rule; ${sel.matched} of them have at least ${sel.minComments} comments, ${sel.shown} are shown, ${sel.removedOnRequest} removed on request. `
+    + `Repository readable for at least one question: ${s.readable}. `
+    + `Rows with a reading by someone other than the format's author that is not just the author's own code: ${s.withIndependentReading} (of these, ${s.withIndependentReadingNotByUs} have one by someone other than the maker of this table).`
+}
+
+// What was left out, and what the run could not do, in plain sight.
+export function notes(matrix) {
+  const out = []
+  const nf = matrix.selection.notFormats || []
+  if (nf.length) out.push(`Not shown because the issue is not a format proposal (the maker's judgement, data/exclusions.json): ${nf.map((x) => `${x.id} (${x.reason})`).join('; ')}.`)
+  if ((matrix.warnings || []).length) out.push(`Warnings of this run: ${matrix.warnings.join('; ')}.`)
+  return out
 }
 
 function repoText(r, link) {
-  if (r.repo) return { text: r.repo, href: link ? `https://github.com/${r.repo}` : null, note: r.measurement && r.measurement.truncated ? ' (file list truncated by GitHub)' : '' }
+  if (r.repo) {
+    const confirmed = r.repoOwnership === 'confirmed in public' ? ' (confirmed in public by the author, see repoSource in matrix.json)' : ''
+    return { text: r.repo, href: link ? `https://github.com/${r.repo}` : null, note: confirmed + (r.measurement && r.measurement.truncated ? ' (file list truncated by GitHub)' : '') }
+  }
   if (r.linkedGist) return { text: '(linked: a gist, not measured)', href: null, note: '' }
   if (r.repoLinked) return { text: `(linked: ${r.repoLinked}, ${r.repoOwnership || 'not attributed'})`, href: null, note: '' }
   return { text: 'none linked', href: null, note: '' }
 }
 
-const readerName = (x) => (x.ours ? `${x.reader} (maker of this table)` : x.reader)
-const cellLabel = (c) => (c.byMaker ? `${c.value} (file by maker)` : c.value)
+const readerName = (x) => `${x.reader}${x.ours ? ' (maker of this table)' : ''}${x.kind === 'ran-authors-code' ? " (ran the format's own example, not an independent implementation)" : ''}`
+const cellLabel = (c) => (c.correction ? `${c.value} (corrected by hand${c.correctedOn ? ' on ' + c.correctedOn : ''}${c.byMaker ? ', file by maker' : ''})` : c.value)
+const readersOf = (r) => r.readings.filter((x) => !x.byAuthor)
 
 function mdRow(r) {
   const link = safeUrl(r.sourceUrl)
   const name = link ? `[${md(r.name)}](${mdUrl(link)})` : md(r.name)
-  const readers = r.readings.filter((x) => x.independent).map((x) => `${md(readerName(x))}${safeUrl(x.link) ? ` ([source](${mdUrl(x.link)}))` : ''}`).join('; ') || 'none known'
+  const readers = readersOf(r).map((x) => `${md(readerName(x))}${safeUrl(x.link) ? ` ([source](${mdUrl(x.link)}))` : ''}`).join('; ') || 'none known to us'
   const repo = repoText(r, false)
   const cells = CORE_COLUMNS.map((k) => cellLabel(r.cells[k])).join(' | ')
-  return `| ${name}${r.ours ? ' (ours)' : ''} | ${md(r.author)} | ${md(repo.text)}${repo.note} | ${cells} | ${readers} |`
+  const repoCell = repo.text.startsWith('(') ? md(repo.text) : code(repo.text)
+  return `| ${name}${r.ours ? ' (ours)' : ''} | ${md(r.author)} | ${repoCell}${md(repo.note)} | ${cells} | ${readers} |`
 }
 
 export function toMarkdown(matrix) {
   return [
     '# x402 receipt format matrix', '',
     `Measured on ${matrix.measuredOn}. Version ${matrix.version}. Every cell is a file-name rule on a public repository, or a dated hand correction that says so; read METHOD.md for what each column does and does not say.`, '',
-    disclosure(matrix), '', CAVEAT, '', headline(matrix), '',
+    disclosure(matrix), '', CAVEAT, '', headline(matrix), '', ...notes(matrix).flatMap((n) => [n, '']),
     '| Format | Author | Repo | Spec | Vectors | Verifier | Tests | Readings by others, known to us |',
     '|---|---|---|---|---|---|---|---|',
     ...matrix.rows.map(mdRow), '', LEGEND, '',
@@ -79,7 +98,7 @@ function rowHtml(r) {
   const link = safeUrl(r.sourceUrl)
   const repo = repoText(r, true)
   const repoCell = repo.href ? `<a href="${esc(repo.href)}">${esc(repo.text)}</a>${esc(repo.note)}` : esc(repo.text)
-  const readers = r.readings.filter((x) => x.independent).map((x) => (safeUrl(x.link) ? `<a href="${esc(x.link)}">${esc(readerName(x))}</a>` : esc(readerName(x)))).join('; ') || 'none known'
+  const readers = readersOf(r).map((x) => (safeUrl(x.link) ? `<a href="${esc(x.link)}">${esc(readerName(x))}</a>` : esc(readerName(x)))).join('; ') || 'none known to us'
   const head = link ? `<a href="${esc(link)}">${esc(r.name)}</a>` : esc(r.name)
   return `<tr><th scope="row">${head}${r.ours ? ' <span class="ours">(ours)</span>' : ''}</th><td>${esc(r.author)}</td><td>${repoCell}</td>`
     + `${CORE_COLUMNS.map((k) => cellHtml(r.cells[k])).join('')}<td>${readers}</td></tr>`
@@ -101,12 +120,13 @@ Hover a cell for example evidence. Nothing here ranks or judges an author.</p>
 <p>${esc(disclosure(matrix))}</p>
 <p>${esc(CAVEAT)}</p>
 <p>${esc(headline(matrix))}</p>
+${notes(matrix).map((n) => `<p>${esc(n)}</p>`).join('\n')}
 <div class="table"><table>
 <thead><tr>${heads}</tr></thead>
 <tbody>
 ${matrix.rows.map(rowHtml).join('\n')}
 </tbody></table></div>
-<p class="mut">${esc(LEGEND)} A wrong cell, or a row you would rather not be in? Open an issue: <a href="${esc(issuesLink)}">${esc(issuesLink)}</a>. We correct or remove in public, with the date.</p>
+<p class="mut">${esc(LEGEND)} A wrong cell, a missing repository, or a row you would rather not be in? Open an issue: <a href="${esc(issuesLink)}">${esc(issuesLink)}</a>. We correct, attribute or remove in public, with the date.</p>
 <footer><p>${esc(citeAs)}</p></footer>
 </main></body></html>
 `

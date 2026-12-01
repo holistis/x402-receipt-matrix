@@ -8,5 +8,8 @@
     "test": "node --test test/*.test.mjs",
     "run": "node bin/run.mjs"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
 }

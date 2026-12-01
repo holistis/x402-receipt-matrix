@@ -7,7 +7,8 @@
     "sourceUrl": "https://github.com/jrosgren/x402-decision-record",
     "sourceName": "repository, release v1.0.1",
     "ours": false,
-    "why": "not an x402 issue; we had written an independent verifier from its specification before this table existed"
+    "why": "not an x402 issue; we had written an independent verifier from its specification before this table existed",
+    "readBefore": true
   },
   {
     "id": "sycee-refusal",
@@ -17,7 +18,8 @@
     "sourceUrl": "https://github.com/x402-foundation/x402/pull/3776",
     "sourceName": "x402 pull request 3776",
     "ours": false,
-    "why": "a pull request, not an issue; we had read its refusal vectors from the text alone before this table existed"
+    "why": "a pull request, not an issue; we had read its refusal vectors from the text alone before this table existed",
+    "readBefore": true
   },
   {
     "id": "nirium-audit",
@@ -27,7 +29,8 @@
     "sourceUrl": "https://github.com/nirium-protocol/nirium",
     "sourceName": "repository",
     "ours": false,
-    "why": "not an x402 issue; we had written outside test cases for its verifier before this table existed"
+    "why": "not an x402 issue; we had written outside test cases for its verifier before this table existed",
+    "readBefore": true
   },
   {
     "id": "holistis-rejection-receipt",

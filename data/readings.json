@@ -5,7 +5,8 @@
     "ours": true,
     "date": "2026-11-20",
     "what": "Independent verifier written from SPEC v1.0.0 and the schemas, without running the author's own verifier. It matched all 70 vectors once files had LF line endings. It also found that a Windows checkout with CRLF broke the published key-set hash anchor; fixed in v1.0.1.",
-    "link": "https://github.com/jrosgren/x402-decision-record/blob/main/CHANGELOG.md"
+    "link": "https://github.com/jrosgren/x402-decision-record/blob/main/CHANGELOG.md",
+    "kind": "reimplementation"
   },
   {
     "format": "sycee-refusal",
@@ -13,7 +14,8 @@
     "ours": true,
     "date": "2026-11",
     "what": "Read the section 15 refusal vectors from the text alone and reported the places where the text can be read two ways. Four disagreements with the vectors were fixed in the author's text; the remaining places are listed in the linked report.",
-    "link": "https://github.com/holistis/agent-receipt-verify/tree/main/research/sycee-section-15-third-reader"
+    "link": "https://github.com/holistis/agent-receipt-verify/tree/main/research/sycee-section-15-third-reader",
+    "kind": "reimplementation"
   },
   {
     "format": "nirium-audit",
@@ -21,30 +23,43 @@
     "ours": true,
     "date": "2026-11",
     "what": "21 outside test cases for the verifier, written from the published receipts without their SDK. Found a fail-open case (an unsigned hash-only receipt came back as verified); fixed by the maintainers, and the 21 cases now run in their CI.",
-    "link": "https://github.com/nirium-protocol/nirium/pull/398"
+    "link": "https://github.com/nirium-protocol/nirium/pull/398",
+    "kind": "reimplementation"
   },
   {
     "format": "holistis-rejection-receipt",
     "reader": "NSPG13",
     "ours": false,
+    "date": "2026-11-20",
+    "what": "Recomputed the fixed known-answer vector offline with a second library (Python eth-account) and standard-library canonical JSON: the receipt id and origin salt match, signature recovery matches the published test address, and four controls fail as they should.",
+    "link": "https://github.com/x402-foundation/x402/pull/4215#issuecomment-7046859777",
+    "kind": "recomputed"
+  },
+  {
+    "format": "holistis-rejection-receipt",
+    "reader": "NSPG13",
+    "ours": false,
+    "kind": "recomputed",
     "date": "2026-11-24",
-    "what": "Recomputed the known-answer vector with a second library and rechecked the checker at the pinned commit. Found that a missing payTo or signing address wrongly passed; fixed, 35 vectors pass and the old checker fails the five new negatives.",
-    "link": "https://github.com/x402-foundation/x402/pull/4215#issuecomment-7046859777"
+    "what": "Rechecked the actual checker at pinned commits and found that a missing payTo or signer address wrongly passed; after the fix all 35 recorded vectors pass and the old checker still falsely passes the five new negative vectors.",
+    "link": "https://github.com/x402-foundation/x402/pull/4215#issuecomment-7144622089"
   },
   {
     "format": "holistis-capacity-attest",
     "reader": "goun7",
     "ours": false,
-    "date": "2026-11",
-    "what": "Clean-room Python verifier from the spec; reproduced all 7 vectors with no shared code.",
-    "link": "https://github.com/x402-foundation/x402/issues/2887#issuecomment-5687398497"
+    "date": "2026-09-15",
+    "what": "Wrote a verifier in stdlib-only Python, sharing no code with the format (no ethers, no Node), and reproduced the verdicts of all 7 vectors, including two negative controls.",
+    "link": "https://github.com/x402-foundation/x402/issues/2887#issuecomment-5687398497",
+    "kind": "reimplementation"
   },
   {
     "format": "holistis-capacity-attest",
     "reader": "StelarDigital",
     "ours": false,
-    "date": "2026-11",
-    "what": "Ran the metered test vector against their own code: 12 of 12 green.",
-    "link": "https://github.com/x402-foundation/x402/issues/2833#issuecomment-5680708467"
+    "date": "2026-09-15",
+    "what": "Ran the format author's own example verifier against its metered test vector: 12 of 12 checks green. This runs the author's code, so it is not an independent implementation.",
+    "link": "https://github.com/x402-foundation/x402/issues/2833#issuecomment-5680708467",
+    "kind": "ran-authors-code"
   }
 ]

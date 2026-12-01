@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "id": "issue-2428",
+    "kind": "not-a-format",
+    "reason": "a coalition liaison request (a letter of engagement), not a format proposal",
+    "date": "2026-12-01",
+    "by": "the maker of this table"
+  },
+  {
+    "id": "issue-2549",
+    "kind": "not-a-format",
+    "reason": "a question about how the community verifies receipts, not a format proposal",
+    "date": "2026-12-01",
+    "by": "the maker of this table"
+  },
+  {
+    "id": "issue-3821",
+    "kind": "not-a-format",
+    "reason": "an issue opened by the maker about the offer-receipt format of others, not a format of its own",
+    "date": "2026-12-01",
+    "by": "the maker of this table"
+  }
+]

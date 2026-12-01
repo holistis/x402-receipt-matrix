@@ -25,6 +25,8 @@ export function selectProposals(issues, rule = SELECTION, removedIds = []) {
 
 // How many issues match the rule before the cap and before any removal on request: the page says how many were seen and how many are shown.
 export const countMatching = (issues, rule = SELECTION) => matching(issues, rule).length
+// How many issues have a matching title at any number of comments: the comment threshold is a choice, so the page says how many it leaves out.
+export const countTitleMatches = (issues, rule = SELECTION) => matching(issues, { ...rule, minComments: 0 }).length
 
 // The author's own comments, all pages (an issue can have far more than 100: some of the selected ones have over 280).
 const MAX_COMMENT_PAGES = 10
@@ -32,12 +34,13 @@ async function authorComments(client, issue) {
   const all = []
   for (let page = 1; page <= MAX_COMMENT_PAGES; page++) {
     const batch = await client.get(`/repos/x402-foundation/x402/issues/${issue.n}/comments?per_page=100${page > 1 ? `&page=${page}` : ''}`)
-    if (!Array.isArray(batch)) break
+    if (!Array.isArray(batch)) return { list: own(all, issue), complete: false } // blocked, gone or unreadable: say so, do not pretend there was nothing
     all.push(...batch)
-    if (batch.length < 100) break
+    if (batch.length < 100) return { list: own(all, issue), complete: true }
   }
-  return all.filter((r) => r && r.user && String(r.user.login).toLowerCase() === String(issue.a).toLowerCase())
+  return { list: own(all, issue), complete: false } // more than MAX_COMMENT_PAGES full pages: we did not read all of it
 }
+const own = (all, issue) => all.filter((r) => r && r.user && String(r.user.login).toLowerCase() === String(issue.a).toLowerCase())
 
 // Fetch the full text and the author's own comments and look for the repository in them. Where the choice came from is kept.
 export async function findRepo(client, issue) {
@@ -45,18 +48,19 @@ export async function findRepo(client, issue) {
   const fromBody = repoLinks(full && full.body)
   const candidate = pickRepo(fromBody, issue.a)
   if (candidate && candidate.split('/')[0].toLowerCase() === String(issue.a).toLowerCase()) return { repo: candidate, source: 'text of the proposal', links: fromBody, gist: false }
-  const own = (issue.c ?? 0) > 0 ? await authorComments(client, issue) : []
-  const all = [...new Set([...fromBody, ...own.flatMap((r) => repoLinks(r.body))])]
+  const read = (issue.c ?? 0) > 0 ? await authorComments(client, issue) : { list: [], complete: true }
+  const all = [...new Set([...fromBody, ...read.list.flatMap((r) => repoLinks(r.body))])]
   const chosen = pickRepo(all, issue.a)
   const source = !chosen ? null : fromBody.includes(chosen) ? 'text of the proposal' : "author's own comment"
-  // Only when no repository was found: a linked gist explains why there is nothing to measure.
-  const gist = !chosen && (hasGistLink(full && full.body) || own.some((r) => hasGistLink(r.body)))
-  return { repo: chosen, source, links: all, gist }
+  // Only when no repository was found: a linked gist explains why there is nothing to measure, and an incomplete read of the comments is not "no repository".
+  const gist = !chosen && (hasGistLink(full && full.body) || read.list.some((r) => hasGistLink(r.body)))
+  return { repo: chosen, source, links: all, gist, incomplete: !chosen && !read.complete }
 }
 
 // Reading the issue list from GitHub: all issues (not pull requests) of the x402 repository, oldest first, in pages of 100.
 // Pages of old issues do not change, so with snapshots a refresh costs almost nothing (conditional requests answer 304 for free).
-export const slimIssue = (i) => ({ n: i.number, t: i.title, s: i.state, a: (i.user && i.user.login) || '', d: String(i.created_at).slice(0, 10), c: i.comments ?? 0 })
+// A deleted account has no user object: GitHub shows it as "ghost", and so do we.
+export const slimIssue = (i) => ({ n: i.number, t: i.title, s: i.state, a: (i.user && i.user.login) || 'ghost', d: String(i.created_at).slice(0, 10), c: i.comments ?? 0 })
 
 export async function fetchAllIssues(client, { maxPages = 100 } = {}) {
   const out = []

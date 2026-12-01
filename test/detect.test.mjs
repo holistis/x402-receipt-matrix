@@ -130,3 +130,16 @@ test('evidence for a spec: SPEC.md first, then a spec folder, and a copy of some
   const s = detectSpec(['baselines/rfc7662_variants.md', 'spec/IMPLEMENTER.md', 'SPEC.md', 'docs/my-spec.md'])
   assert.deepEqual(s.evidence, ['SPEC.md', 'spec/IMPLEMENTER.md', 'docs/my-spec.md'])
 })
+
+test('verifier: the word spec or test inside a verifier name does not make it a test file, and the opposite words are not verifiers', () => {
+  for (const p of ['verify-spec.js', 'spec-verifier.py', 'verify_test_vectors.py']) assert.equal(detectVerifier([p]).found, true, p)
+  for (const p of ['un-verified.js', 'non-verifiable.js', 'not_verified_cases.py', 'docs/verification/index.html', 'test/verify.js', 'verify.test.js']) assert.equal(detectVerifier([p]).found, false, p)
+  assert.equal(detectVerifier(['verification/check.py']).found, true)
+})
+
+test('code files of other ecosystems count: Solidity, TSX and friends, including their test names', () => {
+  assert.equal(detectVerifier(['contracts/Verifier.sol']).found, true)
+  assert.equal(detectTests(['contracts/Escrow.t.sol']).found, true)
+  assert.equal(detectTests(['src/App.test.tsx']).found, true)
+  assert.equal(detectSpec(['foo.spec.md']).found, true)
+})

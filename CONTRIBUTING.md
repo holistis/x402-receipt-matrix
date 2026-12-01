@@ -20,7 +20,7 @@ These rules hold for every change, whoever or whatever wrote it.
 `npm test` runs the tests, `node tools/guardrails.mjs` runs the guardrails. Both must pass.
 
 ## Correcting a cell, saying where your code lives, asking to be removed
-Open an issue with the repository, the column and a path that proves it. Or add an entry yourself: data/corrections.json (a cell), data/attributions.json (the repository of a row, with a public link that shows it), data/exclusions.json (remove a row).
+Open an issue with the repository, the column and a path that proves it. Or add an entry yourself: data/corrections.json (a cell, with a date), data/attributions.json (the repository of a row, with a link to your own public statement that names it), data/exclusions.json (remove a row: a request needs a link to your own public statement). The run checks that statement, so it has to be yours.
 Every entry is public and dated, and credits the person who sent it in its by field.
 
 ## Tone

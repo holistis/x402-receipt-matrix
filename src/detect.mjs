@@ -27,9 +27,9 @@ export function underPath(paths, prefix) {
 }
 
 const DATA_EXT = /\.(json|jsonl|ya?ml|csv|txt)$/
-const CODE_EXT = /\.(mjs|cjs|js|ts|py|go|rs|java|rb|sh|html)$/
-const TEST_NAME = /(^|[-_. ])(tests?|spec|__tests__)([-_. ]|$)/
-const isTestPath = (d) => d.slice(0, -1).some((s) => s === 'test' || s === 'tests' || s === '__tests__') || TEST_NAME.test(d[d.length - 1].replace(CODE_EXT, '').replace(DATA_EXT, ''))
+const CODE_EXT = /\.(mjs|cjs|js|ts|tsx|jsx|py|go|rs|java|kt|rb|sh|html|sol|vy|move|php|cs|c|cpp|swift)$/
+// A test file: inside a test folder, or named like a test (see namedLikeATest). "verify-spec.js" is not one: the word spec in a name does not make it a test.
+const isTestFile = (d) => d.slice(0, -1).some((s) => s === 'test' || s === 'tests' || s === '__tests__') || namedLikeATest(d[d.length - 1])
 
 // Test vectors: a data file (json, jsonl, yaml, csv, txt; NOT only markdown) whose own name or whose folder name contains
 // vector, vectors, test-vectors, conformance, known-answer or golden, at depth 4 or less. A CI workflow, a README or a CONFORMANCE.md alone is not a vector.
@@ -52,18 +52,21 @@ export function detectVectors(paths) {
 // Verifier: a code file (or html page) whose name contains verif (verify, verifier, verification), or code inside a folder with verif in its name,
 // at depth 3 or less, that is not a test file. "verif" must start the name or follow a separator (- _ . or a space).
 const VERIF_NAME = /(^|[-_. ])verif/
+// "un-verified", "non-verifiable", "not_verified_cases" are the opposite of a verifier.
+const NOT_VERIF = /(^|[-_. /])(un|non|not|in)[-_]?verif/
 export function detectVerifier(paths) {
   return pick(cleanPaths(paths), (p) => {
     if (depth(p) > 3) return false
     const d = parts(p)
     const name = d[d.length - 1]
-    if (!CODE_EXT.test(name) || isTestPath(d)) return false
-    return VERIF_NAME.test(name) || d.slice(0, -1).some((s) => VERIF_NAME.test(s)) // "unverified.js" is the opposite of a verifier
+    if (!CODE_EXT.test(name) || isTestFile(d) || NOT_VERIF.test(d.join('/'))) return false
+    // a folder called verification counts for code in it, but not for an html page (that is documentation)
+    return VERIF_NAME.test(name) || (d.slice(0, -1).some((s) => VERIF_NAME.test(s)) && !/\.html$/.test(name))
   })
 }
 
 // Tests: code inside a test, tests or __tests__ folder, a file ending in .test.* or .spec.* or _test.*, named test_*.py, or named test.* / tests.* itself.
-const namedLikeATest = (name) => /\.(test|spec)\.(mjs|cjs|js|ts)$/.test(name) || /_test\.(go|py|rs)$/.test(name) || /^test_.+\.py$/.test(name) || /^tests?\.(mjs|cjs|js|ts|py)$/.test(name)
+const namedLikeATest = (name) => /\.(test|spec)\.(mjs|cjs|js|ts|tsx|jsx)$/.test(name) || /\.t\.sol$/.test(name) || /_test\.(go|py|rs|c|cpp)$/.test(name) || /^test_.+\.py$/.test(name) || /^tests?\.(mjs|cjs|js|ts|py)$/.test(name)
 export function detectTests(paths) {
   return pick(cleanPaths(paths), (p) => {
     const d = parts(p)
@@ -81,7 +84,7 @@ export function detectSpec(paths) {
     const d = parts(p)
     const name = d[d.length - 1]
     if (!/\.md$/.test(name)) return false
-    return /^(spec|specification|specs)\.md$/.test(name) || d.slice(0, -1).some((s) => s === 'spec' || s === 'specs' || s === 'rfc' || s === 'rfcs') || /(^|[-_ ])spec([-_. ]|$)/.test(name) || /^rfc([-_ ]|\d)/.test(name)
+    return /^(spec|specification|specs)\.md$/.test(name) || d.slice(0, -1).some((s) => s === 'spec' || s === 'specs' || s === 'rfc' || s === 'rfcs') || /(^|[-_. ])spec([-_. ]|$)/.test(name) || /^rfc([-_ ]|\d)/.test(name)
   }, (p) => { // most telling first: SPEC.md itself, then a file in a spec folder, then a file with spec in its name; a file named rfc... may be a copy of someone else's standard
     const d = parts(p)
     const name = d[d.length - 1]

@@ -34,7 +34,8 @@ Source: x402-foundation/x402, issues (not pull requests), any state. Theme: the 
 At least 8 comments. Bot accounts (a login ending in [bot], -bot or _bot) are excluded.
 Every issue that matches is shown; a cap of 60 is only a safety net, and the page says how many issues matched, how many are shown and how many were removed on request.
 A word like "trust", "reputation" or a bare "proof" is not in the theme: those titles are mostly about identity or scoring, not about a receipt format.
-The rule is a keyword rule on titles, so it also lets in a title that is not really a format; the author can ask to be removed (see Removal on request).
+The rule is a keyword rule on titles, so it also lets in a title that is not really a format; the author can ask to be removed, and the maker removes clear non-formats and lists them (see Removal).
+The threshold of 8 comments is a choice, not a measure of quality: it keeps the table to proposals that were discussed. The page says how many issues have a matching title at any number of comments, so you can see how many the threshold leaves out. The comment count itself is not part of the output.
 Five formats from elsewhere are added by hand (data/extra-formats.json), each with a reason, because they are discussed in the community but are not x402 issues.
 
 ## Which repository belongs to a proposal
@@ -74,19 +75,22 @@ The licence field of the repository, or a LICENSE or COPYING file in the root.
 
 ## Corrections, attributions and removal on request
 
-Corrections. An author or a reader can correct a cell: add an entry to data/corrections.json with a column, a reason and, for a "found", a path. The path must exist in the real file tree of the repository;
-otherwise the run stops. A correction with result "no match" retracts a wrong "found" and needs no path. A correction also stops the run when its row has no readable repository, so a correction cannot outlive what it points to.
-A corrected cell shows "corrected by hand" in its hover text, and "file by maker" when the evidence was written by the maker of this table.
+Corrections. An author or a reader can correct a cell: add an entry to data/corrections.json with a column, a date, a reason and, for a "found", a path. The path must exist in the real file tree of the repository.
+A correction with result "no match" retracts a wrong "found" and needs no path. A corrected cell says "corrected by hand on <date>" on the page, and "file by maker" when the evidence was written by the maker of this table.
+Two corrections for one cell, or a correction that points at nothing, stop a strict run. A lenient run (the weekly refresh) skips a correction whose file has disappeared, keeps the value the rule gives, and says so under Warnings on the page, so a third party cannot stop the refresh by renaming a file.
 
-Attribution. If a row is unknown because the repository belongs to another account, the author (or anyone, with a public link that shows it) can say where the code lives: an entry in data/attributions.json with the repository and the public link. The row is then measured and says where the attribution came from.
+Attribution. If a row is unknown because the repository belongs to another account, the author can say where the code lives: an entry in data/attributions.json with the repository and a link to a public GitHub issue, pull request or comment that the author wrote and that names the repository.
+Every run reads that statement again. If it was written by someone else, does not name the repository, or is gone, a strict run stops and a lenient run ignores the attribution and warns. A repository of a standards or platform account (for example x402-foundation) cannot be attributed. The row says it was confirmed in public.
 
-Removal on request. Anyone whose row is in the table can ask to be removed: an entry in data/exclusions.json with the row, a reason and the date. The row goes, and the page counts how many were removed.
+Removal. Two kinds, both in data/exclusions.json and both dated. A "request" removes a row because its author asked, and needs a link to a public statement by that author; it is checked like an attribution. A "not-a-format" removal is the maker of this table judging that an issue is not a format proposal (a question, a letter, an issue about someone else's format); it needs no statement from the author, and the page lists every such removal with its reason so the judgement can be disputed.
+A row of the hand-chosen set can be removed the same way, together with its readings. The page counts the rows removed on request.
 
-All three are public and dated. Entries that no longer match a row stop the run.
+All of this is public and dated. An entry that no longer matches a row stops a strict run.
 
 ## Independent readings
 
-data/readings.json lists readings we know of: who, when, what they did, with a link. A reading is independent when the reader is not the author of the format.
+data/readings.json lists readings we know of: who, when, what they did, what kind it was, with a link. The kind is reimplementation (the reader wrote their own code and shared none with the format), recomputed (the reader recomputed the vectors with another library or tool), or ran-authors-code (the reader ran the format's own example).
+A reading is independent when the reader is not the author of the format, is not the owner of the measured repository, and did not just run the author's own code: running someone's example checks their code, not their format. Such a reading is still listed, with that label.
 The page says how many rows have one, and how many of those are not by the maker of this table. It is a list of what we know, not of what exists; absence means "none known to us".
 
 ## Benchmark of the detectors
@@ -123,7 +127,7 @@ Both are limits of a name rule. They are the reason for the three values and the
 - The tree listing of a very large repository can be truncated by GitHub; such a cell is then unknown, not "no match".
 - Only public GitHub repositories are looked at. A proposal whose code lives elsewhere (or in a gist) is unknown.
 - The golden set is small (15 repositories), was chosen from the matrix itself and was labelled by one person (holistis) reading file lists. The holdout has only two repositories without a spec, so how often a spec is claimed wrongly is tested weakly.
-- The author's own comments are read up to ten pages of 100; a link later than that is missed.
+- The author's own comments are read up to ten pages of 100. If a page cannot be read, or an issue has more comments than that, the row is unknown with the reason "the comments could not be read in full", not "no repository found".
 - A reading list is only what we know.
 
 ## Reproduce

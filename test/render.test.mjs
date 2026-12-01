@@ -59,7 +59,7 @@ test('the page says who made it, that the maker has formats in it, and what a no
   })
   assert.match(disclosure(m), /Made by holistis, who has 1 formats? in this table/)
   assert.match(disclosure(m), /not a neutral party/)
-  assert.match(headline(m), /2 \(of these, 1 have a reading by someone other than the maker/)
+  assert.match(headline(m), /2 \(of these, 1 have one by someone other than the maker/)
   for (const text of [toHtml(m), toMarkdown(m)]) {
     assert.ok(text.includes('holistis (maker of this table)'))
     assert.ok(text.includes('Made by holistis'))
@@ -75,7 +75,7 @@ test('a gist row says it is a gist, a row with no link says none linked, a hand 
   assert.ok(toMarkdown(none).includes('none linked'))
   const own = applyCorrections(measured(['v/a.json']), ['v/a.json'], [{ id: 'x', column: 'vectors', evidencePath: 'v/a.json', reason: 'written by the maker', byMaker: true }])
   const text = toMarkdown(matrixWith(own)) + toHtml(matrixWith(own))
-  assert.ok(text.includes('found (file by maker)'))
+  assert.ok(text.includes('found (corrected by hand, file by maker)'))
 })
 
 test('invisible and bidi characters in outside text do not reach the page, and the page links METHOD.md in a way that works from out/', () => {
@@ -91,4 +91,23 @@ test('a link option that is not https falls back to the default, so a page optio
   const html = toHtml(matrixWith(measured(['SPEC.md'])), { corrections: 'javascript:alert(1)' })
   assert.equal(html.includes('javascript:'), false)
   assert.ok(html.includes('href="https://github.com/holistis/x402-receipt-matrix/issues"'))
+})
+
+test('the page lists what was left out and what the run could not do, a hand correction shows its date, an attributed row says so, and a link-like repo name cannot become a link', () => {
+  const corrected = applyCorrections(measured(['x/SPEC.md']), ['x/SPEC.md'], [{ id: 'issue-1', column: 'spec', evidencePath: 'x/SPEC.md', reason: 'a spec in a folder', date: '2026-11-30' }])
+  const m = buildMatrix({
+    proposals: [{ ...proposal, repoOwnership: 'confirmed in public', repoSource: 'confirmed in public: https://github.com/x402-foundation/x402/issues/1#issuecomment-2' }], extra: [],
+    measurements: { 'issue-1': corrected }, readings: [], measuredOn: '2026-12-01',
+    seen: { titleMatches: 9, matched: 4, removedOnRequest: 0, notFormats: [{ id: 'issue-7', reason: 'a question, not a format proposal' }], warnings: ['correction issue-1 spec: path gone.md is not in the file tree'] },
+  })
+  for (const text of [toMarkdown(m), toHtml(m)]) {
+    assert.ok(text.includes('issue-7 (a question, not a format proposal)'), 'not-a-format list')
+    assert.ok(text.includes('Warnings of this run: correction issue-1 spec'), 'warnings')
+    assert.ok(text.includes('found (corrected by hand on 2026-11-30)'), 'date on a correction')
+    assert.ok(text.includes('confirmed in public by the author'), 'attribution says where it came from')
+    assert.ok(text.includes('9 issues have a title that matches the selection rule; 4 of them have at least 8 comments'), 'the threshold is disclosed')
+    assert.ok(text.includes('none known to us'))
+  }
+  const evil = buildMatrix({ proposals: [{ ...proposal, repo: 'www.evil.example/x', repoLinked: 'www.evil.example/x' }], extra: [], measurements: {}, readings: [], measuredOn: '2026-12-01' })
+  assert.ok(toMarkdown(evil).includes('`www.evil.example/x`'), 'a repository name is shown as code, which no Markdown renderer turns into a link')
 })

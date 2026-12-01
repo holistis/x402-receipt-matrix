@@ -117,3 +117,17 @@ test('every workflow action is pinned to a full commit, and every workflow runs 
   }
   assert.ok(read('.github/workflows/refresh.yml').indexOf('npm test') < read('.github/workflows/refresh.yml').indexOf('git push'))
 })
+
+test('the Node version the README promises is the one package.json declares, and the workflows test on it', () => {
+  const pkg = JSON.parse(read('package.json'))
+  assert.equal(pkg.engines.node, '>=20')
+  assert.ok(read('README.md').includes('Node 20 or newer'))
+  assert.ok(read('.github/workflows/test.yml').includes('20'), 'test.yml does not run on Node 20')
+})
+
+test('the weekly refresh opens a pull request and never pushes to main', () => {
+  const text = read('.github/workflows/refresh.yml')
+  assert.ok(text.includes('gh pr create'))
+  assert.equal(/git push( origin)? (HEAD:)?main/.test(text), false)
+  assert.ok(text.includes('--lenient'), 'the refresh must run leniently so a third party cannot stop it')
+})
