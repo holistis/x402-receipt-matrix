@@ -70,7 +70,7 @@ test('paths that are not plain API paths are refused (no host injection, no spac
 test('the token is sent as a header and is never written to a snapshot', async () => {
   const dir = tmpDir()
   const f = fakeFetch({ '/repos/a/b': () => ({ status: 200, body: { name: 'b' } }) })
-  await makeClient({ token: 'ghp_SECRETSECRETSECRET1234567890', snapshotDir: dir, fetchFn: f, delayMs: 0 }).get('/repos/a/b')
-  assert.equal(f.calls[0].headers.authorization, 'Bearer ghp_SECRETSECRETSECRET1234567890')
+  await makeClient({ token: 'test-only-SECRET-value', snapshotDir: dir, fetchFn: f, delayMs: 0 }).get('/repos/a/b')
+  assert.equal(f.calls[0].headers.authorization, 'Bearer test-only-SECRET-value')
   for (const file of fs.readdirSync(dir)) assert.equal(fs.readFileSync(path.join(dir, file), 'utf8').includes('SECRET'), false)
 })
