@@ -30,7 +30,7 @@ function proposalRow(p) {
 function extraRow(e) {
   return {
     id: e.id, name: e.name, author: e.author, ours: !!e.ours, sourceUrl: e.sourceUrl, sourceName: e.sourceName,
-    state: null, date: null, readBeforeByMaker: !!e.readBefore, repo: e.repo, repoLinked: e.repo, linkedGist: false, repoOwnership: null, repoSource: `chosen by hand: ${e.why}`,
+    state: null, date: null, readBeforeByMaker: !!e.readBefore, repo: e.repo, repoLinked: e.repo, linkedGist: false, repoOwnership: null, repoSource: `chosen by the maker: ${e.why}`,
   }
 }
 
@@ -43,7 +43,7 @@ const readingOf = (x, row) => {
   return { ...x, kind: x.kind || 'reimplementation', byAuthor, independent: !byAuthor && x.kind !== 'ran-authors-code' }
 }
 
-// Issue rows in issue order, then the hand-chosen rows by id. The order says nothing about quality or popularity.
+// Issue rows in issue order, then the maker-chosen rows by id. The order says nothing about quality or popularity.
 const issueNumber = (r) => (/^issue-(\d+)$/.test(r.id) ? Number(r.id.slice(6)) : Infinity)
 const byOrder = (a, b) => (issueNumber(a) - issueNumber(b)) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
 

@@ -93,7 +93,7 @@ test('a removal on request needs the author\'s public statement and is counted; 
   const { matrix } = await runPipeline({ ...base, client: withStatement('carol', 'please remove my row'), issues, exclusions: [request, notFormat] })
   assert.deepEqual(matrix.rows.map((r) => r.id), ['issue-1'])
   assert.deepEqual([matrix.selection.matched, matrix.selection.shown, matrix.selection.removedOnRequest], [3, 1, 1])
-  assert.deepEqual(matrix.selection.notFormats, [{ id: 'issue-2', reason: 'a question, not a format proposal' }])
+  assert.deepEqual(matrix.selection.notFormats, [{ id: 'issue-2', title: 'Dispute evidence layer', author: 'bob', url: 'https://github.com/x402-foundation/x402/issues/2', reason: 'a question, not a format proposal' }])
   await assert.rejects(() => runPipeline({ ...base, client: withStatement('mallory', 'remove carol'), issues, exclusions: [request] }), /written by mallory, not by carol/)
   const lenient = await runPipeline({ ...base, client: withStatement('mallory', 'remove carol'), issues, exclusions: [request], lenient: true })
   assert.equal(lenient.matrix.rows.some((r) => r.id === 'issue-3'), true) // not removed by a stranger

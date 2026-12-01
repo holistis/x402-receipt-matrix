@@ -1,4 +1,4 @@
-// Benchmark of the detectors against the hand labels of the golden set. Pure given the files in test/golden.
+// Benchmark of the detectors against the labels of the golden set. Pure given the files in test/golden.
 // Usage: node tools/benchmark.mjs        prints the Markdown that belongs between the benchmark markers in METHOD.md
 import fs from 'node:fs'
 import path from 'node:path'
@@ -44,7 +44,7 @@ export function renderBenchmark(result) {
   }
   const list = (a) => (a.length ? a.join('; ') : 'none')
   lines.push('', `Missed (the thing exists, the name rule did not match): ${list(result.misses)}.`)
-  lines.push(`False hits (the rule matched, the person says it does not exist): ${list(result.falseHits)}.`)
+  lines.push(`False hits (the rule matched, the label says it does not exist): ${list(result.falseHits)}.`)
   return lines.join('\n')
 }
 

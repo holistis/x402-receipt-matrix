@@ -14,14 +14,23 @@
     "notFormats": [
       {
         "id": "issue-2428",
+        "title": "Coalition liaison request: Vauban Research (receipt-format extension track)",
+        "author": "seritalien",
+        "url": "https://github.com/x402-foundation/x402/issues/2428",
         "reason": "a coalition liaison request (a letter of engagement), not a format proposal"
       },
       {
         "id": "issue-2549",
+        "title": "Receipt verification without a facilitator — what's the community's approach?",
+        "author": "bitcryptic-gw",
+        "url": "https://github.com/x402-foundation/x402/issues/2549",
         "reason": "a question about how the community verifies receipts, not a format proposal"
       },
       {
         "id": "issue-3821",
+        "title": "offer-and-receipt: a receipt has no stable identifier for external reference",
+        "author": "holistis",
+        "url": "https://github.com/x402-foundation/x402/issues/3821",
         "reason": "an issue opened by the maker about the offer-receipt format of others, not a format of its own"
       }
     ]
@@ -1671,7 +1680,7 @@
       "repoLinked": "jrosgren/x402-decision-record",
       "linkedGist": false,
       "repoOwnership": null,
-      "repoSource": "chosen by hand: not an x402 issue; we had written an independent verifier from its specification before this table existed",
+      "repoSource": "chosen by the maker: not an x402 issue; we had written an independent verifier from its specification before this table existed",
       "measurement": {
         "truncated": false,
         "path": null
@@ -1751,7 +1760,7 @@
       "repoLinked": "holistis/tokenizen",
       "linkedGist": false,
       "repoOwnership": null,
-      "repoSource": "chosen by hand: our own format, in a package of our repository",
+      "repoSource": "chosen by the maker: our own format, in a package of our repository",
       "measurement": {
         "truncated": false,
         "path": "packages/capacity-attest"
@@ -1846,7 +1855,7 @@
       "repoLinked": "holistis/agent-receipt-verify",
       "linkedGist": false,
       "repoOwnership": null,
-      "repoSource": "chosen by hand: our own format, in a pull request",
+      "repoSource": "chosen by the maker: our own format, in a pull request",
       "measurement": null,
       "cells": {
         "spec": {
@@ -1896,9 +1905,9 @@
           "format": "holistis-rejection-receipt",
           "reader": "NSPG13",
           "ours": false,
-          "kind": "recomputed",
+          "kind": "tested-authors-code",
           "date": "2026-11-24",
-          "what": "Rechecked the actual checker at pinned commits and found that a missing payTo or signer address wrongly passed; after the fix all 35 recorded vectors pass and the old checker still falsely passes the five new negative vectors.",
+          "what": "Ran the maker's own checker at pinned commits with extra controls of their own and found that a missing payTo or signer address wrongly passed; after the fix all 35 recorded vectors pass and the old checker still falsely passes the five new negative vectors.",
           "link": "https://github.com/x402-foundation/x402/pull/4215#issuecomment-7144622089",
           "byAuthor": false,
           "independent": true
@@ -1919,7 +1928,7 @@
       "repoLinked": "nirium-protocol/nirium",
       "linkedGist": false,
       "repoOwnership": null,
-      "repoSource": "chosen by hand: not an x402 issue; we had written outside test cases for its verifier before this table existed",
+      "repoSource": "chosen by the maker: not an x402 issue; we had written outside test cases for its verifier before this table existed",
       "measurement": {
         "truncated": false,
         "path": null
@@ -2003,7 +2012,7 @@
       "repoLinked": "ruiruii/sycee",
       "linkedGist": false,
       "repoOwnership": null,
-      "repoSource": "chosen by hand: a pull request, not an issue; we had read its refusal vectors from the text alone before this table existed",
+      "repoSource": "chosen by the maker: a pull request, not an issue; we had read its refusal vectors from the text alone before this table existed",
       "measurement": {
         "truncated": false,
         "path": null

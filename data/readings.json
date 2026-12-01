@@ -39,9 +39,9 @@
     "format": "holistis-rejection-receipt",
     "reader": "NSPG13",
     "ours": false,
-    "kind": "recomputed",
+    "kind": "tested-authors-code",
     "date": "2026-11-24",
-    "what": "Rechecked the actual checker at pinned commits and found that a missing payTo or signer address wrongly passed; after the fix all 35 recorded vectors pass and the old checker still falsely passes the five new negative vectors.",
+    "what": "Ran the maker's own checker at pinned commits with extra controls of their own and found that a missing payTo or signer address wrongly passed; after the fix all 35 recorded vectors pass and the old checker still falsely passes the five new negative vectors.",
     "link": "https://github.com/x402-foundation/x402/pull/4215#issuecomment-7144622089"
   },
   {

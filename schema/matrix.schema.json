@@ -10,7 +10,7 @@
     "selection": {
       "type": "object", "additionalProperties": false,
       "required": ["source", "themeRegex", "minComments", "max", "excluded", "titleMatches", "matched", "shown", "removedOnRequest", "notFormats"],
-      "properties": { "source": { "type": "string" }, "themeRegex": { "type": "string" }, "minComments": { "type": "integer", "minimum": 0 }, "max": { "type": "integer", "minimum": 1 }, "excluded": { "type": "string" }, "matched": { "type": "integer", "minimum": 0 }, "shown": { "type": "integer", "minimum": 0 }, "removedOnRequest": { "type": "integer", "minimum": 0 }, "titleMatches": { "type": "integer", "minimum": 0 }, "notFormats": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "reason"], "properties": { "id": { "type": "string" }, "reason": { "type": "string" } } } } }
+      "properties": { "source": { "type": "string" }, "themeRegex": { "type": "string" }, "minComments": { "type": "integer", "minimum": 0 }, "max": { "type": "integer", "minimum": 1 }, "excluded": { "type": "string" }, "matched": { "type": "integer", "minimum": 0 }, "shown": { "type": "integer", "minimum": 0 }, "removedOnRequest": { "type": "integer", "minimum": 0 }, "titleMatches": { "type": "integer", "minimum": 0 }, "notFormats": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "title", "author", "url", "reason"], "properties": { "id": { "type": "string" }, "title": { "type": "string" }, "author": { "type": "string" }, "url": { "type": "string", "pattern": "^https://" }, "reason": { "type": "string" } } } } }
     },
     "columns": { "type": "array", "minItems": 1, "items": { "type": "string" } },
     "warnings": { "type": "array", "items": { "type": "string" } },
@@ -37,7 +37,7 @@
       "type": "object", "additionalProperties": false, "required": ["format", "reader", "ours", "kind", "date", "what", "link", "byAuthor", "independent"],
       "properties": {
         "format": { "type": "string" }, "reader": { "type": "string" }, "ours": { "type": "boolean" }, "date": { "type": "string" },
-        "what": { "type": "string" }, "link": { "type": "string", "pattern": "^https://" }, "kind": { "enum": ["reimplementation", "recomputed", "ran-authors-code"] }, "byAuthor": { "type": "boolean" }, "independent": { "type": "boolean" }
+        "what": { "type": "string" }, "link": { "type": "string", "pattern": "^https://" }, "kind": { "enum": ["reimplementation", "recomputed", "tested-authors-code", "ran-authors-code"] }, "byAuthor": { "type": "boolean" }, "independent": { "type": "boolean" }
       }
     },
     "row": {

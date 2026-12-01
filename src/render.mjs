@@ -12,8 +12,8 @@ const CORE_COLUMNS = ['spec', 'vectors', 'verifier', 'tests']
 export const LEGEND = 'found = a file-name rule matched (see METHOD.md). no match = the rule did not match; the thing may still exist under another name. '
   + 'unknown = no repository could be attributed to the author, the linked item is a gist (gists are not measured), the repository could not be reached without login, '
   + 'the comments could not be read in full, or its file list could not be read or was truncated. '
-  + '(corrected by hand) = a person made this cell by hand on the date shown, with a reason (data/corrections.json), instead of the rule. file by maker = the evidence file was written by the maker of this table. '
-  + 'ours = a format of the maker of this table. none known to us = we have not looked for readings of this row, or found none.'
+  + '(corrected manually) = this cell was set manually on the date shown, with a reason (data/corrections.json), instead of by the rule. file by maker = the evidence file was written by the maker of this table. '
+  + 'ours = a format of the maker of this table. not searched = we have not looked for readings of this row.'
 // The numbers in the caveat are checked against the benchmark by a test (test/docs.test.mjs).
 export const CAVEAT = 'Read a "no match" with care: on the repositories we did not tune the rules on (labelled by the maker), the rule found 3 of the 6 spec files that exist. See METHOD.md.'
 
@@ -22,7 +22,7 @@ export function disclosure(matrix) {
   const byHand = matrix.rows.filter((r) => !/^issue-\d+$/.test(r.id))
   const before = byHand.filter((r) => r.readBeforeByMaker).length
   return `Made by holistis, who has ${ours} formats in this table (marked ours) and reads specifications independently, which may become paid work. `
-    + `${byHand.length} rows were chosen by hand, each with a stated reason (data/extra-formats.json), and ${before} of them are formats the maker had read before choosing them; `
+    + `${byHand.length} rows were chosen by the maker, each with a stated reason (data/extra-formats.json), and ${before} of them are formats the maker had read before choosing them; `
     + 'the others come from a fixed rule on the x402 issues. We are one reader, not a neutral party.'
 }
 
@@ -37,7 +37,11 @@ export function headline(matrix) {
 export function notes(matrix) {
   const out = []
   const nf = matrix.selection.notFormats || []
-  if (nf.length) out.push(`Not shown because the issue is not a format proposal (the maker's judgement, data/exclusions.json): ${nf.map((x) => `${x.id} (${x.reason})`).join('; ')}.`)
+  const one = (x) => `${x.id} "${x.title}" by ${x.author}, ${x.url} (${x.reason})`
+  if (nf.length) {
+    out.push(`Not shown because the issue is not a format proposal (the maker's judgement, data/exclusions.json): ${nf.map(one).join('; ')}.`
+      + ' If you think one of them is a format proposal, open an issue and it comes back.')
+  }
   if ((matrix.warnings || []).length) out.push(`Warnings of this run: ${matrix.warnings.join('; ')}.`)
   return out
 }
@@ -52,14 +56,15 @@ function repoText(r, link) {
   return { text: 'none linked', href: null, note: '' }
 }
 
-const readerName = (x) => `${x.reader}${x.ours ? ' (maker of this table)' : ''}${x.kind === 'ran-authors-code' ? " (ran the format's own example, not an independent implementation)" : ''}`
-const cellLabel = (c) => (c.correction ? `${c.value} (corrected by hand${c.correctedOn ? ' on ' + c.correctedOn : ''}${c.byMaker ? ', file by maker' : ''})` : c.value)
+const KIND_NOTE = { 'tested-authors-code': " (tested the format's own checker with cases of their own)", 'ran-authors-code': " (ran the format's own example, not an independent implementation)" }
+const readerName = (x) => `${x.reader}${x.ours ? ' (maker of this table)' : ''}${KIND_NOTE[x.kind] || ''}`
+const cellLabel = (c) => (c.correction ? `${c.value} (corrected manually${c.correctedOn ? ' on ' + c.correctedOn : ''}${c.byMaker ? ', file by maker' : ''})` : c.value)
 const readersOf = (r) => r.readings.filter((x) => !x.byAuthor)
 
 function mdRow(r) {
   const link = safeUrl(r.sourceUrl)
   const name = link ? `[${md(r.name)}](${mdUrl(link)})` : md(r.name)
-  const readers = readersOf(r).map((x) => `${md(readerName(x))}${safeUrl(x.link) ? ` ([source](${mdUrl(x.link)}))` : ''}`).join('; ') || 'none known to us'
+  const readers = readersOf(r).map((x) => `${md(readerName(x))}${safeUrl(x.link) ? ` ([source](${mdUrl(x.link)}))` : ''}`).join('; ') || 'not searched'
   const repo = repoText(r, false)
   const cells = CORE_COLUMNS.map((k) => cellLabel(r.cells[k])).join(' | ')
   const repoCell = repo.text.startsWith('(') ? md(repo.text) : code(repo.text)
@@ -69,7 +74,7 @@ function mdRow(r) {
 export function toMarkdown(matrix) {
   return [
     '# x402 receipt format matrix', '',
-    `Measured on ${matrix.measuredOn}. Version ${matrix.version}. Every cell is a file-name rule on a public repository, or a dated hand correction that says so; read METHOD.md for what each column does and does not say.`, '',
+    `Measured on ${matrix.measuredOn}. Version ${matrix.version}. Every cell is a file-name rule on a public repository, or a dated manual correction that says so; read METHOD.md for what each column does and does not say.`, '',
     disclosure(matrix), '', CAVEAT, '', headline(matrix), '', ...notes(matrix).flatMap((n) => [n, '']),
     '| Format | Author | Repo | Spec | Vectors | Verifier | Tests | Readings by others, known to us |',
     '|---|---|---|---|---|---|---|---|',
@@ -90,7 +95,7 @@ td.unknown,.ours,footer,.mut{color:var(--mut)}
 
 function cellHtml(c) {
   const hint = (c.evidence && c.evidence.length ? 'e.g. ' + c.evidence.join(', ') : c.reason || '')
-    + (c.correction ? ' (corrected by hand: ' + c.correction + ')' : '') + (c.truncated ? ' (file list was truncated by GitHub)' : '')
+    + (c.correction ? ' (corrected manually: ' + c.correction + ')' : '') + (c.truncated ? ' (file list was truncated by GitHub)' : '')
   return `<td class="${esc(c.value.replace(' ', '-'))}" title="${esc(hint)}">${esc(cellLabel(c))}</td>`
 }
 
@@ -98,7 +103,7 @@ function rowHtml(r) {
   const link = safeUrl(r.sourceUrl)
   const repo = repoText(r, true)
   const repoCell = repo.href ? `<a href="${esc(repo.href)}">${esc(repo.text)}</a>${esc(repo.note)}` : esc(repo.text)
-  const readers = readersOf(r).map((x) => (safeUrl(x.link) ? `<a href="${esc(x.link)}">${esc(readerName(x))}</a>` : esc(readerName(x)))).join('; ') || 'none known to us'
+  const readers = readersOf(r).map((x) => (safeUrl(x.link) ? `<a href="${esc(x.link)}">${esc(readerName(x))}</a>` : esc(readerName(x)))).join('; ') || 'not searched'
   const head = link ? `<a href="${esc(link)}">${esc(r.name)}</a>` : esc(r.name)
   return `<tr><th scope="row">${head}${r.ours ? ' <span class="ours">(ours)</span>' : ''}</th><td>${esc(r.author)}</td><td>${repoCell}</td>`
     + `${CORE_COLUMNS.map((k) => cellHtml(r.cells[k])).join('')}<td>${readers}</td></tr>`
@@ -115,7 +120,7 @@ export function toHtml(matrix, { title = 'x402 receipt format matrix', citeAs = 
 <style>${STYLE}</style></head><body><main>
 <h1>${esc(title)}</h1>
 <p class="mut">Measured on ${esc(matrix.measuredOn)}. Version ${esc(matrix.version)}.
-Each cell is a file-name rule on a public GitHub repository, or a dated hand correction that says so. The rules are in <a href="../METHOD.md">METHOD.md</a>.
+Each cell is a file-name rule on a public GitHub repository, or a dated manual correction that says so. The rules are in <a href="../METHOD.md">METHOD.md</a>.
 Hover a cell for example evidence. Nothing here ranks or judges an author.</p>
 <p>${esc(disclosure(matrix))}</p>
 <p>${esc(CAVEAT)}</p>

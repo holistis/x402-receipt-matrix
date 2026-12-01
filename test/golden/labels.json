@@ -1,6 +1,6 @@
 {
-  "about": "Hand labels for the golden set. A person read each repository's file list and answered four questions, without looking at what the detectors say. true = the thing exists in the repository, false = it does not, null = not labelled (the reader could not tell). The 'tuning' set was read first and two rules were adjusted from it (rfc-named markdown counts as a spec; a file called test.* counts as a test). The 'holdout' set was labelled BEFORE those two adjustments and was not used to change any rule.",
-  "labelledBy": "holistis: one person, by hand, from the file lists in test/golden/trees",
+  "about": "Labels for the golden set. Each repository's file list was read and four questions were answered, without looking at what the detectors say. true = the thing exists in the repository, false = it does not, null = not labelled (the reader could not tell). The 'tuning' set was read first and two rules were adjusted from it (rfc-named markdown counts as a spec; a file called test.* counts as a test). The 'holdout' set was labelled BEFORE those two adjustments and was not used to change any rule.",
+  "labelledBy": "the maker's side (holistis), from the file lists in test/golden/trees",
   "labelledOn": "2026-11-30",
   "questions": {
     "spec": "Is there a document that specifies the format, beyond a README (SPEC.md, RFC files, a spec folder, numbered design documents of the format)?",

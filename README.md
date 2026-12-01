@@ -1,13 +1,13 @@
 # x402 receipt format matrix
 
 Which x402 receipt, delivery, dispute and escrow proposals can a stranger check? For each proposal: is there a specification file,
-test vectors, a verifier, tests, and which independent readings do we know of. Every cell is a file-name rule on a public repository, or a dated hand correction that says so, with a path you can look at.
+test vectors, a verifier, tests, and which independent readings do we know of. Every cell is a file-name rule on a public repository, or a dated manual correction that says so, with a path you can look at.
 
-Status: version 0.1.0, not yet published. Start with [out/MATRIX.md](out/MATRIX.md) (or out/index.html), then [METHOD.md](METHOD.md) for what a cell does and does not say.
+Status: version 0.1.0, first public version (1 December 2026). Start with [out/MATRIX.md](out/MATRIX.md) (or out/index.html), then [METHOD.md](METHOD.md) for what a cell does and does not say.
 
 ## Who makes it
 Made by holistis, who has formats in this table (marked ours) and reads specifications independently, which may become paid work.
-The rows that are not x402 issues were chosen by hand, each with a stated reason. We are one reader, not a neutral party: independent of each format's author, not neutral.
+The rows that are not x402 issues were chosen by the maker, each with a stated reason. We are one reader, not a neutral party: independent of each format's author, not neutral.
 
 ## What it is not
 It does not rank or judge anyone, it does not run anyone's code, and a "no match" is only "no match by a file-name rule". On the repositories we did not tune the rules on, the rule found 3 of the 6 spec files that exist.
@@ -33,7 +33,7 @@ What a stranger can always do: check a cell by hand with its example paths, and 
 | ARCHITECTURE.md | how it works and why, for the next maintainer |
 | CONTRIBUTING.md | the rules |
 
-## A wrong cell, a missing repository, or a row you would rather not be in?
-Open an issue with the repository, the column and a path that proves it, or say where your code lives, or say you want the row removed. We correct, attribute or remove in public, with the date.
+## A wrong cell, a missing repository, a reading listed for you, or a row you would rather not be in?
+Open an issue with the repository, the column and a path that proves it, or say where your code lives, or say you want the row or a reading removed or corrected. We correct, attribute or remove in public, with the date. A removal takes the row off the page and out of the data; the git history of this repository still contains earlier versions.
 
 Cite as: github.com/holistis/x402-receipt-matrix. MIT licence.

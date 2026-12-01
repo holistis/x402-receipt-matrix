@@ -15,13 +15,13 @@ Rows are in issue order, the first column of facts is the repository, and no sta
 ## Who makes it
 
 The maker of this table is holistis. holistis has formats in the table (marked ours), reads specifications independently, and may offer that as paid work.
-The five rows that are not x402 issues were chosen by hand, each with a stated reason (data/extra-formats.json); before this table existed we had read three of them.
+The five rows that are not x402 issues were chosen by the maker, each with a stated reason (data/extra-formats.json); before this table existed we had read three of them.
 We are one reader, not a neutral party: the table says "independent of each format's author", never "neutral". Our own readings are marked "maker of this table".
 Evidence that the maker wrote (a vector file in someone else's repository, for example) is marked "file by maker" in the cell.
 
 ## What a value means
 
-- found: a file-name rule matched (the rules are below), or a dated hand correction says so. The cell carries up to three example paths, so you can check it yourself.
+- found: a file-name rule matched (the rules are below), or a dated manual correction says so. The cell carries up to three example paths, so you can check it yourself.
 - no match: the rule did not match. The thing may still exist under another name (a spec called action-receipt.md is missed).
 - unknown: no repository could be attributed to the author, the linked item is a gist (gists are not measured), the repository is a fork, it could not be reached without login (deleted, renamed or private; we cannot tell which), its file list was truncated by GitHub, or its file tree could not be read.
 
@@ -36,7 +36,7 @@ Every issue that matches is shown; a cap of 60 is only a safety net, and the pag
 A word like "trust", "reputation" or a bare "proof" is not in the theme: those titles are mostly about identity or scoring, not about a receipt format.
 The rule is a keyword rule on titles, so it also lets in a title that is not really a format; the author can ask to be removed, and the maker removes clear non-formats and lists them (see Removal).
 The threshold of 8 comments is a choice, not a measure of quality: it keeps the table to proposals that were discussed. The page says how many issues have a matching title at any number of comments, so you can see how many the threshold leaves out. The comment count itself is not part of the output.
-Five formats from elsewhere are added by hand (data/extra-formats.json), each with a reason, because they are discussed in the community but are not x402 issues.
+Five formats from elsewhere are added by the maker (data/extra-formats.json), each with a reason, because they are discussed in the community but are not x402 issues.
 
 ## Which repository belongs to a proposal
 
@@ -76,26 +76,26 @@ The licence field of the repository, or a LICENSE or COPYING file in the root.
 ## Corrections, attributions and removal on request
 
 Corrections. An author or a reader can correct a cell: add an entry to data/corrections.json with a column, a date, a reason and, for a "found", a path. The path must exist in the real file tree of the repository.
-A correction with result "no match" retracts a wrong "found" and needs no path. A corrected cell says "corrected by hand on <date>" on the page, and "file by maker" when the evidence was written by the maker of this table.
+A correction with result "no match" retracts a wrong "found" and needs no path. A corrected cell says "corrected manually on <date>" on the page, and "file by maker" when the evidence was written by the maker of this table.
 Two corrections for one cell, or a correction that points at nothing, stop a strict run. A lenient run (the weekly refresh) skips a correction whose file has disappeared, keeps the value the rule gives, and says so under Warnings on the page, so a third party cannot stop the refresh by renaming a file.
 
 Attribution. If a row is unknown because the repository belongs to another account, the author can say where the code lives: an entry in data/attributions.json with the repository and a link to a public GitHub issue, pull request or comment that the author wrote and that names the repository.
 Every run reads that statement again. If it was written by someone else, does not name the repository, or is gone, a strict run stops and a lenient run ignores the attribution and warns. A repository of a standards or platform account (for example x402-foundation) cannot be attributed. The row says it was confirmed in public.
 
 Removal. Two kinds, both in data/exclusions.json and both dated. A "request" removes a row because its author asked, and needs a link to a public statement by that author; it is checked like an attribution. A "not-a-format" removal is the maker of this table judging that an issue is not a format proposal (a question, a letter, an issue about someone else's format); it needs no statement from the author, and the page lists every such removal with its reason so the judgement can be disputed.
-A row of the hand-chosen set can be removed the same way, together with its readings. The page counts the rows removed on request.
+A row of the maker-chosen set can be removed the same way, together with its readings. The page counts the rows removed on request.
 
 All of this is public and dated. An entry that no longer matches a row stops a strict run.
 
 ## Independent readings
 
-data/readings.json lists readings we know of: who, when, what they did, what kind it was, with a link. The kind is reimplementation (the reader wrote their own code and shared none with the format), recomputed (the reader recomputed the vectors with another library or tool), or ran-authors-code (the reader ran the format's own example).
-A reading is independent when the reader is not the author of the format, is not the owner of the measured repository, and did not just run the author's own code: running someone's example checks their code, not their format. Such a reading is still listed, with that label.
-The page says how many rows have one, and how many of those are not by the maker of this table. It is a list of what we know, not of what exists; absence means "none known to us".
+data/readings.json lists readings we know of: who, when, what they did, what kind it was, with a link. The kind is reimplementation (the reader wrote their own code and shared none with the format), recomputed (the reader recomputed the vectors with another library or tool), tested-authors-code (the reader ran the author's own checker with test cases of their own, which finds faults in the checker), or ran-authors-code (the reader only ran the format's own example).
+A reading is independent when the reader is not the author of the format, is not the owner of the measured repository, and did not just run the author's own example: running someone's example checks their code, not their format. Such a reading is still listed, with that label. A reading that is listed for you, and that you want corrected or removed, can be taken up in an issue like a row.
+The page says how many rows have one, and how many of those are not by the maker of this table. It is a list of what we know, not of what exists; a row with no reading says "not searched": we have not looked for readings of it, so it says nothing about whether anyone read it.
 
 ## Benchmark of the detectors
 
-Fifteen repositories were read by one person (the maker of this table, from file lists) who answered four questions for each (is there a spec, vectors, a verifier, tests), without looking at what the detectors say.
+Fifteen repositories were read once by the maker's side (not by an outside labeller), from their file lists, answering four questions for each (is there a spec, vectors, a verifier, tests), without looking at what the detectors say.
 Six were read first (tuning) and two rules were adjusted from them. Nine were labelled before those adjustments and used to change nothing (holdout); the git history cannot show that order, so take it as our statement.
 The labels are in test/golden/labels.json, the file lists in test/golden/trees. This block is generated by `node tools/benchmark.mjs --write` and a test fails when it is stale.
 
@@ -114,7 +114,7 @@ The labels are in test/golden/labels.json, the file lists in test/golden/trees. 
 | holdout | all | 1.00 | 0.75 | 28 / 35 |
 
 Missed (the thing exists, the name rule did not match): jsuich/x402-action-receipt spec; jsuich/x402-action-receipt tests; bosonprotocol/x402-escrow-schema spec; pact-spec/spec spec; pact-spec/spec verifier; nighshift-labs/consent-receipt verifier; nirium-protocol/nirium vectors.
-False hits (the rule matched, the person says it does not exist): none.
+False hits (the rule matched, the label says it does not exist): none.
 <!-- benchmark:end -->
 
 Reading the table: precision is how often a found is right; recall is how often a thing that exists is found. On the holdout the rules never claimed a thing that is not there, and missed a part of what is.
@@ -126,7 +126,7 @@ Both are limits of a name rule. They are the reason for the three values and the
 - Names decide, not content. A file called vectors.json that holds no vectors is found, and a folder called vector-tiles counts as vectors. A verification page in html counts as a verifier.
 - The tree listing of a very large repository can be truncated by GitHub; such a cell is then unknown, not "no match".
 - Only public GitHub repositories are looked at. A proposal whose code lives elsewhere (or in a gist) is unknown.
-- The golden set is small (15 repositories), was chosen from the matrix itself and was labelled by one person (holistis) reading file lists. The holdout has only two repositories without a spec, so how often a spec is claimed wrongly is tested weakly.
+- The golden set is small (15 repositories), was chosen from the matrix itself and was labelled by the maker's side (holistis) reading file lists. The holdout has only two repositories without a spec, so how often a spec is claimed wrongly is tested weakly.
 - The author's own comments are read up to ten pages of 100. If a page cannot be read, or an issue has more comments than that, the row is unknown with the reason "the comments could not be read in full", not "no repository found".
 - A reading list is only what we know.
 

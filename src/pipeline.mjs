@@ -61,7 +61,9 @@ export async function runPipeline({ client, issues, extra: allExtra, corrections
     measurements[e.id] = await measureProposalRepo(client, e.repo, Date.parse(now), options)
   }
   staleOverrides({ corrections, attributions, measurements, ids: new Set(proposals.map(rowNumber)), lenient, warn })
-  const notFormats = standing.filter((x) => x.kind === 'not-a-format').map((x) => ({ id: x.id, reason: x.reason }))
+  const issueOf = (id) => issues.find((i) => rowNumber(i) === id) || {}
+  const describe = (x) => ({ id: x.id, title: issueOf(x.id).t || '', author: issueOf(x.id).a || '', url: `https://github.com/x402-foundation/x402/issues/${x.id.slice(6)}`, reason: x.reason })
+  const notFormats = standing.filter((x) => x.kind === 'not-a-format').map(describe)
   const seen = { titleMatches: countTitleMatches(issues), matched: countMatching(issues), removedOnRequest: standing.filter((x) => x.kind === 'request').length, notFormats, warnings }
   const matrix = buildMatrix({ proposals, extra, measurements, readings, measuredOn: now.slice(0, 10), seen })
   return { proposals, measurements, matrix }

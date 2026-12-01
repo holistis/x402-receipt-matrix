@@ -68,14 +68,14 @@ test('the page says who made it, that the maker has formats in it, and what a no
   assert.ok(LEGEND.includes('no match'))
 })
 
-test('a gist row says it is a gist, a row with no link says none linked, a hand correction by the maker is marked', () => {
+test('a gist row says it is a gist, a row with no link says none linked, a manual correction by the maker is marked', () => {
   const gist = buildMatrix({ proposals: [{ ...proposal, repo: null, repoLinked: null, linkedGist: true }], extra: [], measurements: {}, readings: [], measuredOn: '2026-11-30' })
   assert.ok(toMarkdown(gist).includes('linked: a gist, not measured'))
   const none = buildMatrix({ proposals: [{ ...proposal, repo: null, repoLinked: null }], extra: [], measurements: {}, readings: [], measuredOn: '2026-11-30' })
   assert.ok(toMarkdown(none).includes('none linked'))
   const own = applyCorrections(measured(['v/a.json']), ['v/a.json'], [{ id: 'x', column: 'vectors', evidencePath: 'v/a.json', reason: 'written by the maker', byMaker: true }])
   const text = toMarkdown(matrixWith(own)) + toHtml(matrixWith(own))
-  assert.ok(text.includes('found (corrected by hand, file by maker)'))
+  assert.ok(text.includes('found (corrected manually, file by maker)'))
 })
 
 test('invisible and bidi characters in outside text do not reach the page, and the page links METHOD.md in a way that works from out/', () => {
@@ -93,20 +93,22 @@ test('a link option that is not https falls back to the default, so a page optio
   assert.ok(html.includes('href="https://github.com/holistis/x402-receipt-matrix/issues"'))
 })
 
-test('the page lists what was left out and what the run could not do, a hand correction shows its date, an attributed row says so, and a link-like repo name cannot become a link', () => {
+const dave7 = { id: 'issue-7', title: 'Is this a format?', author: 'dave', url: 'https://github.com/x402-foundation/x402/issues/7', reason: 'a question, not a format proposal' }
+
+test('the page lists what was left out and what the run could not do, a manual correction shows its date, an attributed row says so, and a link-like repo name cannot become a link', () => {
   const corrected = applyCorrections(measured(['x/SPEC.md']), ['x/SPEC.md'], [{ id: 'issue-1', column: 'spec', evidencePath: 'x/SPEC.md', reason: 'a spec in a folder', date: '2026-11-30' }])
   const m = buildMatrix({
     proposals: [{ ...proposal, repoOwnership: 'confirmed in public', repoSource: 'confirmed in public: https://github.com/x402-foundation/x402/issues/1#issuecomment-2' }], extra: [],
     measurements: { 'issue-1': corrected }, readings: [], measuredOn: '2026-12-01',
-    seen: { titleMatches: 9, matched: 4, removedOnRequest: 0, notFormats: [{ id: 'issue-7', reason: 'a question, not a format proposal' }], warnings: ['correction issue-1 spec: path gone.md is not in the file tree'] },
+    seen: { titleMatches: 9, matched: 4, removedOnRequest: 0, notFormats: [dave7], warnings: ['correction issue-1 spec: path gone.md is not in the file tree'] },
   })
   for (const text of [toMarkdown(m), toHtml(m)]) {
-    assert.ok(text.includes('issue-7 (a question, not a format proposal)'), 'not-a-format list')
+    assert.ok(text.includes('issue-7 "Is this a format?" by dave, https://github.com/x402-foundation/x402/issues/7 (a question, not a format proposal)') || text.includes('issue-7 &quot;Is this a format?&quot; by dave'), 'not-a-format list')
     assert.ok(text.includes('Warnings of this run: correction issue-1 spec'), 'warnings')
-    assert.ok(text.includes('found (corrected by hand on 2026-11-30)'), 'date on a correction')
+    assert.ok(text.includes('found (corrected manually on 2026-11-30)'), 'date on a correction')
     assert.ok(text.includes('confirmed in public by the author'), 'attribution says where it came from')
     assert.ok(text.includes('9 issues have a title that matches the selection rule; 4 of them have at least 8 comments'), 'the threshold is disclosed')
-    assert.ok(text.includes('none known to us'))
+    assert.ok(text.includes('not searched'))
   }
   const evil = buildMatrix({ proposals: [{ ...proposal, repo: 'www.evil.example/x', repoLinked: 'www.evil.example/x' }], extra: [], measurements: {}, readings: [], measuredOn: '2026-12-01' })
   assert.ok(toMarkdown(evil).includes('`www.evil.example/x`'), 'a repository name is shown as code, which no Markdown renderer turns into a link')

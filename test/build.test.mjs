@@ -75,7 +75,7 @@ test('a correction shows in the cell and in the hover text; a correction whose p
   const row = buildMatrix({ proposals: [proposal()], extra: [], measurements: { 'issue-1': ok }, readings: [], measuredOn: '2026-11-30' }).rows[0]
   assert.equal(row.cells.spec.value, 'found')
   assert.equal(row.cells.spec.correction, 'the spec has another name')
-  assert.ok(toHtml(buildMatrix({ proposals: [proposal()], extra: [], measurements: { 'issue-1': ok }, readings: [], measuredOn: '2026-11-30' })).includes('corrected by hand'))
+  assert.ok(toHtml(buildMatrix({ proposals: [proposal()], extra: [], measurements: { 'issue-1': ok }, readings: [], measuredOn: '2026-11-30' })).includes('corrected manually'))
 })
 
 test('measureProposalRepo: not found, unreadable tree, notMeasured reason, and a path prefix for a monorepo', async () => {
@@ -104,7 +104,7 @@ test('a reader who only ran the author\'s own example is shown but does not coun
   assert.equal(real.summary.withIndependentReading, 1)
 })
 
-test('a truncated file list keeps a hand correction, a readable row is one where at least one question was answered, and the owner of the repository counts as the author', () => {
+test('a truncated file list keeps a manual correction, a readable row is one where at least one question was answered, and the owner of the repository counts as the author', () => {
   const truncatedWithRetraction = applyCorrections(measured(['README.md'], { truncated: true }), ['README.md'], [{ id: 'x', column: 'spec', result: 'no match', reason: 'a long enough reason', date: '2026-12-01' }])
   const row = build({ measurements: { 'issue-1': truncatedWithRetraction } }).rows[0]
   assert.equal(row.cells.spec.value, 'no match')

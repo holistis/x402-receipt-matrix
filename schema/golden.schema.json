@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Hand labels of the golden set (test/golden/labels.json)",
+  "title": "Labels of the golden set (test/golden/labels.json)",
   "type": "object",
   "additionalProperties": false,
   "required": ["about", "labelledBy", "labelledOn", "questions", "repos"],

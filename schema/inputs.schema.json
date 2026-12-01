@@ -12,7 +12,7 @@
     },
     "reading": {
       "type": "object", "additionalProperties": false, "required": ["format", "reader", "ours", "kind", "date", "what", "link"],
-      "properties": { "format": { "type": "string" }, "reader": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$" }, "ours": { "type": "boolean" }, "kind": { "enum": ["reimplementation", "recomputed", "ran-authors-code"] }, "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$" }, "what": { "type": "string", "minLength": 20 }, "link": { "type": "string", "pattern": "^https://" } }
+      "properties": { "format": { "type": "string" }, "reader": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$" }, "ours": { "type": "boolean" }, "kind": { "enum": ["reimplementation", "recomputed", "tested-authors-code", "ran-authors-code"] }, "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$" }, "what": { "type": "string", "minLength": 20 }, "link": { "type": "string", "pattern": "^https://" } }
     },
     "correction": {
       "type": "object", "additionalProperties": false, "required": ["id", "column", "reason", "by", "date"],
