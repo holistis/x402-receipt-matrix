@@ -9,7 +9,28 @@ import { meta } from './helpers.mjs'
 const NOW = Date.parse('2026-11-30T00:00:00Z')
 const measured = (paths, over = {}) => ({ repo: 'a/b', found: true, treeReadable: true, truncated: false, fork: false, ...measureRepo(paths, meta(), NOW), ...over })
 const proposal = { n: 1, t: 'A format', a: 'alice', c: 10, s: 'open', d: '2026-11-01', repo: 'alice/b', repoLinked: 'alice/b', repoOwnership: 'same account', repoSource: 'x' }
-const matrixWith = (m, readings = []) => buildMatrix({ proposals: [proposal], extra: [], measurements: { 'issue-1': m }, readings, measuredOn: '2026-11-30' })
+const matrixWith = (m, readings = [], confirmations = []) => buildMatrix({ proposals: [proposal], extra: [], measurements: { 'issue-1': m }, readings, confirmations, measuredOn: '2026-11-30' })
+
+test('a confirmation by the maker shows in the Markdown and on the page; a link only when it is https; nothing from outside can break out', () => {
+  const c = { format: 'issue-1', by: 'alice', date: '2026-12-01', what: 'Said the row is accurate and asked us to keep it.', link: 'https://x.test/a(b)c', where: 'members <only> channel & more' }
+  const m = matrixWith(measured(['SPEC.md']), [], [c])
+  const md = toMarkdown(m)
+  const html = toHtml(m)
+  assert.ok(md.includes('confirmed by its maker: alice, 2026-12-01, [source](https://x.test/a%28b%29c), members \\<only\\> channel & more'))
+  assert.ok(html.includes('confirmed by its maker: alice, 2026-12-01, <a href="https://x.test/a(b)c">source</a>, members &lt;only&gt; channel &amp; more'))
+  assert.equal(html.includes('<only>'), false)
+  const plain = matrixWith(measured(['SPEC.md']))
+  assert.equal(toMarkdown(plain).includes('confirmed by its maker: '), false)
+  assert.equal(toHtml(plain).includes('confirmed by its maker: '), false)
+  const unsafe = matrixWith(measured(['SPEC.md']), [], [{ ...c, link: 'javascript:alert(1)' }])
+  assert.equal(toMarkdown(unsafe).includes('[source]'), false)
+  assert.equal(toHtml(unsafe).includes('javascript:'), false)
+})
+
+test('the headline and the legend carry the number of confirmed rows and say what a confirmation is', () => {
+  assert.ok(LEGEND.includes('confirmed by its maker = '))
+  assert.ok(LEGEND.includes('members-only channel cannot be checked by a stranger'))
+})
 
 test('a link with parentheses cannot break out of the Markdown link', () => {
   const m = matrixWith(measured(['SPEC.md']), [{ format: 'issue-1', reader: 'bob', ours: false, date: '2026-11', what: 'x', link: 'https://x.test/a(b)c' }])

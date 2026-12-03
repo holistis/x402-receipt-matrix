@@ -16,7 +16,7 @@ export function validMoment(v) {
 const LOGIN = /^[A-Za-z0-9][A-Za-z0-9-]*$/
 const firstDuplicate = (keys) => keys.find((k, i) => keys.indexOf(k) !== i)
 
-export function assertInputs({ rowIds, extra, readings, corrections, attributions, exclusions }) {
+export function assertInputs({ rowIds, extra, readings, corrections, attributions, exclusions, confirmations = [] }) {
   const dup = firstDuplicate(rowIds)
   if (dup) throw new Error(`two rows have the id ${dup}`)
   for (const e of extra) if (/^issue-\d+$/.test(e.id)) throw new Error(`an extra format may not use the issue id ${e.id}`)
@@ -27,6 +27,15 @@ export function assertInputs({ rowIds, extra, readings, corrections, attribution
   }
   const same = firstDuplicate(readings.map((r) => `${r.format} ${String(r.reader).toLowerCase()} ${r.link}`))
   if (same) throw new Error(`the same reading is listed twice: ${same}`)
+  for (const c of confirmations) {
+    if (typeof c.by !== 'string' || !LOGIN.test(c.by)) throw new Error(`confirmation of ${c.format}: "${c.by}" is not a plain account name`)
+    if (!rowIds.includes(c.format)) throw new Error(`confirmation of ${c.format} does not match a row of the table`)
+    if (typeof c.link !== 'string' || !/^https:\/\//.test(c.link)) throw new Error(`confirmation of ${c.format}: the link must be an https address`)
+    if (typeof c.where !== 'string' || c.where.trim().length < 3) throw new Error(`confirmation of ${c.format}: say where the statement was made (for example a members-only channel)`)
+    try { validMoment(`${c.date}T00:00:00Z`) } catch { throw new Error(`confirmation of ${c.format}: "${c.date}" is not a calendar date like 2026-12-01`) }
+  }
+  const sameConfirmation = firstDuplicate(confirmations.map((c) => `${c.format} ${String(c.by).toLowerCase()} ${c.link}`))
+  if (sameConfirmation) throw new Error(`the same confirmation is listed twice: ${sameConfirmation}`)
   for (const a of attributions) {
     if (typeof a.repo !== 'string' || !/^[A-Za-z0-9-]+\/[A-Za-z0-9_.-]+$/.test(a.repo) || typeof a.evidenceUrl !== 'string') throw new Error(`attribution ${a.id}: needs a repo like owner/name and an evidenceUrl`)
     if (isIgnoredOwner(a.repo.split('/')[0])) throw new Error(`attribution ${a.id}: ${a.repo} belongs to a standards or platform account, not to the author`)

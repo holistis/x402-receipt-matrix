@@ -48,7 +48,8 @@
     "readable": 18,
     "unknown": 14,
     "withIndependentReading": 5,
-    "withIndependentReadingNotByUs": 2
+    "withIndependentReadingNotByUs": 2,
+    "withConfirmationByMaker": 1
   },
   "warnings": [],
   "rows": [
@@ -100,7 +101,8 @@
           "reason": "the linked repository belongs to another account, so it is not attributed to the author"
         }
       },
-      "readings": []
+      "readings": [],
+      "confirmations": []
     },
     {
       "id": "issue-1195",
@@ -167,7 +169,8 @@
           "truncated": false
         }
       },
-      "readings": []
+      "readings": [],
+      "confirmations": []
     },
     {
       "id": "issue-1802",
@@ -231,7 +234,8 @@
           "truncated": false
         }
       },
-      "readings": []
+      "readings": [],
+      "confirmations": []
     },
     {
       "id": "issue-1921",
@@ -281,7 +285,8 @@
           "reason": "no repository found in the proposal or in the author's own comments"
         }
       },
-      "readings": []
+      "readings": [],
+      "confirmations": []
     },
     {
       "id": "issue-2222",
@@ -340,7 +345,8 @@
           "truncated": false
         }
       },
-      "readings": []
+      "readings": [],
+      "confirmations": []
     },
     {
       "id": "issue-2332",
@@ -415,7 +421,8 @@
           "truncated": false
         }
       },
-      "readings": []
+      "readings": [],
+      "confirmations": []
     },
     {
       "id": "issue-2357",
@@ -465,7 +472,8 @@
           "reason": "no repository found in the proposal or in the author's own comments"
         }
       },
-      "readings": []
+      "readings": [],
+      "confirmations": []
     },
     {
       "id": "issue-2648",
@@ -540,7 +548,8 @@
           "truncated": false
         }
       },
-      "readings": []
+      "readings": [],
+      "confirmations": []
     },
     {
       "id": "issue-2696",
@@ -590,7 +599,8 @@
           "reason": "no repository found in the proposal or in the author's own comments"
         }
       },
-      "readings": []
+      "readings": [],
+      "confirmations": []
     },
     {
       "id": "issue-2734",
@@ -640,7 +650,8 @@
           "reason": "the linked repository belongs to another account, so it is not attributed to the author"
         }
       },
-      "readings": []
+      "readings": [],
+      "confirmations": []
     },
     {
       "id": "issue-2740",
@@ -690,7 +701,8 @@
           "reason": "not reachable without login (deleted, renamed or private)"
         }
       },
-      "readings": []
+      "readings": [],
+      "confirmations": []
     },
     {
       "id": "issue-2833",
@@ -757,7 +769,8 @@
           "truncated": false
         }
       },
-      "readings": []
+      "readings": [],
+      "confirmations": []
     },
     {
       "id": "issue-2887",
@@ -807,7 +820,8 @@
           "reason": "the linked repository belongs to another account, so it is not attributed to the author"
         }
       },
-      "readings": []
+      "readings": [],
+      "confirmations": []
     },
     {
       "id": "issue-2906",
@@ -878,7 +892,8 @@
           "truncated": false
         }
       },
-      "readings": []
+      "readings": [],
+      "confirmations": []
     },
     {
       "id": "issue-2922",
@@ -945,7 +960,8 @@
           "truncated": false
         }
       },
-      "readings": []
+      "readings": [],
+      "confirmations": []
     },
     {
       "id": "issue-3065",
@@ -1015,7 +1031,8 @@
           "truncated": false
         }
       },
-      "readings": []
+      "readings": [],
+      "confirmations": []
     },
     {
       "id": "issue-3230",
@@ -1090,7 +1107,8 @@
           "truncated": false
         }
       },
-      "readings": []
+      "readings": [],
+      "confirmations": []
     },
     {
       "id": "issue-3234",
@@ -1158,7 +1176,8 @@
           "truncated": false
         }
       },
-      "readings": []
+      "readings": [],
+      "confirmations": []
     },
     {
       "id": "issue-3379",
@@ -1232,7 +1251,8 @@
           "truncated": false
         }
       },
-      "readings": []
+      "readings": [],
+      "confirmations": []
     },
     {
       "id": "issue-3389",
@@ -1282,7 +1302,8 @@
           "reason": "not reachable without login (deleted, renamed or private)"
         }
       },
-      "readings": []
+      "readings": [],
+      "confirmations": []
     },
     {
       "id": "issue-3500",
@@ -1343,7 +1364,8 @@
           "truncated": false
         }
       },
-      "readings": []
+      "readings": [],
+      "confirmations": []
     },
     {
       "id": "issue-3758",
@@ -1396,7 +1418,8 @@
           "reason": "the repository is a fork, so most of its files are someone else's"
         }
       },
-      "readings": []
+      "readings": [],
+      "confirmations": []
     },
     {
       "id": "issue-4116",
@@ -1446,7 +1469,8 @@
           "reason": "no repository found in the proposal or in the author's own comments"
         }
       },
-      "readings": []
+      "readings": [],
+      "confirmations": []
     },
     {
       "id": "issue-4127",
@@ -1496,7 +1520,8 @@
           "reason": "no repository found in the proposal or in the author's own comments"
         }
       },
-      "readings": []
+      "readings": [],
+      "confirmations": []
     },
     {
       "id": "issue-4324",
@@ -1546,7 +1571,8 @@
           "reason": "the linked repository belongs to another account, so it is not attributed to the author"
         }
       },
-      "readings": []
+      "readings": [],
+      "confirmations": []
     },
     {
       "id": "issue-4390",
@@ -1614,7 +1640,8 @@
           "truncated": false
         }
       },
-      "readings": []
+      "readings": [],
+      "confirmations": []
     },
     {
       "id": "issue-4457",
@@ -1664,7 +1691,8 @@
           "reason": "no repository found in the proposal or in the author's own comments"
         }
       },
-      "readings": []
+      "readings": [],
+      "confirmations": []
     },
     {
       "id": "decision-record",
@@ -1743,6 +1771,15 @@
           "kind": "reimplementation",
           "byAuthor": false,
           "independent": true
+        }
+      ],
+      "confirmations": [
+        {
+          "by": "jrosgren",
+          "date": "2026-12-01",
+          "what": "Said that the row in this table is accurate and asked us to keep it; on 2026-12-03 agreed that it is marked as confirmed by him, with the date and a link.",
+          "link": "https://x402workspace.slack.com/archives/C0C6Z28KJRF/p1796129701372629?thread_ts=1794912614.566779&cid=C0C6Z28KJRF",
+          "where": "x402 community Slack, members only"
         }
       ]
     },
@@ -1839,7 +1876,8 @@
           "byAuthor": false,
           "independent": false
         }
-      ]
+      ],
+      "confirmations": []
     },
     {
       "id": "holistis-rejection-receipt",
@@ -1912,7 +1950,8 @@
           "byAuthor": false,
           "independent": true
         }
-      ]
+      ],
+      "confirmations": []
     },
     {
       "id": "nirium-audit",
@@ -1996,7 +2035,8 @@
           "byAuthor": false,
           "independent": true
         }
-      ]
+      ],
+      "confirmations": []
     },
     {
       "id": "sycee-refusal",
@@ -2083,7 +2123,8 @@
           "byAuthor": false,
           "independent": true
         }
-      ]
+      ],
+      "confirmations": []
     }
   ]
 }

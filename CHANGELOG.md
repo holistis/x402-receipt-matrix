@@ -3,6 +3,7 @@
 ## 0.1.0 (unreleased)
 - First version: every x402 issue whose title matches the selection rule (plus five formats from elsewhere, each with a stated reason), attribution of repositories, file-name rules for spec, vectors, verifier, tests, CI and licence,
   manual corrections with evidence paths (and retractions), independent readings, Markdown and HTML output, schema for outputs and inputs.
+- Confirmations by makers (RFC 003): data/confirmations.json, shown on the row as "confirmed by its maker" with who, when, where it was said and a link; only the author of the row or the owner of its repository counts.
 - Benchmark of the rules against labels of 15 repositories (one labeller): no false hits on the holdout, 28 of 35 labelled cells agree.
 - Snapshots with conditional requests: a repeat run makes few real requests, most are free.
 - Our own review rounds (three reviewers with different questions: fairness, reasons to reject, strange input; these are internal reviews, not outside verification) found and led to fixes for: a gist read as a deleted repository, a headline that counted our own readings as independent,

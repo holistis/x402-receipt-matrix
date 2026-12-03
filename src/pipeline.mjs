@@ -30,16 +30,23 @@ const rowNumber = (p) => `issue-${p.n}`
 // Everything the exclusions need to know: who wrote each row the rule selects, and who made each hand-chosen format.
 const authorsOf = (issues, extra) => ({ ...Object.fromEntries(selectProposals(issues).map((p) => [rowNumber(p), p.a])), ...Object.fromEntries(extra.map((e) => [e.id, e.author])) })
 
-export async function runPipeline({ client, issues, extra: allExtra, corrections: allCorrections, readings: allReadings, now, attributions: allAttributions = [], exclusions: allExclusions = [], lenient = false }) {
+export async function runPipeline({
+  client, issues, extra: allExtra, corrections: allCorrections, readings: allReadings, now,
+  attributions: allAttributions = [], exclusions: allExclusions = [], confirmations: allConfirmations = [], lenient = false,
+}) {
   const warnings = []
   const warn = (message) => warnings.push(message)
-  assertInputs({ rowIds: [...selectProposals(issues).map(rowNumber), ...allExtra.map((e) => e.id)], extra: allExtra, readings: allReadings, corrections: allCorrections, attributions: allAttributions, exclusions: allExclusions })
+  assertInputs({
+    rowIds: [...selectProposals(issues).map(rowNumber), ...allExtra.map((e) => e.id)], extra: allExtra, readings: allReadings,
+    corrections: allCorrections, attributions: allAttributions, exclusions: allExclusions, confirmations: allConfirmations,
+  })
   const standing = await standingExclusions({ client, exclusions: allExclusions, authors: authorsOf(issues, allExtra), lenient, warn })
   const gone = new Set(standing.map((x) => x.id))
   const extra = allExtra.filter((e) => !gone.has(e.id))
   const keep = (x) => !gone.has(x.id)
   const [corrections, attributions] = [allCorrections.filter(keep), allAttributions.filter(keep)]
   const readings = allReadings.filter((r) => !gone.has(r.format))
+  const confirmations = allConfirmations.filter((c) => !gone.has(c.format))
   const selected = selectProposals(issues, undefined, [...gone])
   if (selected.length === 0) throw new Error('no issue was selected: refusing to write an empty matrix (is data/issues.json empty, or the rule too narrow?)')
   const proposals = []
@@ -65,6 +72,6 @@ export async function runPipeline({ client, issues, extra: allExtra, corrections
   const describe = (x) => ({ id: x.id, title: issueOf(x.id).t || '', author: issueOf(x.id).a || '', url: `https://github.com/x402-foundation/x402/issues/${x.id.slice(6)}`, reason: x.reason })
   const notFormats = standing.filter((x) => x.kind === 'not-a-format').map(describe)
   const seen = { titleMatches: countTitleMatches(issues), matched: countMatching(issues), removedOnRequest: standing.filter((x) => x.kind === 'request').length, notFormats, warnings }
-  const matrix = buildMatrix({ proposals, extra, measurements, readings, measuredOn: now.slice(0, 10), seen })
+  const matrix = buildMatrix({ proposals, extra, measurements, readings, confirmations, measuredOn: now.slice(0, 10), seen })
   return { proposals, measurements, matrix }
 }

@@ -87,6 +87,11 @@ A row of the maker-chosen set can be removed the same way, together with its rea
 
 All of this is public and dated. An entry that no longer matches a row stops a strict run.
 
+## Confirmation by a maker
+
+data/confirmations.json lists what the maker of a format told us about its row. An entry names the row, who said it (the author of the row or the owner of its repository, nobody else), the date, what was said, where it was said and an https link. The row then shows "confirmed by its maker" with those details.
+It is not a reading and not a verdict: it says the maker looked at our row and agrees with what the rules found. A statement in a members-only channel cannot be checked by a stranger, and the entry says where it was made. An entry from anyone but the maker stops a strict run, and the maker can ask for an entry to be changed or removed in public, like any other input.
+
 ## Independent readings
 
 data/readings.json lists readings we know of: who, when, what they did, what kind it was, with a link. The kind is reimplementation (the reader wrote their own code and shared none with the format), recomputed (the reader recomputed the vectors with another library or tool), tested-authors-code (the reader ran the author's own checker with test cases of their own, which finds faults in the checker), or ran-authors-code (the reader only ran the format's own example).

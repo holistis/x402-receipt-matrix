@@ -28,7 +28,7 @@ What a stranger can always do: check a cell by hand with its example paths, and 
 |---|---|
 | out/matrix.json | the data, described by schema/matrix.schema.json |
 | out/MATRIX.md, out/index.html | the same as a table and as a page |
-| data/ | the inputs: issues, extra formats, readings, corrections, attributions, exclusions |
+| data/ | the inputs: issues, extra formats, readings, confirmations, corrections, attributions, exclusions |
 | METHOD.md | definitions and the benchmark |
 | ARCHITECTURE.md | how it works and why, for the next maintainer |
 | CONTRIBUTING.md | the rules |
