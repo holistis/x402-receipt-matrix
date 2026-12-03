@@ -38,6 +38,7 @@ const { matrix } = await runPipeline({
   client, now, lenient,
   issues: readList('data/issues.json', 'issue'), extra: readList('data/extra-formats.json', 'extraFormat'), corrections: readList('data/corrections.json', 'correction'),
   readings: readList('data/readings.json', 'reading'), attributions: readList('data/attributions.json', 'attribution'), exclusions: readList('data/exclusions.json', 'exclusion'),
+  confirmations: readList('data/confirmations.json', 'confirmation'),
 })
 write(`${outDir}/matrix.json`, matrix)
 write(`${outDir}/MATRIX.md`, toMarkdown(matrix))
