@@ -22,7 +22,7 @@ export function disclosure(matrix) {
   const ours = matrix.rows.filter((r) => r.ours).length
   const byHand = matrix.rows.filter((r) => !/^issue-\d+$/.test(r.id))
   const before = byHand.filter((r) => r.readBeforeByMaker).length
-  return `Made by holistis, who has ${ours} formats in this table (marked ours) and reads specifications independently, which may become paid work. `
+  return `Made by holistis, who has ${ours} formats in this table (marked ours) and reads specifications from the text alone, which may become paid work. `
     + `${byHand.length} rows were chosen by the maker, each with a stated reason (data/extra-formats.json), and ${before} of them are formats the maker had read before choosing them; `
     + 'the others come from a fixed rule on the x402 issues. We are one reader, not a neutral party.'
 }

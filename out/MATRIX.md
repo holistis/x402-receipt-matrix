@@ -2,7 +2,7 @@
 
 Measured on 2026-11-30. Version 0.1.0. Every cell is a file-name rule on a public repository, or a dated manual correction that says so; read METHOD.md for what each column does and does not say.
 
-Made by holistis, who has 2 formats in this table (marked ours) and reads specifications independently, which may become paid work. 5 rows were chosen by the maker, each with a stated reason (data/extra-formats.json), and 3 of them are formats the maker had read before choosing them; the others come from a fixed rule on the x402 issues. We are one reader, not a neutral party.
+Made by holistis, who has 2 formats in this table (marked ours) and reads specifications from the text alone, which may become paid work. 5 rows were chosen by the maker, each with a stated reason (data/extra-formats.json), and 3 of them are formats the maker had read before choosing them; the others come from a fixed rule on the x402 issues. We are one reader, not a neutral party.
 
 Read a "no match" with care: on the repositories we did not tune the rules on (labelled by the maker), the rule found 3 of the 6 spec files that exist. See METHOD.md.
 
