@@ -14,7 +14,7 @@ Rows are in issue order, the first column of facts is the repository, and no sta
 
 ## Who makes it
 
-The maker of this table is holistis. holistis has formats in the table (marked ours), reads specifications independently, and may offer that as paid work.
+The maker of this table is holistis. holistis has formats in the table (marked ours), reads specifications from the text alone, and may offer that as paid work.
 The five rows that are not x402 issues were chosen by the maker, each with a stated reason (data/extra-formats.json); before this table existed we had read three of them.
 We are one reader, not a neutral party: the table says "independent of each format's author", never "neutral". Our own readings are marked "maker of this table".
 Evidence that the maker wrote (a vector file in someone else's repository, for example) is marked "file by maker" in the cell.

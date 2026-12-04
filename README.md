@@ -6,7 +6,7 @@ test vectors, a verifier, tests, and which independent readings do we know of. E
 Status: version 0.1.0, first public version (1 December 2026). Start with [out/MATRIX.md](out/MATRIX.md) (or out/index.html), then [METHOD.md](METHOD.md) for what a cell does and does not say.
 
 ## Who makes it
-Made by holistis, who has formats in this table (marked ours) and reads specifications independently, which may become paid work.
+Made by holistis, who has formats in this table (marked ours) and reads specifications from the text alone, which may become paid work.
 The rows that are not x402 issues were chosen by the maker, each with a stated reason. We are one reader, not a neutral party: independent of each format's author, not neutral.
 
 ## What it is not
