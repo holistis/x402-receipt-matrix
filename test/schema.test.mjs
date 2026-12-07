@@ -52,6 +52,8 @@ test('planted fault: a correction without a reason, a reading with a short descr
   assert.ok(against('correction', { id: 'x', column: 'spec', evidencePath: 'a', reason: 'short', by: 'me' }).length > 0)
   assert.ok(against('correction', { id: 'x', column: 'license', evidencePath: 'a', reason: 'long enough reason', by: 'hand' }).length > 0)
   assert.ok(against('reading', { format: 'x', reader: 'r', ours: false, date: '2026-11', what: 'too short', link: 'https://x.test' }).length > 0)
+  const withPath = read('data/extra-formats.json').find((e) => e.path)
+  assert.ok(against('extraFormat', { ...withPath, path: '' }).length > 0, 'an empty path must not silently fall back to the whole repository')
 })
 
 test('the validator: $ref, enum, const, minItems and nested paths in error messages', () => {

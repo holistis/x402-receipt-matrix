@@ -7,7 +7,7 @@
       "properties": {
         "id": { "type": "string", "pattern": "^(?!issue-)[a-z0-9-]+$" }, "name": { "type": "string", "minLength": 1 }, "author": { "type": "string", "minLength": 1 },
         "repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" }, "sourceUrl": { "type": "string", "pattern": "^https://" }, "sourceName": { "type": "string" },
-        "ours": { "type": "boolean" }, "why": { "type": "string", "minLength": 20 }, "readBefore": { "type": "boolean" }, "path": { "type": "string" }, "notMeasured": { "type": "string", "minLength": 10 }
+        "ours": { "type": "boolean" }, "why": { "type": "string", "minLength": 20 }, "readBefore": { "type": "boolean" }, "path": { "type": "string", "minLength": 1 }, "notMeasured": { "type": "string", "minLength": 10 }
       }
     },
     "reading": {

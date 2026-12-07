@@ -15,7 +15,7 @@ Rows are in issue order, the first column of facts is the repository, and no sta
 ## Who makes it
 
 The maker of this table is holistis. holistis has formats in the table (marked ours), reads specifications from the text alone, and may offer that as paid work.
-The five rows that are not x402 issues were chosen by the maker, each with a stated reason (data/extra-formats.json); before this table existed we had read three of them.
+The six rows that are not x402 issues were chosen by the maker, each with a stated reason (data/extra-formats.json); before this table existed we had read three of them.
 We are one reader, not a neutral party: the table says "independent of each format's author", never "neutral". Our own readings are marked "maker of this table".
 Evidence that the maker wrote (a vector file in someone else's repository, for example) is marked "file by maker" in the cell.
 
@@ -36,7 +36,7 @@ Every issue that matches is shown; a cap of 60 is only a safety net, and the pag
 A word like "trust", "reputation" or a bare "proof" is not in the theme: those titles are mostly about identity or scoring, not about a receipt format.
 The rule is a keyword rule on titles, so it also lets in a title that is not really a format; the author can ask to be removed, and the maker removes clear non-formats and lists them (see Removal).
 The threshold of 8 comments is a choice, not a measure of quality: it keeps the table to proposals that were discussed. The page says how many issues have a matching title at any number of comments, so you can see how many the threshold leaves out. The comment count itself is not part of the output.
-Five formats from elsewhere are added by the maker (data/extra-formats.json), each with a reason, because they are discussed in the community but are not x402 issues.
+Six formats from elsewhere are added by the maker (data/extra-formats.json), each with a reason, because they are discussed in the community but are not x402 issues.
 
 ## Which repository belongs to a proposal
 
@@ -134,6 +134,7 @@ Both are limits of a name rule. They are the reason for the three values and the
 - The golden set is small (15 repositories), was chosen from the matrix itself and was labelled by the maker's side (holistis) reading file lists. The holdout has only two repositories without a spec, so how often a spec is claimed wrongly is tested weakly.
 - The author's own comments are read up to ten pages of 100. If a page cannot be read, or an issue has more comments than that, the row is unknown with the reason "the comments could not be read in full", not "no repository found".
 - A reading list is only what we know.
+- Without a path, spec, vectors, verifier and tests are read from the whole repository. A repository that bundles several, unrelated example formats in different folders (its own benchmark or demo repository, say) can then show found cells that belong to a sibling folder, not to the proposal. A row for such a repository needs a path in data/extra-formats.json; babyblueviper1/invinoveritas is the case that showed us this (issue 2).
 
 ## Reproduce
 
