@@ -64,5 +64,15 @@
     "ours": false,
     "why": "not an x402 issue; a labelled case the author gave us directly in github.com/holistis/x402-receipt-matrix issue 2, in a repository that also holds other, unrelated example formats",
     "path": "examples/payment-receipt/delivered-resource"
+  },
+  {
+    "id": "aer-1",
+    "name": "AER-1 agent execution receipts (reference kit and conformance corpus)",
+    "author": "zambodotdev",
+    "repo": "zambodotdev/aer1-kit",
+    "sourceUrl": "https://github.com/zambodotdev/aer1-kit",
+    "sourceName": "repository (reference kit and conformance corpus)",
+    "ours": false,
+    "why": "not an x402 issue; a receipt format its maker offered in github.com/OWASP/Agentic-Evidence issue 34, which we chose by hand as an open format for agent receipts that is discussed in the community; its specification is an IETF Internet-Draft (draft-zambo-aer1), not a file in this repository, so the specification cell can only read no match here; we have not read it from its text, so no reading is listed"
   }
 ]
