@@ -10,6 +10,29 @@ const NOW = Date.parse('2026-11-30T00:00:00Z')
 const measured = (paths, over = {}) => ({ repo: 'a/b', found: true, treeReadable: true, truncated: false, fork: false, ...measureRepo(paths, meta(), NOW), ...over })
 const proposal = (over = {}) => ({ n: 1, t: 'A format', a: 'alice', c: 10, s: 'open', d: '2026-11-01', repo: 'alice/b', repoLinked: 'alice/b', repoOwnership: 'same account', repoSource: 'text of the proposal', ...over })
 const build = (parts = {}) => buildMatrix({ proposals: [proposal()], extra: [], measurements: { 'issue-1': measured(['SPEC.md', 'vectors/a.json']) }, readings: [], measuredOn: '2026-11-30', ...parts })
+const confirmation = { format: 'issue-1', by: 'alice', date: '2026-12-01', what: 'Said the row is accurate and asked us to keep it.', link: 'https://x.test/c', where: 'members-only channel' }
+
+test('a confirmation by the maker is attached to its row and counted; one by anyone else stops the build', () => {
+  assert.equal(build().rows[0].confirmations.length, 0)
+  assert.equal(build().summary.withConfirmationByMaker, 0)
+  const m = build({ confirmations: [confirmation] })
+  assert.equal(m.rows[0].confirmations.length, 1)
+  assert.equal(m.summary.withConfirmationByMaker, 1)
+  assert.equal(build({ confirmations: [{ ...confirmation, by: 'Alice' }] }).summary.withConfirmationByMaker, 1)
+  assert.throws(() => build({ confirmations: [{ ...confirmation, by: 'mallory' }] }), /only the maker/)
+  assert.equal(build({ confirmations: [{ ...confirmation, format: 'issue-2' }] }).summary.withConfirmationByMaker, 0)
+})
+
+test('the owner of the measured repository counts as the maker, an owner of another repository does not', () => {
+  const other = proposal({ a: 'carol', repo: 'alice/b' })
+  const asOwner = buildMatrix({ proposals: [other], extra: [], measurements: { 'issue-1': measured(['SPEC.md']) }, readings: [], confirmations: [confirmation], measuredOn: '2026-11-30' })
+  assert.equal(asOwner.summary.withConfirmationByMaker, 1)
+  assert.throws(() => buildMatrix({ proposals: [other], extra: [], measurements: { 'issue-1': measured(['SPEC.md']) }, readings: [], confirmations: [{ ...confirmation, by: 'bob' }], measuredOn: '2026-11-30' }), /only the maker/)
+})
+
+test('determinism with a confirmation: the same input gives the same bytes', () => {
+  assert.equal(JSON.stringify(build({ confirmations: [confirmation] })), JSON.stringify(build({ confirmations: [confirmation] })))
+})
 
 test('a measured row has found and no match cells, and the summary carries no found counts', () => {
   const m = build()
@@ -17,7 +40,7 @@ test('a measured row has found and no match cells, and the summary carries no fo
   assert.equal(r.cells.spec.value, 'found')
   assert.equal(r.cells.vectors.value, 'found')
   assert.equal(r.cells.verifier.value, 'no match')
-  assert.deepEqual(Object.keys(m.summary).sort(), ['readable', 'rows', 'unknown', 'withIndependentReading', 'withIndependentReadingNotByUs'])
+  assert.deepEqual(Object.keys(m.summary).sort(), ['readable', 'rows', 'unknown', 'withConfirmationByMaker', 'withIndependentReading', 'withIndependentReadingNotByUs'])
 })
 
 test('no measurement, an unreadable tree, an unattributed repository and a fork are all unknown, each with a reason', () => {

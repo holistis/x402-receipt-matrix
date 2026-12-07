@@ -13,7 +13,8 @@ export const LEGEND = 'found = a file-name rule matched (see METHOD.md). no matc
   + 'unknown = no repository could be attributed to the author, the linked item is a gist (gists are not measured), the repository could not be reached without login, '
   + 'the comments could not be read in full, or its file list could not be read or was truncated. '
   + '(corrected manually) = this cell was set manually on the date shown, with a reason (data/corrections.json), instead of by the rule. file by maker = the evidence file was written by the maker of this table. '
-  + 'ours = a format of the maker of this table. not searched = we have not looked for readings of this row.'
+  + 'ours = a format of the maker of this table. not searched = we have not looked for readings of this row. '
+  + 'confirmed by its maker = the maker of the format told us the row is accurate; who, when, where it was said and a link are shown, and a link into a members-only channel cannot be checked by a stranger.'
 // The numbers in the caveat are checked against the benchmark by a test (test/docs.test.mjs).
 export const CAVEAT = 'Read a "no match" with care: on the repositories we did not tune the rules on (labelled by the maker), the rule found 3 of the 6 spec files that exist. See METHOD.md.'
 
@@ -21,7 +22,7 @@ export function disclosure(matrix) {
   const ours = matrix.rows.filter((r) => r.ours).length
   const byHand = matrix.rows.filter((r) => !/^issue-\d+$/.test(r.id))
   const before = byHand.filter((r) => r.readBeforeByMaker).length
-  return `Made by holistis, who has ${ours} formats in this table (marked ours) and reads specifications independently, which may become paid work. `
+  return `Made by holistis, who has ${ours} formats in this table (marked ours) and reads specifications from the text alone, which may become paid work. `
     + `${byHand.length} rows were chosen by the maker, each with a stated reason (data/extra-formats.json), and ${before} of them are formats the maker had read before choosing them; `
     + 'the others come from a fixed rule on the x402 issues. We are one reader, not a neutral party.'
 }
@@ -60,6 +61,11 @@ const KIND_NOTE = { 'tested-authors-code': " (tested the format's own checker wi
 const readerName = (x) => `${x.reader}${x.ours ? ' (maker of this table)' : ''}${KIND_NOTE[x.kind] || ''}`
 const cellLabel = (c) => (c.correction ? `${c.value} (corrected manually${c.correctedOn ? ' on ' + c.correctedOn : ''}${c.byMaker ? ', file by maker' : ''})` : c.value)
 const readersOf = (r) => r.readings.filter((x) => !x.byAuthor)
+// What the maker of a format told us about its row: who, when, where it was said, and a link. A link into a members-only channel cannot be checked by a stranger, and the text says so.
+const confirmedPartMd = (c) => `${md(c.by)}, ${md(c.date)}${safeUrl(c.link) ? `, [source](${mdUrl(c.link)})` : ''}, ${md(c.where)}`
+const confirmedPartHtml = (c) => `${esc(c.by)}, ${esc(c.date)}${safeUrl(c.link) ? `, <a href="${esc(c.link)}">source</a>` : ''}, ${esc(c.where)}`
+const confirmedMd = (r) => (r.confirmations.length ? ` (confirmed by its maker: ${r.confirmations.map(confirmedPartMd).join('; ')})` : '')
+const confirmedHtml = (r) => (r.confirmations.length ? ` <span class="mut">(confirmed by its maker: ${r.confirmations.map(confirmedPartHtml).join('; ')})</span>` : '')
 
 function mdRow(r) {
   const link = safeUrl(r.sourceUrl)
@@ -68,7 +74,7 @@ function mdRow(r) {
   const repo = repoText(r, false)
   const cells = CORE_COLUMNS.map((k) => cellLabel(r.cells[k])).join(' | ')
   const repoCell = repo.text.startsWith('(') ? md(repo.text) : code(repo.text)
-  return `| ${name}${r.ours ? ' (ours)' : ''} | ${md(r.author)} | ${repoCell}${md(repo.note)} | ${cells} | ${readers} |`
+  return `| ${name}${r.ours ? ' (ours)' : ''}${confirmedMd(r)} | ${md(r.author)} | ${repoCell}${md(repo.note)} | ${cells} | ${readers} |`
 }
 
 export function toMarkdown(matrix) {
@@ -105,7 +111,7 @@ function rowHtml(r) {
   const repoCell = repo.href ? `<a href="${esc(repo.href)}">${esc(repo.text)}</a>${esc(repo.note)}` : esc(repo.text)
   const readers = readersOf(r).map((x) => (safeUrl(x.link) ? `<a href="${esc(x.link)}">${esc(readerName(x))}</a>` : esc(readerName(x)))).join('; ') || 'not searched'
   const head = link ? `<a href="${esc(link)}">${esc(r.name)}</a>` : esc(r.name)
-  return `<tr><th scope="row">${head}${r.ours ? ' <span class="ours">(ours)</span>' : ''}</th><td>${esc(r.author)}</td><td>${repoCell}</td>`
+  return `<tr><th scope="row">${head}${r.ours ? ' <span class="ours">(ours)</span>' : ''}${confirmedHtml(r)}</th><td>${esc(r.author)}</td><td>${repoCell}</td>`
     + `${CORE_COLUMNS.map((k) => cellHtml(r.cells[k])).join('')}<td>${readers}</td></tr>`
 }
 

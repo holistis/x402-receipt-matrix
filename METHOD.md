@@ -14,7 +14,7 @@ Rows are in issue order, the first column of facts is the repository, and no sta
 
 ## Who makes it
 
-The maker of this table is holistis. holistis has formats in the table (marked ours), reads specifications independently, and may offer that as paid work.
+The maker of this table is holistis. holistis has formats in the table (marked ours), reads specifications from the text alone, and may offer that as paid work.
 The six rows that are not x402 issues were chosen by the maker, each with a stated reason (data/extra-formats.json); before this table existed we had read three of them.
 We are one reader, not a neutral party: the table says "independent of each format's author", never "neutral". Our own readings are marked "maker of this table".
 Evidence that the maker wrote (a vector file in someone else's repository, for example) is marked "file by maker" in the cell.
@@ -86,6 +86,11 @@ Removal. Two kinds, both in data/exclusions.json and both dated. A "request" rem
 A row of the maker-chosen set can be removed the same way, together with its readings. The page counts the rows removed on request.
 
 All of this is public and dated. An entry that no longer matches a row stops a strict run.
+
+## Confirmation by a maker
+
+data/confirmations.json lists what the maker of a format told us about its row. An entry names the row, who said it (the author of the row or the owner of its repository, nobody else), the date, what was said, where it was said and an https link. The row then shows "confirmed by its maker" with those details.
+It is not a reading and not a verdict: it says the maker looked at our row and agrees with what the rules found. A statement in a members-only channel cannot be checked by a stranger, and the entry says where it was made. An entry from anyone but the maker stops a strict run, and the maker can ask for an entry to be changed or removed in public, like any other input.
 
 ## Independent readings
 

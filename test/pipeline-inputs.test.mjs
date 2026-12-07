@@ -21,6 +21,26 @@ const world = () => fakeClient({
 })
 const base = { now: NOW, readings: [], corrections: [], extra: [] }
 const extraFormat = { name: 'X', author: 'x', repo: 'ours/pkg', sourceUrl: 'https://example.test/x', sourceName: 'x', ours: false, why: 'a reason long enough' }
+const confirmation = { format: 'issue-1', by: 'alice', date: '2026-12-01', what: 'Said the row is accurate and asked us to keep it.', link: 'https://x.test/c', where: 'members-only channel' }
+
+test('a confirmation by the maker reaches the row, and a bad one stops the run instead of making a wrong row', async () => {
+  const run = (confirmations) => runPipeline({ ...base, client: world(), issues, confirmations })
+  const { matrix } = await run([confirmation])
+  assert.equal(matrix.rows.find((r) => r.id === 'issue-1').confirmations.length, 1)
+  assert.equal(matrix.summary.withConfirmationByMaker, 1)
+  assert.equal((await run([])).matrix.summary.withConfirmationByMaker, 0)
+  const faults = [
+    ['an unknown row', { ...confirmation, format: 'issue-999' }, /does not match a row/],
+    ['a reader name that is not a plain account name', { ...confirmation, by: 'a b' }, /plain account name/],
+    ['someone who is not the maker', { ...confirmation, by: 'bob' }, /only the maker/],
+    ['a link that is not https', { ...confirmation, link: 'http://x.test/c' }, /https/],
+    ['no place where it was said', { ...confirmation, where: ' ' }, /say where/],
+    ['a date that does not exist', { ...confirmation, date: '2026-02-31' }, /calendar date/],
+    ['a date with a time in it', { ...confirmation, date: '2026-12-01T10:00:00Z' }, /calendar date/],
+  ]
+  for (const [name, bad, pattern] of faults) await assert.rejects(run([bad]), pattern, name)
+  await assert.rejects(run([confirmation, confirmation]), /listed twice/)
+})
 
 test('planted fault: a gist is reported as a gist, never as a deleted or private repository, and its id is not kept', async () => {
   const client = fakeClient({ '/repos/x402-foundation/x402/issues/1': { body: `spec: https://gist.github.com/alice/${GIST}` } })

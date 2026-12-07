@@ -43,11 +43,19 @@ const readingOf = (x, row) => {
   return { ...x, kind: x.kind || 'reimplementation', byAuthor, independent: !byAuthor && x.kind !== 'ran-authors-code' }
 }
 
+// A confirmation counts only when it comes from the maker of the format: the author of the row, or the owner of its repository. Anyone else is refused, not shown.
+const confirmationOf = (x, row) => {
+  const by = String(x.by).toLowerCase()
+  const maker = by === String(row.author).toLowerCase() || (row.repo !== null && by === String(row.repo).split('/')[0].toLowerCase())
+  if (!maker) throw new Error(`confirmation of ${row.id} by ${x.by}: only the maker of the format (its author, or the owner of its repository) can confirm a row`)
+  return { by: x.by, date: x.date, what: x.what, link: x.link, where: x.where }
+}
+
 // Issue rows in issue order, then the maker-chosen rows by id. The order says nothing about quality or popularity.
 const issueNumber = (r) => (/^issue-(\d+)$/.test(r.id) ? Number(r.id.slice(6)) : Infinity)
 const byOrder = (a, b) => (issueNumber(a) - issueNumber(b)) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
 
-export function buildMatrix({ proposals, extra, measurements, readings, measuredOn, seen = {} }) {
+export function buildMatrix({ proposals, extra, measurements, readings, confirmations = [], measuredOn, seen = {} }) {
   const counts = { titleMatches: proposals.length, matched: proposals.length, removedOnRequest: 0, notFormats: [], warnings: [], ...seen }
   const rows = [...proposals.map(proposalRow), ...extra.map(extraRow)]
   for (const r of rows) {
@@ -55,6 +63,7 @@ export function buildMatrix({ proposals, extra, measurements, readings, measured
     r.measurement = measurementSummary(m)
     r.cells = Object.fromEntries(COLUMNS.map((c) => [c, cell(m, c)]))
     r.readings = readings.filter((x) => x.format === r.id).map((x) => readingOf(x, r))
+    r.confirmations = confirmations.filter((x) => x.format === r.id).map((x) => confirmationOf(x, r))
   }
   rows.sort(byOrder)
   // readable = at least one of the four questions could be answered (a truncated file list can still show a spec)
@@ -63,6 +72,7 @@ export function buildMatrix({ proposals, extra, measurements, readings, measured
     rows: rows.length, readable: rows.length - unknown, unknown,
     withIndependentReading: rows.filter((r) => r.readings.some((x) => x.independent)).length,
     withIndependentReadingNotByUs: rows.filter((r) => r.readings.some((x) => x.independent && !x.ours)).length,
+    withConfirmationByMaker: rows.filter((r) => r.confirmations.length > 0).length,
   }
   const selection = {
     source: SELECTION.source, themeRegex: String(SELECTION.themeRegex), minComments: SELECTION.minComments, max: SELECTION.max, excluded: SELECTION.excluded,
