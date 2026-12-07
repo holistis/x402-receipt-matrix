@@ -93,6 +93,16 @@ test('the maker is named in the README, in METHOD.md and in the page code, and n
   }
 })
 
+test('the count of extra-format rows in METHOD.md is the length of data/extra-formats.json', () => {
+  const method = read('METHOD.md')
+  const n = JSON.parse(read('data/extra-formats.json')).length
+  const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
+  const word = words[n]
+  assert.ok(word, `add a number word to the test for ${n} rows`)
+  assert.ok(method.includes(`The ${word} rows that are not x402 issues`), `METHOD.md names a stale count of extra-format rows, expected "${word}"`)
+  assert.ok(method.includes(`${word[0].toUpperCase()}${word.slice(1)} formats from elsewhere are added`), `METHOD.md names a stale count of extra-format rows, expected "${word}"`)
+})
+
 test('the selection text in METHOD.md names the words that are left out and the way to be removed', () => {
   const method = read('METHOD.md')
   assert.ok(method.includes('"trust", "reputation"'))

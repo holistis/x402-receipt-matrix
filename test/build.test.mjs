@@ -90,6 +90,25 @@ test('measureProposalRepo: not found, unreadable tree, notMeasured reason, and a
   assert.equal(r.vectors.found, false)
 })
 
+// babyblueviper1/invinoveritas, x402-receipt-matrix issue 2: without a path, the whole repository is read, so a sibling
+// example format's SPEC.md and verifier are found for a row that owns neither. The fix is a path in extra-formats.json.
+test('measureProposalRepo without a path can find a sibling format in the same repository; a path scoped to the proposal\'s own folder excludes it', async () => {
+  const client = fakeClient({
+    '/repos/a/b': meta(),
+    '/repos/a/b/git/trees/main?recursive=1': tree(
+      'examples/payment-receipt/delivered-resource/terms.json',
+      'examples/decision-receipt/SPEC.md',
+      'examples/ag2-preflight-verification/preflight_verifier.py',
+    ),
+  })
+  const whole = await measureProposalRepo(client, 'a/b', NOW)
+  assert.equal(whole.spec.found, true, 'whole-repository mode finds the sibling folder\'s SPEC.md')
+  assert.equal(whole.verifier.found, true, 'whole-repository mode finds the sibling folder\'s verifier')
+  const scoped = await measureProposalRepo(client, 'a/b', NOW, { path: 'examples/payment-receipt/delivered-resource' })
+  assert.equal(scoped.spec.found, false, 'scoped to its own folder, the sibling SPEC.md no longer counts')
+  assert.equal(scoped.verifier.found, false, 'scoped to its own folder, the sibling verifier no longer counts')
+})
+
 test('a reader who only ran the author\'s own example is shown but does not count as independent; the author never counts', () => {
   const readings = [
     { format: 'issue-1', reader: 'bob', ours: false, kind: 'ran-authors-code', date: '2026-09', what: 'ran the example of the author', link: 'https://x.test/a' },

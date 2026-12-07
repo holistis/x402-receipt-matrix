@@ -53,5 +53,16 @@
     "ours": true,
     "why": "our own format, in a package of our repository",
     "path": "packages/capacity-attest"
+  },
+  {
+    "id": "invinoveritas-payment-receipt",
+    "name": "Payment receipt bound to the delivered resource (invinoveritas)",
+    "author": "babyblueviper1",
+    "repo": "babyblueviper1/invinoveritas",
+    "sourceUrl": "https://github.com/babyblueviper1/invinoveritas/tree/main/examples/payment-receipt/delivered-resource",
+    "sourceName": "repository, examples/payment-receipt/delivered-resource",
+    "ours": false,
+    "why": "not an x402 issue; a labelled case the author gave us directly in github.com/holistis/x402-receipt-matrix issue 2, in a repository that also holds other, unrelated example formats",
+    "path": "examples/payment-receipt/delivered-resource"
   }
 ]

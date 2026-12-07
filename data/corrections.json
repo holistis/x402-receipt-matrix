@@ -47,5 +47,21 @@
     "by": "reading of the file list by the maker's side, 2026-11-30",
     "byMaker": true,
     "date": "2026-11-30"
+  },
+  {
+    "id": "invinoveritas-payment-receipt",
+    "column": "spec",
+    "evidencePath": "examples/payment-receipt/delivered-resource/README.md",
+    "reason": "the specification (order of events, hash definitions, what it does not show) is in the folder's README.md, a generic name the rule does not match",
+    "by": "reading by the author, github.com/holistis/x402-receipt-matrix issue 2, 2026-12-04",
+    "date": "2026-12-04"
+  },
+  {
+    "id": "invinoveritas-payment-receipt",
+    "column": "verifier",
+    "evidencePath": "examples/payment-receipt/delivered-resource/check.py",
+    "reason": "the checker is named check.py, which does not contain verif",
+    "by": "reading by the author, github.com/holistis/x402-receipt-matrix issue 2, 2026-12-04",
+    "date": "2026-12-04"
   }
 ]
