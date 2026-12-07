@@ -155,6 +155,16 @@ test('planted fault: an empty selection, or an extra path that matches no file, 
   await assert.rejects(() => runPipeline({ ...base, client: world(), issues, extra: [{ ...extraFormat, id: 'ours-fmt', path: 'packages/q' }] }), /matches no file/)
 })
 
+test('a lenient run turns an extra path that no longer matches a file into one unknown row and a warning, not a crash of the whole run; a strict run still stops', async () => {
+  const extra = [{ ...extraFormat, id: 'ours-fmt', path: 'packages/q' }]
+  await assert.rejects(() => runPipeline({ ...base, client: world(), issues, extra }), /matches no file/)
+  const { matrix } = await runPipeline({ ...base, client: world(), issues, extra, lenient: true })
+  const row = matrix.rows.find((r) => r.id === 'ours-fmt')
+  for (const column of ['spec', 'vectors', 'verifier', 'tests']) assert.equal(row.cells[column].value, 'unknown')
+  assert.match(row.cells.spec.reason, /matches no file/)
+  assert.ok(matrix.warnings.some((w) => /matches no file/.test(w)), matrix.warnings.join('\n'))
+})
+
 test('planted fault: a correction for a column that does not exist stops the run, a retraction turns a found into "no match"', async () => {
   await assert.rejects(() => runPipeline({ ...base, client: world(), issues, corrections: [{ id: 'issue-1', column: 'specs', evidencePath: 'SPEC.md', reason: 'a long enough reason' }] }), /unknown column specs/)
   const retract = [{ id: 'issue-1', column: 'spec', result: 'no match', reason: 'SPEC.md is a placeholder, there is no specification', by: 'a reader' }]

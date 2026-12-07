@@ -13,7 +13,12 @@ export async function measureProposalRepo(client, repo, now, { path = null, notM
   const tree = await client.get(`/repos/${repo}/git/trees/${encodePart(meta.default_branch)}?recursive=1`)
   if (!tree || !Array.isArray(tree.tree)) return { repo, found: true, treeReadable: false, reason: 'file tree not readable (empty repository?)', stars: meta.stargazers_count ?? null, lastPush: (meta.pushed_at || '').slice(0, 10) }
   const paths = tree.tree.filter((t) => t.type === 'blob').map((t) => t.path) // files only: a folder called SPEC.md is not a spec
-  if (path && !paths.some((p) => p.startsWith(path.replace(/\/?$/, '/')))) throw new Error(`path ${path} matches no file of ${repo}: check data/extra-formats.json`)
+  if (path && !paths.some((p) => p.startsWith(path.replace(/\/?$/, '/')))) {
+    const message = `path ${path} matches no file of ${repo}: check data/extra-formats.json`
+    if (!warn) throw new Error(message)
+    warn(message)
+    return { repo, found: false, reason: message }
+  }
   const measured = { repo, found: true, treeReadable: true, truncated: !!tree.truncated, defaultBranch: meta.default_branch, fork: !!meta.fork, ...measureRepo(paths, meta, now, { path }) }
   return applyCorrections(measured, paths, corrections, warn)
 }
