@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "measuredOn": "2026-11-30",
+  "measuredOn": "2026-12-19",
   "selection": {
     "source": "x402-foundation/x402, issues (not pull requests), any state",
     "themeRegex": "/delivery[- ]receipt|proof[- ]of[- ][a-z]+|receipt|attestation|dispute|evidence|verdict|escrow|auth-capture|accountability/i",
@@ -44,11 +44,11 @@
     "license"
   ],
   "summary": {
-    "rows": 32,
-    "readable": 18,
-    "unknown": 14,
-    "withIndependentReading": 5,
-    "withIndependentReadingNotByUs": 2,
+    "rows": 34,
+    "readable": 21,
+    "unknown": 13,
+    "withIndependentReading": 6,
+    "withIndependentReadingNotByUs": 3,
     "withConfirmationByMaker": 1
   },
   "warnings": [],
@@ -389,9 +389,9 @@
         "verifier": {
           "value": "found",
           "evidence": [
-            "examples/conformance/agentoracle-v1/verify.mjs",
-            "examples/conformance/agentoracle-v1/verify.py",
-            "examples/conformance/agenttrust-v1/verify.mjs"
+            "docs/interop/herod-witness-evidence-01/verify.py",
+            "docs/interop/herod-witness-evidence-02/verify.py",
+            "examples/conformance/agentoracle-v1/verify.mjs"
           ],
           "truncated": false
         },
@@ -1150,7 +1150,8 @@
           "value": "found",
           "evidence": [
             "examples/plain-http/verify.mjs",
-            "tools/spec-only-verify.mjs"
+            "tools/spec-only-verify.mjs",
+            "verify/cli.mjs"
           ],
           "truncated": false
         },
@@ -1533,42 +1534,62 @@
       "state": "open",
       "date": "2026-11-19",
       "readBeforeByMaker": false,
-      "repo": null,
+      "repo": "stos-technologies/agentcoin",
       "repoLinked": "stos-technologies/agentcoin",
       "linkedGist": false,
-      "repoOwnership": "another account",
+      "repoOwnership": "organisation where the author is a public member",
       "repoSource": "author's own comment",
-      "measurement": null,
+      "measurement": {
+        "truncated": false,
+        "path": null
+      },
       "cells": {
         "spec": {
-          "value": "unknown",
+          "value": "no match",
           "evidence": [],
-          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+          "truncated": false
         },
         "vectors": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+          "value": "found",
+          "evidence": [
+            "arbiter-sdk/test/vectors.v02.json",
+            "arbiter-sdk/test/vectors.v03.json"
+          ],
+          "truncated": false
         },
         "verifier": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+          "value": "found",
+          "evidence": [
+            "examples/authcapture/verify.mjs",
+            "judge-kit/src/verify/canonical.mjs",
+            "judge-kit/src/verify/ccd-anchor.mjs"
+          ],
+          "truncated": false
         },
         "tests": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+          "value": "found",
+          "evidence": [
+            "agentkit/test/agentkit.test.ts",
+            "arbiter-sdk/test/builder-code.test.ts",
+            "arbiter-sdk/test/crosscheck.test.ts"
+          ],
+          "truncated": false
         },
         "ci": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+          "value": "found",
+          "evidence": [
+            ".github/workflows/publish-mcp-registry.yml",
+            ".github/workflows/publish-npm.yml",
+            ".github/workflows/publish-pypi.yml"
+          ],
+          "truncated": false
         },
         "license": {
-          "value": "unknown",
-          "evidence": [],
-          "reason": "the linked repository belongs to another account, so it is not attributed to the author"
+          "value": "found",
+          "evidence": [
+            "MIT"
+          ],
+          "truncated": false
         }
       },
       "readings": [],
@@ -1604,7 +1625,9 @@
         "vectors": {
           "value": "found",
           "evidence": [
-            "docs/test-vectors/erc8505-erc8183-lapsed-after-delivery.json"
+            "docs/test-vectors/erc8004-request-binding/01-copied-hash-same-validator.json",
+            "docs/test-vectors/erc8004-request-binding/02-copier-chosen-validator.json",
+            "docs/test-vectors/erc8004-request-binding/03-distinct-hash-recovers.json"
           ],
           "truncated": false
         },
@@ -1619,9 +1642,9 @@
         "tests": {
           "value": "found",
           "evidence": [
-            "circuits/spike-mlp/test_batch_verifier_bytecode_repro.py",
-            "circuits/spike-mlp/test_fixtures_bytecode_freshness.py",
-            "circuits/spike-mlp/test_verifier_bytecode_repro.py"
+            "adapters/sp1/test/SP1Adapter.t.sol",
+            "adapters/sp1/test/VendoredCode.t.sol",
+            "circuits/spike-mlp/test_batch_verifier_bytecode_repro.py"
           ],
           "truncated": false
         },
@@ -1692,6 +1715,85 @@
         }
       },
       "readings": [],
+      "confirmations": []
+    },
+    {
+      "id": "aimarket-receipt-binding",
+      "name": "Receipt binding v2 (AIMarket Protocol)",
+      "author": "alexar76",
+      "ours": false,
+      "sourceUrl": "https://github.com/alexar76/aimarket-protocol/blob/main/spec.md",
+      "sourceName": "repository, spec.md section 7.3.9",
+      "state": null,
+      "date": null,
+      "readBeforeByMaker": false,
+      "repo": "alexar76/aimarket-protocol",
+      "repoLinked": "alexar76/aimarket-protocol",
+      "linkedGist": false,
+      "repoOwnership": null,
+      "repoSource": "chosen by the maker: not an x402 issue; a live receipt-binding scheme tested in public on x402#2833 against a real paid call, with its own spec file, test vectors and a conformance script in the repository",
+      "measurement": {
+        "truncated": false,
+        "path": null
+      },
+      "cells": {
+        "spec": {
+          "value": "found",
+          "evidence": [
+            "spec.md"
+          ],
+          "truncated": false
+        },
+        "vectors": {
+          "value": "found",
+          "evidence": [
+            "test-vectors/debit-authorization.json",
+            "test-vectors/federation-announce-signed.json",
+            "test-vectors/mandate-signed.json"
+          ],
+          "truncated": false
+        },
+        "verifier": {
+          "value": "no match",
+          "evidence": [],
+          "truncated": false
+        },
+        "tests": {
+          "value": "found",
+          "evidence": [
+            "conformance/test_interop_policy.py"
+          ],
+          "truncated": false
+        },
+        "ci": {
+          "value": "found",
+          "evidence": [
+            ".github/workflows/ci.yml"
+          ],
+          "truncated": false
+        },
+        "license": {
+          "value": "no match",
+          "evidence": [
+            "LICENSE",
+            "NOASSERTION"
+          ],
+          "truncated": false
+        }
+      },
+      "readings": [
+        {
+          "format": "aimarket-receipt-binding",
+          "reader": "viftode4",
+          "ours": false,
+          "date": "2026-12-19",
+          "what": "Wrote an independent Ed25519 verifier from spec.md section 7.3.9 alone (the canonical-JSON hash of the ten bound fields, including the payment object), using only the cryptography library, none of the repository's own code. Checked it against a served v2 receipt from a real, paid AIMarket call (0.002 USDC on Base, transaction 0x31061efff8f84452da32b223247e29e60ec8145640ed5330bccc6243522550e6): the binding signature verifies, input and output hashes recompute from the served data, and the receipt's bound payment nonce (0x6515deebaf0e4f3a6b19138cdd48bd43e1caa3f0c8340e6b9047fb9df0d23b4b) matches the 6th argument of transferWithAuthorization in that same transaction. A tampered copy (served output edited, binding left unchanged) is rejected by the bound-hash check while its signature still verifies, so the edit is caught by the binding, not by the signature alone.",
+          "link": "https://github.com/x402-foundation/x402/issues/2833#issuecomment-7863571211",
+          "kind": "reimplementation",
+          "byAuthor": false,
+          "independent": true
+        }
+      ],
       "confirmations": []
     },
     {
@@ -1954,6 +2056,76 @@
       "confirmations": []
     },
     {
+      "id": "invinoveritas-payment-receipt",
+      "name": "Payment receipt bound to the delivered resource (invinoveritas)",
+      "author": "babyblueviper1",
+      "ours": false,
+      "sourceUrl": "https://github.com/babyblueviper1/invinoveritas/tree/main/examples/payment-receipt/delivered-resource",
+      "sourceName": "repository, examples/payment-receipt/delivered-resource",
+      "state": null,
+      "date": null,
+      "readBeforeByMaker": false,
+      "repo": "babyblueviper1/invinoveritas",
+      "repoLinked": "babyblueviper1/invinoveritas",
+      "linkedGist": false,
+      "repoOwnership": null,
+      "repoSource": "chosen by the maker: not an x402 issue; a labelled case the author gave us directly in github.com/holistis/x402-receipt-matrix issue 2, in a repository that also holds other, unrelated example formats",
+      "measurement": {
+        "truncated": false,
+        "path": "examples/payment-receipt/delivered-resource"
+      },
+      "cells": {
+        "spec": {
+          "value": "found",
+          "evidence": [
+            "examples/payment-receipt/delivered-resource/README.md"
+          ],
+          "truncated": false,
+          "correction": "the specification (order of events, hash definitions, what it does not show) is in the folder's README.md, a generic name the rule does not match",
+          "correctedOn": "2026-12-04"
+        },
+        "vectors": {
+          "value": "no match",
+          "evidence": [],
+          "truncated": false
+        },
+        "verifier": {
+          "value": "found",
+          "evidence": [
+            "examples/payment-receipt/delivered-resource/check.py"
+          ],
+          "truncated": false,
+          "correction": "the checker is named check.py, which does not contain verif",
+          "correctedOn": "2026-12-04"
+        },
+        "tests": {
+          "value": "found",
+          "evidence": [
+            "test_check.py"
+          ],
+          "truncated": false
+        },
+        "ci": {
+          "value": "found",
+          "evidence": [
+            ".github/workflows/attribution-ledger-ci.yml",
+            ".github/workflows/check-payment-vectors.yml",
+            ".github/workflows/delivered-resource-receipt-vectors.yml"
+          ],
+          "truncated": false
+        },
+        "license": {
+          "value": "found",
+          "evidence": [
+            "Apache-2.0"
+          ],
+          "truncated": false
+        }
+      },
+      "readings": [],
+      "confirmations": []
+    },
+    {
       "id": "nirium-audit",
       "name": "Nirium audit receipts (verify-audit-cid action)",
       "author": "nirium-protocol",
@@ -1992,8 +2164,8 @@
           "value": "found",
           "evidence": [
             "actions/verify-audit-cid/src/index.ts",
-            "actions/verify-audit-cid/src/verify.ts",
-            "examples/sdp-audit-bridge/src/verify.ts"
+            "actions/verify-audit-cid/src/receipt-extensions.ts",
+            "actions/verify-audit-cid/src/verify.ts"
           ],
           "truncated": false
         },
@@ -2002,7 +2174,7 @@
           "evidence": [
             "actions/verify-audit-cid/test/action.test.js",
             "actions/verify-audit-cid/test/holistis-vectors.test.js",
-            "examples/audit-forensic-bridge/test/bridge.test.ts"
+            "actions/verify-audit-cid/test/pq.test.js"
           ],
           "truncated": false
         },
@@ -2089,8 +2261,8 @@
           "value": "found",
           "evidence": [
             "conformance/attestation/test/attestation.test.mjs",
-            "conformance/refusal/test/refusal-vectors.test.mjs",
-            "conformance/refusal/test/verify-cli.test.mjs"
+            "conformance/exits/test/exits.test.mjs",
+            "conformance/publish/test/publish.test.mjs"
           ],
           "truncated": false
         },

@@ -15,7 +15,7 @@ Rows are in issue order, the first column of facts is the repository, and no sta
 ## Who makes it
 
 The maker of this table is holistis. holistis has formats in the table (marked ours), reads specifications from the text alone, and may offer that as paid work.
-The six rows that are not x402 issues were chosen by the maker, each with a stated reason (data/extra-formats.json); before this table existed we had read three of them.
+The seven rows that are not x402 issues were chosen by the maker, each with a stated reason (data/extra-formats.json); before this table existed we had read three of them.
 We are one reader, not a neutral party: the table says "independent of each format's author", never "neutral". Our own readings are marked "maker of this table".
 Evidence that the maker wrote (a vector file in someone else's repository, for example) is marked "file by maker" in the cell.
 
@@ -36,7 +36,7 @@ Every issue that matches is shown; a cap of 60 is only a safety net, and the pag
 A word like "trust", "reputation" or a bare "proof" is not in the theme: those titles are mostly about identity or scoring, not about a receipt format.
 The rule is a keyword rule on titles, so it also lets in a title that is not really a format; the author can ask to be removed, and the maker removes clear non-formats and lists them (see Removal).
 The threshold of 8 comments is a choice, not a measure of quality: it keeps the table to proposals that were discussed. The page says how many issues have a matching title at any number of comments, so you can see how many the threshold leaves out. The comment count itself is not part of the output.
-Six formats from elsewhere are added by the maker (data/extra-formats.json), each with a reason, because they are discussed in the community but are not x402 issues.
+Seven formats from elsewhere are added by the maker (data/extra-formats.json), each with a reason, because they are discussed in the community but are not x402 issues.
 
 ## Which repository belongs to a proposal
 
