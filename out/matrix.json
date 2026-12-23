@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "measuredOn": "2026-12-19",
+  "measuredOn": "2026-12-23",
   "selection": {
     "source": "x402-foundation/x402, issues (not pull requests), any state",
     "themeRegex": "/delivery[- ]receipt|proof[- ]of[- ][a-z]+|receipt|attestation|dispute|evidence|verdict|escrow|auth-capture|accountability/i",
@@ -44,8 +44,8 @@
     "license"
   ],
   "summary": {
-    "rows": 34,
-    "readable": 21,
+    "rows": 35,
+    "readable": 22,
     "unknown": 13,
     "withIndependentReading": 6,
     "withIndependentReadingNotByUs": 3,
@@ -1718,6 +1718,75 @@
       "confirmations": []
     },
     {
+      "id": "aer-1",
+      "name": "AER-1 agent execution receipts (reference kit and conformance corpus)",
+      "author": "zambodotdev",
+      "ours": false,
+      "sourceUrl": "https://github.com/zambodotdev/aer1-kit",
+      "sourceName": "repository (reference kit and conformance corpus)",
+      "state": null,
+      "date": null,
+      "readBeforeByMaker": false,
+      "repo": "zambodotdev/aer1-kit",
+      "repoLinked": "zambodotdev/aer1-kit",
+      "linkedGist": false,
+      "repoOwnership": null,
+      "repoSource": "chosen by the maker: not an x402 issue; a receipt format its maker offered in github.com/OWASP/Agentic-Evidence issue 34, which we chose by hand as an open format for agent receipts that is discussed in the community; its specification is an IETF Internet-Draft (draft-zambo-aer1), not a file in this repository, so the specification cell can only read no match here; we have not read it from its text, so no reading is listed",
+      "measurement": {
+        "truncated": false,
+        "path": null
+      },
+      "cells": {
+        "spec": {
+          "value": "no match",
+          "evidence": [],
+          "truncated": false
+        },
+        "vectors": {
+          "value": "found",
+          "evidence": [
+            "base/anchor-vectors.json",
+            "base/chain-vectors-v07.json",
+            "base/chain-vectors.json"
+          ],
+          "truncated": false
+        },
+        "verifier": {
+          "value": "found",
+          "evidence": [
+            "aer-1/cross-verify/check_one.js",
+            "aer-1/cross-verify/cross_verify.py"
+          ],
+          "truncated": false
+        },
+        "tests": {
+          "value": "found",
+          "evidence": [
+            "tools/otel-to-aer1/test_otel_to_aer1.py",
+            "tests/run_metadata_probes.mjs",
+            "tests/run_metadata_probes.py"
+          ],
+          "truncated": false
+        },
+        "ci": {
+          "value": "found",
+          "evidence": [
+            ".github/workflows/action-selftest.yml"
+          ],
+          "truncated": false
+        },
+        "license": {
+          "value": "found",
+          "evidence": [
+            "MIT"
+          ],
+          "truncated": false
+        }
+      },
+      "readings": [],
+      "confirmations": []
+    },
+    {
       "id": "aimarket-receipt-binding",
       "name": "Receipt binding v2 (AIMarket Protocol)",
       "author": "alexar76",
@@ -2252,8 +2321,8 @@
           "value": "found",
           "evidence": [
             "bin/sycee-verify.mjs",
-            "conformance/real-world/verify-rw001.mjs",
-            "conformance/refusal/verify-known-answers.mjs"
+            "conformance/negative-control/two-anchor-cross-controls/verify.mjs",
+            "conformance/real-world/verify-rw001.mjs"
           ],
           "truncated": false
         },
