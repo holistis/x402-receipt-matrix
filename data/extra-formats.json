@@ -55,6 +55,16 @@
     "path": "packages/capacity-attest"
   },
   {
+    "id": "aimarket-receipt-binding",
+    "name": "Receipt binding v2 (AIMarket Protocol)",
+    "author": "alexar76",
+    "repo": "alexar76/aimarket-protocol",
+    "sourceUrl": "https://github.com/alexar76/aimarket-protocol/blob/main/spec.md",
+    "sourceName": "repository, spec.md section 7.3.9",
+    "ours": false,
+    "why": "not an x402 issue; a live receipt-binding scheme tested in public on x402#2833 against a real paid call, with its own spec file, test vectors and a conformance script in the repository"
+  },
+  {
     "id": "invinoveritas-payment-receipt",
     "name": "Payment receipt bound to the delivered resource (invinoveritas)",
     "author": "babyblueviper1",

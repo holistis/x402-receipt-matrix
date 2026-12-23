@@ -61,5 +61,14 @@
     "what": "Ran the format author's own example verifier against its metered test vector: 12 of 12 checks green. This runs the author's code, so it is not an independent implementation.",
     "link": "https://github.com/x402-foundation/x402/issues/2833#issuecomment-5680708467",
     "kind": "ran-authors-code"
+  },
+  {
+    "format": "aimarket-receipt-binding",
+    "reader": "viftode4",
+    "ours": false,
+    "date": "2026-12-19",
+    "what": "Wrote an independent Ed25519 verifier from spec.md section 7.3.9 alone (the canonical-JSON hash of the ten bound fields, including the payment object), using only the cryptography library, none of the repository's own code. Checked it against a served v2 receipt from a real, paid AIMarket call (0.002 USDC on Base, transaction 0x31061efff8f84452da32b223247e29e60ec8145640ed5330bccc6243522550e6): the binding signature verifies, input and output hashes recompute from the served data, and the receipt's bound payment nonce (0x6515deebaf0e4f3a6b19138cdd48bd43e1caa3f0c8340e6b9047fb9df0d23b4b) matches the 6th argument of transferWithAuthorization in that same transaction. A tampered copy (served output edited, binding left unchanged) is rejected by the bound-hash check while its signature still verifies, so the edit is caught by the binding, not by the signature alone.",
+    "link": "https://github.com/x402-foundation/x402/issues/2833#issuecomment-7863571211",
+    "kind": "reimplementation"
   }
 ]
