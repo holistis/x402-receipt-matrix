@@ -1,15 +1,15 @@
 {
   "version": "0.1.0",
-  "measuredOn": "2026-12-23",
+  "measuredOn": "2026-12-29",
   "selection": {
     "source": "x402-foundation/x402, issues (not pull requests), any state",
     "themeRegex": "/delivery[- ]receipt|proof[- ]of[- ][a-z]+|receipt|attestation|dispute|evidence|verdict|escrow|auth-capture|accountability/i",
     "minComments": 8,
     "max": 60,
     "excluded": "bot accounts (a login ending in [bot], -bot or _bot), and rows removed on request (data/exclusions.json)",
-    "titleMatches": 79,
-    "matched": 30,
-    "shown": 27,
+    "titleMatches": 86,
+    "matched": 33,
+    "shown": 30,
     "removedOnRequest": 0,
     "notFormats": [
       {
@@ -44,9 +44,9 @@
     "license"
   ],
   "summary": {
-    "rows": 35,
-    "readable": 22,
-    "unknown": 13,
+    "rows": 38,
+    "readable": 24,
+    "unknown": 14,
     "withIndependentReading": 6,
     "withIndependentReadingNotByUs": 3,
     "withConfirmationByMaker": 1
@@ -400,7 +400,7 @@
           "evidence": [
             "examples/agentkit-provider/test/actionRef.test.ts",
             "examples/conformance/composed-decision-chain-recompute/test_admission_status.py",
-            "plugins/agt_evidence_anchor/tests/test_action_ref.py"
+            "examples/conformance/criteria-commitment/test_verify.py"
           ],
           "truncated": false
         },
@@ -558,7 +558,7 @@
       "ours": false,
       "sourceUrl": "https://github.com/x402-foundation/x402/issues/2696",
       "sourceName": "x402 issue 2696",
-      "state": "open",
+      "state": "closed",
       "date": "2026-06-24",
       "readBeforeByMaker": false,
       "repo": null,
@@ -1369,6 +1369,75 @@
       "confirmations": []
     },
     {
+      "id": "issue-3620",
+      "name": "[Feature]: Pooled escrow binding for batch-settlement, with a spending-policy extension for agent crews",
+      "author": "gazoy",
+      "ours": false,
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/3620",
+      "sourceName": "x402 issue 3620",
+      "state": "open",
+      "date": "2026-09-29",
+      "readBeforeByMaker": false,
+      "repo": "gazoy/foliant",
+      "repoLinked": "gazoy/foliant",
+      "linkedGist": false,
+      "repoOwnership": "same account",
+      "repoSource": "text of the proposal",
+      "measurement": {
+        "truncated": false,
+        "path": null
+      },
+      "cells": {
+        "spec": {
+          "value": "found",
+          "evidence": [
+            "sim/SPEC.md",
+            "docs/spec/REVIEW-1.md",
+            "docs/spec/erc-draft-multi-principal-budgets.md"
+          ],
+          "truncated": false
+        },
+        "vectors": {
+          "value": "found",
+          "evidence": [
+            "docs/spec/copy-vectors.draft.json",
+            "docs/spec/vectors.json"
+          ],
+          "truncated": false
+        },
+        "verifier": {
+          "value": "no match",
+          "evidence": [],
+          "truncated": false
+        },
+        "tests": {
+          "value": "found",
+          "evidence": [
+            "contracts/test/AgentAccounts.invariant.t.sol",
+            "contracts/test/AgentAccounts.t.sol",
+            "contracts/test/Audit1.t.sol"
+          ],
+          "truncated": false
+        },
+        "ci": {
+          "value": "found",
+          "evidence": [
+            ".github/workflows/tests.yml"
+          ],
+          "truncated": false
+        },
+        "license": {
+          "value": "found",
+          "evidence": [
+            "Apache-2.0"
+          ],
+          "truncated": false
+        }
+      },
+      "readings": [],
+      "confirmations": []
+    },
+    {
       "id": "issue-3758",
       "name": "Proposal: delivery-receipt extension — signed receipt binding a settlement to the served response",
       "author": "johnInarti",
@@ -1667,6 +1736,57 @@
       "confirmations": []
     },
     {
+      "id": "issue-4392",
+      "name": "[Feature]: A shared core ID for the 12 open delivery receipt proposals",
+      "author": "teppi-xyz",
+      "ours": false,
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/4392",
+      "sourceName": "x402 issue 4392",
+      "state": "open",
+      "date": "2026-11-23",
+      "readBeforeByMaker": false,
+      "repo": null,
+      "repoLinked": null,
+      "linkedGist": false,
+      "repoOwnership": null,
+      "repoSource": null,
+      "measurement": null,
+      "cells": {
+        "spec": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "vectors": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "verifier": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "tests": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "ci": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        },
+        "license": {
+          "value": "unknown",
+          "evidence": [],
+          "reason": "no repository found in the proposal or in the author's own comments"
+        }
+      },
+      "readings": [],
+      "confirmations": []
+    },
+    {
       "id": "issue-4457",
       "name": "Proposal: anchors for signed receipts — checking an artifact after its issuer is gone",
       "author": "GitSerge-crypto",
@@ -1712,6 +1832,81 @@
           "value": "unknown",
           "evidence": [],
           "reason": "no repository found in the proposal or in the author's own comments"
+        }
+      },
+      "readings": [],
+      "confirmations": []
+    },
+    {
+      "id": "issue-4593",
+      "name": "Proposal: `arl-escrow` scheme, payment released on independently verified delivery (ERC-8183)",
+      "author": "armanalabsai",
+      "ours": false,
+      "sourceUrl": "https://github.com/x402-foundation/x402/issues/4593",
+      "sourceName": "x402 issue 4593",
+      "state": "open",
+      "date": "2026-12-05",
+      "readBeforeByMaker": false,
+      "repo": "armanalabsai/arlcoin.io",
+      "repoLinked": "armanalabsai/arlcoin.io",
+      "linkedGist": false,
+      "repoOwnership": "same account",
+      "repoSource": "text of the proposal",
+      "measurement": {
+        "truncated": false,
+        "path": null
+      },
+      "cells": {
+        "spec": {
+          "value": "found",
+          "evidence": [
+            "docs/reexecution-spec.md",
+            "docs/tokenomics-economic-spec.md"
+          ],
+          "truncated": false
+        },
+        "vectors": {
+          "value": "found",
+          "evidence": [
+            "spec/arl-evidence/v0.2.0/vectors.json",
+            "spec/arl-policy/v0.1.0/vectors.json",
+            "spec/arl-proof/v0.1.0/vectors.json"
+          ],
+          "truncated": false
+        },
+        "verifier": {
+          "value": "found",
+          "evidence": [
+            "actions/verify/verify.sh",
+            "apps/dapp/lib/verifiedJob.ts",
+            "contracts/script/VerifyARL.s.sol"
+          ],
+          "truncated": false
+        },
+        "tests": {
+          "value": "found",
+          "evidence": [
+            "apps/dapp/test/e2e/app.spec.ts",
+            "apps/dapp/test/e2e/claim.spec.ts",
+            "apps/dapp/test/e2e/deploy.spec.ts"
+          ],
+          "truncated": false
+        },
+        "ci": {
+          "value": "found",
+          "evidence": [
+            ".github/workflows/arl-check.yml",
+            ".github/workflows/artproof-image.yml",
+            ".github/workflows/backup-verification.yml"
+          ],
+          "truncated": false
+        },
+        "license": {
+          "value": "found",
+          "evidence": [
+            "Apache-2.0"
+          ],
+          "truncated": false
         }
       },
       "readings": [],
@@ -1823,8 +2018,10 @@
           "truncated": false
         },
         "verifier": {
-          "value": "no match",
-          "evidence": [],
+          "value": "found",
+          "evidence": [
+            "test-vectors/verify_binding_v3.mjs"
+          ],
           "truncated": false
         },
         "tests": {
