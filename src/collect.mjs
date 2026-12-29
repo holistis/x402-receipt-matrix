@@ -68,7 +68,10 @@ export async function fetchAllIssues(client, { maxPages = 100 } = {}) {
     const items = await client.get(`/repos/x402-foundation/x402/issues?state=all&per_page=100&sort=created&direction=asc&page=${page}`)
     if (!Array.isArray(items)) throw new Error(`issue page ${page} could not be read`)
     if (items.length === 0 && page === 1) throw new Error('the first page of issues is empty: refusing to work from an empty list')
-    if (items.length === 0) return out
+    if (items.length === 0) {
+      if (out.length === 0) throw new Error(`${page - 1} pages and not one issue, only pull requests: does the token lack permission to read issues?`)
+      return out
+    }
     out.push(...items.filter((i) => !i.pull_request).map(slimIssue))
   }
   throw new Error(`more than ${maxPages} pages of issues, refusing to work from a partial list`)

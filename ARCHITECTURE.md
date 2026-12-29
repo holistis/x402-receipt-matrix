@@ -100,6 +100,7 @@ Ceilings: the issue list reads at most 100 pages of 100 (10,000 issues) and stop
 | test/detect.test.mjs | every rule, including the false hits the first version had, and planted faults |
 | test/golden.test.mjs | the benchmark against the labels, and that the benchmark itself can fail |
 | test/collect.test.mjs, test/pipeline.test.mjs | selection, attribution, the whole chain against a fake GitHub |
+| test/collect-permission.test.mjs | a token without issue permission stops the run instead of writing an empty list |
 | test/pipeline-inputs.test.mjs | gists, unreachable repositories, attributions, removals, and every input that must stop the run |
 | test/build.test.mjs | determinism, escaping, ordering, corrections |
 | test/fsutil.test.mjs | atomic writes, cut-off files, the clock rule for offline runs |

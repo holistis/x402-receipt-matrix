@@ -11,6 +11,8 @@ on:
 
 permissions:
   contents: write
+  # Without this the issues list returns pull requests only, and the refresh reads zero issues.
+  issues: read
   pull-requests: write
 
 jobs:
